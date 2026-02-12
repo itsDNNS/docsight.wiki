@@ -1,0 +1,61 @@
+# Configuration
+
+Configuration is stored in `config.json` inside the Docker volume and persists across restarts. Environment variables override config.json values.
+
+## Via Web UI (recommended)
+
+1. Start the container. The setup wizard opens automatically.
+2. Enter your modem URL, username, and password. Test the connection.
+3. Optionally configure MQTT broker for Home Assistant integration.
+4. Set poll interval, history retention, and language.
+5. Done. Monitoring starts immediately.
+
+Access `/settings` at any time to change configuration, set an admin password, or toggle light/dark mode.
+
+## Via Environment Variables
+
+Copy `.env.example` to `.env` and edit:
+
+| Variable | Default | Description |
+|---|---|---|
+| `MODEM_URL` | `http://192.168.178.1` | Modem URL |
+| `MODEM_USER` | | Modem username |
+| `MODEM_PASSWORD` | | Modem password |
+| `MQTT_HOST` | | MQTT broker host (optional) |
+| `MQTT_PORT` | `1883` | MQTT broker port |
+| `MQTT_USER` | | MQTT username (optional) |
+| `MQTT_PASSWORD` | | MQTT password (optional) |
+| `MQTT_TOPIC_PREFIX` | `docsight` | MQTT topic prefix |
+| `POLL_INTERVAL` | `900` | Polling interval in seconds |
+| `WEB_PORT` | `8765` | Web UI port |
+| `HISTORY_DAYS` | `0` | Snapshot retention in days (0 = unlimited) |
+| `ADMIN_PASSWORD` | | Web UI password (optional) |
+| `BQM_URL` | | ThinkBroadband BQM share URL (.png, optional) |
+| `SPEEDTEST_TRACKER_URL` | | Speedtest Tracker URL (optional) |
+| `SPEEDTEST_TRACKER_TOKEN` | | Speedtest Tracker API token (optional) |
+| `BOOKED_DOWNLOAD` | `0` | Your booked download speed in Mbit/s (for speedtest color coding) |
+| `BOOKED_UPLOAD` | `0` | Your booked upload speed in Mbit/s (for speedtest color coding) |
+
+## Settings Sections
+
+The settings page is organized into sections:
+
+1. **Modem** — Router URL, credentials, ISP name
+2. **General** — Poll interval, history retention, language, admin password
+3. **Speedtest Tracker** — URL and API token (collapsible)
+4. **ThinkBroadband BQM** — BQM share URL (collapsible)
+5. **MQTT Broker** — Host, port, credentials, topic prefix (collapsible)
+
+Optional sections (Speedtest, BQM, MQTT) are collapsed by default. Click to expand.
+
+## Speedtest Color Coding
+
+The speedtest card on the dashboard uses color coding to show how your actual speed compares to what you're paying for:
+
+| Ratio | Color | Meaning |
+|---|---|---|
+| ≥ 80% | 🟢 Green | Getting what you pay for |
+| 50–80% | 🟡 Yellow | Below expected performance |
+| < 50% | 🔴 Red | Significantly below booked speed |
+
+DOCSight automatically uses your Fritz!Box connection info to determine the booked speed. You can also set it manually in Settings under "Booked Download" and "Booked Upload".
