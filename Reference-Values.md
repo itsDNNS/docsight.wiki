@@ -1,35 +1,78 @@
 # Reference Values
 
-These are the standard DOCSIS thresholds DOCSight uses to evaluate your connection health.
+## DOCSight Thresholds
 
-## Signal Levels
+DOCSight uses the following thresholds to evaluate your connection health. These are based on general DOCSIS best practices and are intentionally **conservative**. The goal is to alert you early so you can start monitoring before a problem becomes critical.
 
-| Metric | 🟢 Good | 🟡 Marginal | 🔴 Poor |
+| Metric | 🟢 Good | 🟡 Marginal | 🔴 Poor | Source |
+|---|---|---|---|---|
+| DS Power | -7 to +7 dBmV | ±7 to ±10 dBmV | > ±10 dBmV | DOCSIS best practice |
+| US Power | 35 to 49 dBmV | 50 to 54 dBmV | > 54 dBmV | DOCSIS best practice |
+| SNR / MER | > 30 dB | 25 to 30 dB | < 25 dB | DOCSIS best practice |
+| Uncorrectable Errors | Low / stable | Increasing | > 10,000 | Empirical |
+
+These values are defined in `app/analyzer.py` and apply uniformly regardless of modulation. This is a simplification (see below).
+
+### Why Conservative?
+
+DOCSight is designed to warn you before your ISP would acknowledge a problem. If DOCSight shows "Marginal," that doesn't mean your ISP has to fix something immediately. It means: keep an eye on this, and if it gets worse, you'll have the data to prove it.
+
+## Vodafone Germany (VFKD) Guidelines
+
+The [Inoffizielles Vodafone-Kabel-Forum](https://www.vodafonekabelforum.de) maintains a detailed [FAQ on modem signal values](https://www.vodafonekabelforum.de/viewtopic.php?t=39941) based on Vodafone's internal service guidelines. These are the official thresholds Vodafone technicians use to evaluate cable connections.
+
+Unlike DOCSight's simplified model, Vodafone's guidelines **differentiate by modulation** and use a **5-tier system**:
+
+### Downstream Power Level (dBmV)
+
+| Tier | 256QAM (DOCSIS 3.0) | 64QAM (DOCSIS 3.0) | 1024QAM (DOCSIS 3.1) |
 |---|---|---|---|
-| DS Power | -7 to +7 dBmV | ±7 to ±10 dBmV | > ±10 dBmV |
-| US Power | 35 to 49 dBmV | 50 to 54 dBmV | > 54 dBmV |
-| SNR / MER | > 30 dB | 25 to 30 dB | < 25 dB |
-| Uncorrectable Errors | Low / stable | Increasing | > 10,000 or rapidly growing |
+| ✅ Regelkonform | -3.9 to 13.0 | -9.9 to 7.0 | -1.9 to 15.0 |
+| ⚠️ Tolerierte Abweichung | -5.9 to -4.0 / 13.1 to 18.0 | -11.9 to -10.0 / 7.1 to 12.0 | -3.9 to -2.0 / 15.1 to 20.0 |
+| 🔧 Beseitigung Monatsfrist | -7.9 to -6.0 / 18.1 to 20.0 | -13.9 to -12.0 / 12.1 to 14.0 | -5.9 to -4.0 / 20.1 to 22.0 |
+| 🔴 Sofortige Beseitigung | < -8.0 / > 20.0 | < -14.0 / > 14.0 | < -6.0 / > 22.0 |
 
-## What These Mean
+### Upstream Power Level (dBmV)
 
-### Downstream Power
-The signal strength from your ISP to your modem. Values close to 0 dBmV are ideal. Too high or too low means the signal has to travel too far or passes through damaged/corroded cable.
+| Tier | 64QAM (DOCSIS 3.0) | 128QAM (DOCSIS 3.1) |
+|---|---|---|
+| ✅ Regelkonform | 41.1 to 47.0 | 44.1 to 47.0 |
+| ⚠️ Tolerierte Abweichung | 38.1 to 41.0 / 47.1 to 50.0 | 41.1 to 44.0 / 47.1 to 50.0 |
+| 🔧 Beseitigung Monatsfrist | 35.1 to 38.0 / 50.1 to 53.0 | 38.1 to 41.0 / 50.1 to 53.0 |
+| 🔴 Sofortige Beseitigung | < 35.0 / > 53.0 | < 38.0 / > 53.0 |
 
-### Upstream Power
-How hard your modem has to "shout" to reach the CMTS. Higher values mean more effort required, which reduces signal quality. If your modem maxes out at 54+ dBmV, it's struggling.
+### SNR / MER (dB)
 
-### SNR (Signal-to-Noise Ratio)
-The ratio between useful signal and background noise. Higher is better. Below 25 dB, your modem can't reliably decode data and has to fall back to lower modulation (fewer "lanes"), reducing your speed.
+| Tier | 256QAM | 1024QAM | 4096QAM |
+|---|---|---|---|
+| ✅ Regelkonform | > 33.1 | > 37.1 | > 45.1 |
+| ⚠️ Tolerierte Abweichung | 31.1 to 33.0 | 35.1 to 37.0 | 43.1 to 45.0 |
+| 🔧 Beseitigung Monatsfrist | 29.1 to 31.0 | 33.1 to 35.0 | 41.1 to 43.0 |
+| 🔴 Sofortige Beseitigung | < 29.0 | < 33.0 | < 41.0 |
 
-### Uncorrectable Errors
-Packets that couldn't be repaired by error correction. These directly cause:
-- Buffering during video streaming
-- Lag spikes in gaming
-- Web pages loading slowly or timing out
-- VoIP call dropouts
+> **Source:** [FAQ zur Interpretation der Pegelwerte](https://www.vodafonekabelforum.de/viewtopic.php?t=39941) im Inoffiziellen Vodafone-Kabel-Forum. These values reflect Vodafone Germany's internal service guidelines and may differ from other ISPs.
 
-A few hundred are normal over time. Thousands in a short period indicate a real problem.
+## How They Compare
+
+| | DOCSight | Vodafone (256QAM) |
+|---|---|---|
+| DS Power "okay" | -7 to +7 dBmV | -3.9 to 13.0 dBmV |
+| DS Power "warning" | ±7 to ±10 dBmV | Toleriert bis ±18/20 dBmV |
+| US Power "okay" | 35 to 49 dBmV | 41.1 to 47.0 dBmV |
+| SNR "okay" | > 30 dB | > 33.1 dB |
+
+DOCSight warns earlier on downstream power (our range is narrower). Vodafone's US power "regelkonform" range is actually tighter than ours. SNR is similar, though Vodafone differentiates by modulation level.
+
+In practice: **If Vodafone says "regelkonform" and DOCSight says "Marginal," your values are technically within spec but not ideal.** If both say there's a problem, you have a strong case.
+
+## Community Resources
+
+The **[Inoffizielles Vodafone-Kabel-Forum](https://www.vodafonekabelforum.de)** is the go-to community for cable internet questions in Germany. The forum has years of collective knowledge about DOCSIS, signal analysis, and dealing with ISPs. If you're troubleshooting cable internet issues, it's an invaluable resource alongside DOCSight.
+
+Key threads:
+- [FAQ zur Interpretation der Pegelwerte](https://www.vodafonekabelforum.de/viewtopic.php?t=39941) — Complete guide to reading modem signal values
+- [Übersicht Modemwerte](https://www.vodafonekabelforum.de/viewtopic.php?t=32353) — Community-collected modem values for comparison
+- [vCMTS Harmonics](https://www.vodafonekabelforum.de/viewtopic.php?t=45992) — Discussion about Harmonics vCMTS issues
 
 ## Modulation Quality
 
