@@ -9,6 +9,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ⬜ **Adaptive Polling**: Automatically increase poll frequency when errors spike
 - ⬜ **Upstream Channel Count Monitoring**: Alert when upstream channels drop
 - ⬜ **Ingress/Return Path Scoring**: Composite score for return path interference detection
+- ⬜ **Modulation-Aware Thresholds**: Per-modulation health evaluation (256QAM vs. 1024QAM vs. 4096QAM) based on CableLabs spec and ISP guidelines, with configurable threshold profiles
 
 ## Diagnosis & Reporting
 - ✅ **Incident Report Export**: Two-step complaint flow with editable letter + technical PDF
