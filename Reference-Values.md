@@ -4,18 +4,31 @@
 
 DOCSight uses the following thresholds to evaluate your connection health. These are based on general DOCSIS best practices and are intentionally **conservative**. The goal is to alert you early so you can start monitoring before a problem becomes critical.
 
-| Metric | 🟢 Good | 🟡 Marginal | 🔴 Poor | Source |
-|---|---|---|---|---|
-| DS Power | -7 to +7 dBmV | ±7 to ±10 dBmV | > ±10 dBmV | DOCSIS best practice |
-| US Power | 35 to 49 dBmV | 50 to 54 dBmV | > 54 dBmV | DOCSIS best practice |
-| SNR / MER | > 30 dB | 25 to 30 dB | < 25 dB | DOCSIS best practice |
-| Uncorrectable Errors | Low / stable | Increasing | > 10,000 | Empirical |
+| Metric | 🟢 Good | 🟡 Marginal | 🔴 Poor |
+|---|---|---|---|
+| DS Power | -7 to +7 dBmV | ±7 to ±10 dBmV | > ±10 dBmV |
+| US Power | 35 to 49 dBmV | 50 to 54 dBmV | > 54 dBmV |
+| SNR / MER | > 30 dB | 25 to 30 dB | < 25 dB |
+| Uncorrectable Errors | Low / stable | Increasing | > 10,000 |
 
-These values are defined in `app/analyzer.py` and apply uniformly regardless of modulation. This is a simplification (see below).
+These values are defined in `app/analyzer.py` and apply uniformly regardless of modulation. This is a deliberate simplification for usability (see comparison below).
+
+### Where Do These Values Come From?
+
+DOCSight's thresholds are derived from the official **CableLabs EuroDOCSIS 3.0 Physical Layer Specification** ([CM-SP-PHYv3.0-I12-150305](https://www.cablelabs.com/wp-content/uploads/specdocs/CM-SP-PHYv3.0-I12-150305.pdf)), specifically:
+
+- **DS Power**: The spec defines cable modem input ranges of -13 to +17 dBmV for 256QAM (Table B-16). DOCSight's "good" range of ±7 dBmV represents the sweet spot within that spec range where signal quality is optimal.
+- **US Power**: The spec allows +23 to +54 dBmV for 64QAM with 3-4 bonded channels (Table B-15). DOCSight's 35 to 49 dBmV "good" range reflects the practical optimum; values above 50 dBmV indicate the modem is working harder than it should.
+- **SNR**: The spec requires ≥ 31.5 dB for 256QAM at normal power levels, with +3 dB headroom recommended (§B.6.3.3.2.1). DOCSight's 30 dB warning threshold aligns with this minimum plus headroom.
+
+Additional references:
+- [DOCSIS 3.1 Physical Layer Specification](https://www.cablelabs.com/specifications/CM-SP-PHYv3.1) (CableLabs)
+- [DOCSIS Wikipedia article](https://en.wikipedia.org/wiki/DOCSIS) with specification summary tables
+- [Power Levels & SNR Technical Primer](https://community.virginmedia.com/discussions/Wireless/power-levels--snr-a-technical-primer-updated-october-2016/2271297) (Virgin Media Community, detailed walkthrough of the spec)
 
 ### Why Conservative?
 
-DOCSight is designed to warn you before your ISP would acknowledge a problem. If DOCSight shows "Marginal," that doesn't mean your ISP has to fix something immediately. It means: keep an eye on this, and if it gets worse, you'll have the data to prove it.
+DOCSight intentionally uses narrower "good" ranges than the full spec allows. The CableLabs specification defines the absolute limits where a modem must still function. DOCSight's thresholds represent where your connection is healthy and stable. If DOCSight shows "Marginal," your values are still within spec but no longer optimal. The goal is to alert you early so you can start documenting before a problem becomes critical.
 
 ## Vodafone Germany (VFKD) Guidelines
 
