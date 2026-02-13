@@ -29,6 +29,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 ## External Monitoring Integration
 - ✅ **ThinkBroadband BQM**: Daily broadband quality graph archive
 - ✅ **Speedtest Tracker**: Speed test history with charts and caching
+- ⬜ **Configurable HA Discovery Prefix**: Support non-standard Home Assistant discovery prefixes (default: `homeassistant`). See [Issue #12](https://github.com/itsDNNS/docsight/issues/12)
 - ⬜ **Smokeping Integration**: Import Smokeping latency data
 
 ## Enhanced Dashboard
