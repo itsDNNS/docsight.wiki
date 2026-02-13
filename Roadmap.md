@@ -4,7 +4,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 
 ## Modulation & Signal Intelligence
 - ✅ **Modulation Watchdog**: Track and alert on QAM modulation changes per channel with severity based on QAM hierarchy
-- ⬜ **Per-Channel Timeline**: Historical view of individual channel metrics (DS Power, SNR, Error rates, US Modulation, US Power) over time — see exactly when and where problems started per channel *(community request)*
+- ✅ **Per-Channel Timeline**: Historical view of individual channel metrics (DS Power, SNR, Error rates, US Modulation, US Power) over time with modulation change timeline *(community request)*
 - ⬜ **Channel Heatmap**: Visual grid of all channels color-coded by modulation quality
 - ⬜ **OFDMA Analysis**: Detect OFDMA block usage, flag subcarrier count fluctuations
 - ⬜ **Adaptive Polling**: Automatically increase poll frequency when errors spike

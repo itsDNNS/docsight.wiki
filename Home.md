@@ -21,6 +21,7 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 ### Features
 - **[Dashboard](Features-Dashboard)** — Live monitoring, health assessment, and metric cards
 - **[Signal Trends](Features-Signal-Trends)** — Interactive charts with DOCSIS reference zones
+- **[Channel Timeline](Features-Channel-Timeline)** — Per-channel power, SNR, error, and modulation history
 - **[Event Log](Features-Event-Log)** — Automatic anomaly detection and alert history
 - **[Speedtest Integration](Features-Speedtest)** — Connect your Speedtest Tracker instance
 - **[Incident Journal](Features-Incident-Journal)** — Document ISP issues with attachments
