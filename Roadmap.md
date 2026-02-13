@@ -2,37 +2,39 @@
 
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
+## v2.0 — Unified Collector Architecture
+
+**[Milestone](https://github.com/itsDNNS/docsight/milestone/1)** | DOCSight v2.0 introduces a standardized data ingestion pipeline so multiple sources can be correlated to build stronger ISP complaint evidence.
+
+- ⬜ **Unified Collector Interface** — Standardized pattern for all data sources ([#23](https://github.com/itsDNNS/docsight/issues/23))
+- ⬜ **FritzBox Event Log Parser** — Extract T3/T4 Timeout events and DOCSIS error codes ([#17](https://github.com/itsDNNS/docsight/issues/17))
+- ⬜ **OFDMA Channel Analysis** — Subcarrier quality scoring and heatmap visualization ([#18](https://github.com/itsDNNS/docsight/issues/18))
+- ⬜ **Notification System** — Alerts via webhook, Telegram, Discord, email, Gotify/ntfy ([#19](https://github.com/itsDNNS/docsight/issues/19))
+- ⬜ **Ping Monitor** — Built-in latency/jitter tracking with gaming quality index ([#20](https://github.com/itsDNNS/docsight/issues/20))
+- ⬜ **Modulation Watchdog & Power Drift Detection** — Early warning for signal degradation ([#21](https://github.com/itsDNNS/docsight/issues/21))
+- ⬜ **Smokeping Integration** — External latency correlation ([#22](https://github.com/itsDNNS/docsight/issues/22))
+- ⬜ **Vodafone Station Support** — CommScope/Arris TG3442DE driver ([#14](https://github.com/itsDNNS/docsight/issues/14))
+
 ## Modulation & Signal Intelligence
 - ✅ **Modulation Watchdog**: Track and alert on QAM modulation changes per channel with severity based on QAM hierarchy
 - ✅ **Per-Channel Timeline**: Historical view of individual channel metrics (DS Power, SNR, Error rates, US Modulation, US Power) over time
-- ⬜ **Modulation History Graph**: Replace text-based timeline with a stepped line chart for better readability (Issue #16)
-- ⬜ **Channel Heatmap**: Visual grid of all channels color-coded by modulation quality
-- ⬜ **OFDMA Analysis**: Detect OFDMA block usage, flag subcarrier count fluctuations
+- ✅ **Modulation History Graph**: Stepped line chart with fixed QAM scales per DOCSIS version ([#16](https://github.com/itsDNNS/docsight/issues/16))
+- ✅ **Modulation-Aware Thresholds**: Per-modulation health evaluation based on VFKD guidelines, with configurable `thresholds.json` (256QAM, 64QAM, 1024QAM for DS; EuroDOCSIS 3.0/3.1 for US; per-modulation SNR)
 - ⬜ **Adaptive Polling**: Automatically increase poll frequency when errors spike
 - ⬜ **Upstream Channel Count Monitoring**: Alert when upstream channels drop
 - ⬜ **Ingress/Return Path Scoring**: Composite score for return path interference detection
-- ✅ **Modulation-Aware Thresholds**: Per-modulation health evaluation based on VFKD guidelines, with configurable `thresholds.json` (256QAM, 64QAM, 1024QAM for DS; EuroDOCSIS 3.0/3.1 for US; per-modulation SNR)
 
 ## Diagnosis & Reporting
 - ✅ **Incident Report Export**: Two-step complaint flow with editable letter + technical PDF
 - ✅ **Incident Journal**: Document ISP issues with attachments
 - ⬜ **Enhanced LLM Export**: Export with historical context (Events, Speedtests, Journal) and selectable time range (Initial/Update)
-- ⬜ **Ping Correlation**: Built-in latency monitor overlaid on error graphs
 - ⬜ **Before/After Comparison**: Side-by-side overlay of two time periods
-- ⬜ **FritzBox Event Log Parser**: Extract T3/T4 Timeout events and DOCSIS error codes
 - ⬜ **Plain-Language Explanations**: "What does this mean?" tooltips
-
-## Alerting & Notifications
-- ⬜ **Notification System**: Alerts via webhook, Telegram, Discord, email, or Gotify/ntfy
-- ⬜ **Power Level Drift Detection**: Alert on relative 24h changes (catch creeping degradation)
-- ⬜ **Scheduled Health Digest**: Daily/weekly summary message
-- ⬜ **Gaming/Real-Time Quality Index**: Score for latency-sensitive applications
 
 ## External Monitoring Integration
 - ✅ **ThinkBroadband BQM**: Daily broadband quality graph archive
 - ✅ **Speedtest Tracker**: Speed test history with charts and caching
-- ⬜ **Configurable HA Discovery Prefix**: Support non-standard Home Assistant discovery prefixes (default: `homeassistant`). See [Issue #12](https://github.com/itsDNNS/docsight/issues/12)
-- ⬜ **Smokeping Integration**: Import Smokeping latency data
+- ⬜ **Configurable HA Discovery Prefix**: Support non-standard Home Assistant discovery prefixes. See [#12](https://github.com/itsDNNS/docsight/issues/12)
 
 ## Enhanced Dashboard
 - ✅ **Changelog Splash**: "What's New" dialog on version updates
@@ -43,7 +45,6 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 
 ## Multi-Modem Support
 - ⬜ Plugin architecture for modem drivers
-- ⬜ **Vodafone Station / CommScope driver**
 - ⬜ **Arris / Technicolor / Sagemcom drivers**
 - ⬜ SNMP-based generic driver
 - ⬜ Community-contributed drivers with documentation template
