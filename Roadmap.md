@@ -14,6 +14,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ⬜ **Modulation Watchdog & Power Drift Detection** — Early warning for signal degradation ([#21](https://github.com/itsDNNS/docsight/issues/21))
 - ⬜ **Smokeping Integration** — External latency correlation ([#22](https://github.com/itsDNNS/docsight/issues/22))
 - ⬜ **Vodafone Station Support** — CommScope/Arris TG3442DE driver ([#14](https://github.com/itsDNNS/docsight/issues/14))
+- ⬜ **Technicolor TC4400 Support** — Standalone DOCSIS 3.1 modem driver ([#24](https://github.com/itsDNNS/docsight/issues/24)) `help wanted`
 
 ## Modulation & Signal Intelligence
 - ✅ **Modulation Watchdog**: Track and alert on QAM modulation changes per channel with severity based on QAM hierarchy
