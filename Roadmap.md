@@ -15,6 +15,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 ## Diagnosis & Reporting
 - ✅ **Incident Report Export**: Two-step complaint flow with editable letter + technical PDF
 - ✅ **Incident Journal**: Document ISP issues with attachments
+- ⬜ **Enhanced LLM Export**: Export with historical context (Events, Speedtests, Journal) and selectable time range (Initial/Update)
 - ⬜ **Ping Correlation**: Built-in latency monitor overlaid on error graphs
 - ⬜ **Before/After Comparison**: Side-by-side overlay of two time periods
 - ⬜ **FritzBox Event Log Parser**: Extract T3/T4 Timeout events and DOCSIS error codes
