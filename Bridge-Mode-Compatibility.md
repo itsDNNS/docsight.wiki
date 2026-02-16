@@ -134,6 +134,5 @@ Yes! That's exactly what Issue #40 confirmed. DOCSight works perfectly in bridge
 ## Related
 
 - [Installation Guide](Installation)
-- [Supported Hardware](../README.md#supported-hardware)
 - [Adding Modem Support](Adding-Modem-Support)
 - [Issue #40: TG3442DE Bridge Mode](https://github.com/itsDNNS/docsight/issues/40)

@@ -37,7 +37,7 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 - **[Speedtest Tracker Setup](Speedtest-Tracker-Setup)** -- How to connect your Speedtest Tracker
 
 ### Troubleshooting
-- **[Bridge Mode Compatibility](Bridge-Mode-Compatibility)** — Using DOCSight with modems in bridge mode
+- **[Bridge Mode Compatibility](Bridge-Mode-Compatibility)** -- Using DOCSight with modems in bridge mode
 
 ### Development
 - **[Contributing](Contributing)** -- How to contribute to DOCSight
