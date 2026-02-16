@@ -10,7 +10,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ⬜ **FritzBox Event Log Parser** — Extract T3/T4 Timeout events and DOCSIS error codes ([#17](https://github.com/itsDNNS/docsight/issues/17))
 - ⬜ **OFDMA Channel Analysis** — Subcarrier quality scoring and heatmap visualization ([#18](https://github.com/itsDNNS/docsight/issues/18))
 - ⬜ **Notification System** — Alerts via webhook, Telegram, Discord, email, Gotify/ntfy ([#19](https://github.com/itsDNNS/docsight/issues/19))
-- ✅ **Gaming Quality Index** — A-F grade for gaming readiness from latency, jitter, packet loss, and DOCSIS health ([#20](https://github.com/itsDNNS/docsight/issues/20))
+- ✅ **Gaming Quality Index** — A-F grade with dedicated view: score gauge band, weighted component breakdown (Latency 30%, Jitter 25%, Packet Loss 20%, DOCSIS 15%, SNR 10%), and per-genre game compatibility cards ([#20](https://github.com/itsDNNS/docsight/issues/20))
 - ✅ **Modulation Watchdog & Power Drift Detection** — Early warning for signal degradation ([#21](https://github.com/itsDNNS/docsight/issues/21))
 - ✅ **Smokeping Integration** — External latency correlation ([#22](https://github.com/itsDNNS/docsight/issues/22))
 - ✅ **Vodafone Station Support** — CGA6444VF/CGA4322DE + TG3442DE with auto-detection ([#14](https://github.com/itsDNNS/docsight/issues/14))
