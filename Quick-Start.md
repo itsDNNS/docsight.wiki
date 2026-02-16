@@ -10,11 +10,12 @@ docker run -d --name docsight -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnn
 
 > New to Docker? See the **[Installation Guide](Installation)** for step-by-step instructions.
 
-## 2. Connect Your Router
+## 2. Connect Your Modem
 
 Open `http://localhost:8765` in your browser. The setup wizard asks for:
-- Your router's IP address (usually `http://192.168.178.1` for Fritz!Box)
-- Your router login credentials
+- Your modem type (Fritz!Box, Vodafone Station, TC4400, Ultra Hub 7)
+- Your modem's IP address (defaults are set automatically per modem type)
+- Your modem login credentials
 
 Click "Test Connection" to verify. That's it.
 

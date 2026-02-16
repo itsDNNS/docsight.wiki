@@ -1,160 +1,187 @@
 # Adding Modem Support
 
-DOCSight currently supports AVM FRITZ!Box Cable routers. Here's how to add support for another cable modem.
+DOCSight supports multiple cable modems through a class-based driver architecture. Here's how to add support for yours.
 
-## Architecture
+## Supported Modems
 
-DOCSight uses a driver model with two layers:
+| Modem | Driver Key | Auth Method |
+|---|---|---|
+| AVM FRITZ!Box (Cable) | `fritzbox` | SID-based session |
+| Technicolor TC4400 | `tc4400` | HTTP Basic Auth |
+| Vodafone Ultra Hub 7 | `ultrahub7` | AES-CCM + PBKDF2 |
+| Vodafone Station (CGA/TG) | `vodafone_station` | Double PBKDF2 / AES-CCM (auto-detected) |
 
-1. **Modem driver** (`app/fritzbox.py`) — Handles authentication and raw data fetching from the modem's web interface
-2. **Analyzer** (`app/analyzer.py`) — Transforms raw modem data into a standardized format, assesses channel health
+## Architecture (v2)
 
-The analyzer, storage, web UI, and all other components work with the standardized output format and don't need to know which modem produced the data.
+DOCSight v2 uses a class-based driver model:
+
+1. **`ModemDriver`** (`app/drivers/base.py`) -- Abstract base class defining the interface
+2. **Driver implementations** (`app/drivers/*.py`) -- One file per modem, inherits from `ModemDriver`
+3. **Driver registry** (`app/drivers/__init__.py`) -- Maps driver keys to classes
+4. **Analyzer** (`app/analyzer.py`) -- Transforms raw driver output into standardized format
+
+The analyzer, storage, web UI, MQTT, and all other components work with the standardized output and don't need to know which modem produced the data.
 
 ## Creating a New Driver
 
-### 1. Create a New Module
+### 1. Create the Driver Class
 
-Create `app/your_modem.py` with these required functions:
+Create `app/drivers/your_modem.py`:
 
 ```python
-def login(url: str, username: str, password: str) -> str:
-    """Authenticate with the modem.
-    Return a session token/SID or raise an exception."""
-    pass
+"""Your Modem driver for DOCSight."""
 
-def get_docsis_data(url: str, session: str) -> dict:
-    """Fetch raw DOCSIS channel data from the modem.
-    Return a dict that the analyzer can process."""
-    pass
+import logging
+import requests
+from .base import ModemDriver
 
-def get_device_info(url: str, session: str) -> dict:
-    """Fetch device info. Return dict with model and sw_version."""
-    return {
-        "model": "Your Modem Name",
-        "sw_version": "1.0.0",
-        # optional:
-        "uptime_seconds": 123456,
-    }
+log = logging.getLogger("docsis.driver.your_modem")
+
+
+class YourModemDriver(ModemDriver):
+    """Driver for Your Modem DOCSIS 3.1 cable modem."""
+
+    def __init__(self, url: str, user: str, password: str):
+        super().__init__(url, user, password)
+        self._session = requests.Session()
+
+    def login(self) -> None:
+        """Authenticate with the modem. Called before each poll cycle."""
+        # Implement your auth flow here
+        # Raise RuntimeError on failure
+        pass
+
+    def get_docsis_data(self) -> dict:
+        """Retrieve DOCSIS channel data."""
+        # Must return the format described below
+        pass
+
+    def get_device_info(self) -> dict:
+        """Retrieve device model and firmware info."""
+        return {
+            "manufacturer": "Your Manufacturer",
+            "model": "Your Model",
+            "sw_version": "",
+        }
+
+    def get_connection_info(self) -> dict:
+        """Retrieve internet connection info (speeds, type).
+
+        Return empty dict if not available (standalone modems).
+        """
+        return {}
 ```
 
-### 2. Raw Data Format
+### 2. Return Format for `get_docsis_data()`
 
-`get_docsis_data()` must return a dict that the analyzer can parse. The FRITZ!Box driver returns data structured like this:
+Your driver must return a dict with this structure:
 
 ```python
 {
-    "channelDs": {
-        "docsis30": [
-            {
-                "channelID": 1,
-                "frequency": "602 MHz",
-                "powerLevel": "3.2",       # string, dBmV
-                "mse": "-37.5",            # string, negative dB (DS only)
-                "modulation": "256QAM",
-                "corrErrors": 150,
-                "nonCorrErrors": 5,
-            },
-            # ... more channels
-        ],
-        "docsis31": [
-            {
-                "channelID": 33,
-                "frequency": "174 MHz",
-                "powerLevel": "-1.2",
-                "mer": "35.0",             # string, positive dB (3.1 uses MER)
-                "modulation": "1024QAM",
-                "corrErrors": 0,
-                "nonCorrErrors": 0,
-            },
-        ],
-    },
-    "channelUs": {
-        "docsis30": [
-            {
-                "channelID": 1,
-                "frequency": "37 MHz",
-                "powerLevel": "42.0",
-                "modulation": "64QAM",
-                "multiplex": "ATDMA",
-            },
-        ],
-        "docsis31": [
-            {
-                "channelID": 5,
-                "frequency": "17 MHz",
-                "powerLevel": "36.0",
-                "modulation": "16QAM",
-                "multiplex": "OFDMA",
-            },
-        ],
-    },
-}
-```
-
-If your modem provides data in a different structure, you have two options:
-
-**Option A (preferred):** Transform the data in your driver to match this format, so the existing analyzer works unchanged.
-
-**Option B:** Extend `analyzer.py` with a parser for your modem's raw format. This requires more work but may be necessary if the modem's data model is fundamentally different.
-
-### 3. Analyzer Output Format (Reference)
-
-For reference, the analyzer produces this standardized format from the raw data:
-
-```python
-{
-    "ds_channels": [
+    "docsis": "3.1",  # or "3.0"
+    "downstream": [
         {
-            "channel_id": 1,
+            "channelID": "1",
+            "type": "qam_256",          # qam_256, qam_64, ofdm, etc.
             "frequency": "602 MHz",
-            "power": 3.2,               # float, dBmV
-            "snr": 37.5,                # float, dB (absolute)
-            "modulation": "256QAM",
-            "correctable_errors": 150,
-            "uncorrectable_errors": 5,
-            "docsis_version": "3.0",     # "3.0" or "3.1"
-            "health": "Good",           # Good/Marginal/Poor/Critical
-            "health_detail": {...},
+            "powerLevel": 3.2,          # float, dBmV
+            "mse": -37.5,              # float, negative dB (SC-QAM) or None
+            "mer": 37.5,               # float, positive dB (OFDM) or None
+            "latency": 0,
+            "corrError": 150,           # int, correctable errors
+            "nonCorrError": 5,          # int, uncorrectable errors
         },
+        # ... more channels
     ],
-    "us_channels": [
+    "upstream": [
         {
-            "channel_id": 1,
+            "channelID": "1",
+            "type": "qam_64",          # qam_64, atdma, ofdma, etc.
             "frequency": "37 MHz",
-            "power": 42.0,
-            "modulation": "64QAM",
-            "multiplex": "ATDMA",
-            "docsis_version": "3.0",
-            "health": "Good",
-            "health_detail": {...},
+            "powerLevel": 42.0,         # float, dBmV
+            "multiplex": "",            # optional
         },
+        # ... more channels
     ],
 }
 ```
 
-### 4. Register the Driver
+**Key conventions:**
+- Frequency as string with MHz unit (e.g. `"602 MHz"`)
+- Power as float in dBmV
+- SC-QAM downstream: set both `mse` (negative) and `mer` (positive)
+- OFDM downstream: set `mse` to `None`, only `mer`
+- Modulation normalized: `qam_256`, `qam_64`, `ofdm`, `ofdma`, `atdma`
 
-Update `app/main.py` to select the modem driver based on configuration (e.g., a `modem_type` setting in config.json).
+### 3. Register the Driver
 
-### 5. Add Tests
+Add your driver to `app/drivers/__init__.py`:
 
-Create `tests/test_your_modem.py` with unit tests for login, parsing, and edge cases. Mock all HTTP responses. See `tests/test_fritzbox.py` for the pattern.
+```python
+DRIVER_REGISTRY = {
+    # ... existing drivers ...
+    "your_modem": "app.drivers.your_modem.YourModemDriver",
+}
+
+DRIVER_DISPLAY_NAMES = {
+    # ... existing drivers ...
+    "your_modem": "Your Modem Display Name",
+}
+```
+
+### 4. Add UI Defaults (optional)
+
+If your modem has a known default IP or username, add defaults to `toggleUsernameField()` in both `app/templates/setup.html` and `app/templates/settings.html`:
+
+```javascript
+} else if(modemType === 'your_modem') {
+    if(!urlField.value || urlField.value === 'http://192.168.178.1') {
+        urlField.value = 'http://YOUR.DEFAULT.IP';
+    }
+    if(!usernameField.value) {
+        usernameField.value = 'admin';
+    }
+    usernameField.placeholder = 'admin';
+}
+```
+
+### 5. Add Dependencies
+
+If your driver needs additional Python packages (e.g. `beautifulsoup4` for HTML parsing), add them to `requirements.txt`.
+
+### 6. Verify
+
+```bash
+# Import check
+python -c "from app.drivers.your_modem import YourModemDriver"
+
+# Docker build
+docker build -t docsight:test .
+```
+
+## Tips
+
+- **Timeouts:** Some modems are slow (TC4400 takes ~20s). Set appropriate timeouts (default in other drivers: 10s).
+- **Session management:** Invalidate session state on errors so the next poll cycle triggers a fresh login.
+- **Only locked channels:** Skip channels that aren't in "Locked" state.
+- **Frequency units:** Modems report frequencies in Hz, kHz, or MHz. Normalize to MHz in your driver.
+- **Error handling:** Raise `RuntimeError` with descriptive messages. The polling loop catches these and retries on the next cycle.
 
 ## Reference Implementations
 
-- `app/fritzbox.py` — The FRITZ!Box driver (current production driver)
-- `app/analyzer.py` — Analyzer that transforms raw data into the standard format (lines 153–233)
+| Driver | Complexity | Good example for |
+|---|---|---|
+| `app/drivers/fritzbox.py` | Simple | Wrapping an existing module |
+| `app/drivers/tc4400.py` | Medium | HTML scraping, Basic Auth |
+| `app/drivers/ultrahub7.py` | Complex | Encrypted auth, JSON API |
+| `app/drivers/vodafone_station.py` | Complex | Multi-variant auto-detection |
 
 ## Wanted Drivers
 
-| Modem | Issue | Notes |
-|---|---|---|
-| **Vodafone Station** (CommScope/Arris TG3442DE) | [#14](https://github.com/itsDNNS/docsight/issues/14) | Most common ISP modem in Germany. [PR #13](https://github.com/itsDNNS/docsight/pull/13) in progress |
-| **Technicolor TC4400** | [#24](https://github.com/itsDNNS/docsight/issues/24) | Popular standalone DOCSIS 3.1 modem. `help wanted` |
-| **Arris / Sagemcom** | — | Cover the long tail of ISP hardware |
-| **SNMP generic driver** | — | For modems that expose DOCSIS MIBs via SNMP |
+| Modem | Notes |
+|---|---|
+| Sagemcom F@st series | Common ISP router in several EU countries |
+| SNMP generic driver | For modems exposing DOCSIS MIBs via SNMP |
+| Arris SB8200 / S33 | Popular standalone modems (US market) |
 
-## Future: Collector Architecture
-
-In DOCSight v2.0 ([Milestone](https://github.com/itsDNNS/docsight/milestone/1)), modem drivers will be integrated into a unified Collector interface ([#23](https://github.com/itsDNNS/docsight/issues/23)). The driver functions described above will remain the same — the Collector wraps them with a standardized `collect()` method.
+Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!

@@ -13,8 +13,9 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ⬜ **Ping Monitor** — Built-in latency/jitter tracking with gaming quality index ([#20](https://github.com/itsDNNS/docsight/issues/20))
 - ⬜ **Modulation Watchdog & Power Drift Detection** — Early warning for signal degradation ([#21](https://github.com/itsDNNS/docsight/issues/21))
 - ⬜ **Smokeping Integration** — External latency correlation ([#22](https://github.com/itsDNNS/docsight/issues/22))
-- ⬜ **Vodafone Station Support** — CommScope/Arris TG3442DE driver ([#14](https://github.com/itsDNNS/docsight/issues/14))
-- ⬜ **Technicolor TC4400 Support** — Standalone DOCSIS 3.1 modem driver ([#24](https://github.com/itsDNNS/docsight/issues/24)) `help wanted`
+- ✅ **Vodafone Station Support** — CGA6444VF/CGA4322DE + TG3442DE with auto-detection ([#14](https://github.com/itsDNNS/docsight/issues/14))
+- ✅ **Technicolor TC4400 Support** — Standalone DOCSIS 3.1 modem driver ([#24](https://github.com/itsDNNS/docsight/issues/24))
+- ✅ **Vodafone Ultra Hub 7 Support** — Sercomm DOCSIS 3.1 router ([#29](https://github.com/itsDNNS/docsight/issues/29))
 
 ## Modulation & Signal Intelligence
 - ✅ **Modulation Watchdog**: Track and alert on QAM modulation changes per channel with severity based on QAM hierarchy
@@ -36,6 +37,9 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ✅ **ThinkBroadband BQM**: Daily broadband quality graph archive
 - ✅ **Speedtest Tracker**: Speed test history with charts and caching
 - ✅ **Configurable HA Discovery Prefix**: Support non-standard Home Assistant discovery prefixes ([#12](https://github.com/itsDNNS/docsight/issues/12))
+- ✅ **MQTT LWT & Availability**: Sensors show as unavailable when DOCSight is offline ([#36](https://github.com/itsDNNS/docsight/issues/36))
+- ✅ **Public URL for HA**: User-defined `PUBLIC_URL` for device configuration link ([#37](https://github.com/itsDNNS/docsight/issues/37))
+- ✅ **MQTT TLS**: Automatic TLS on port 8883 with optional insecure mode
 
 ## Enhanced Dashboard
 - ✅ **Changelog Splash**: "What's New" dialog on version updates
@@ -45,10 +49,11 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ⬜ Network uptime calendar: Month-view heatmap of daily quality
 
 ## Multi-Modem Support
-- ⬜ Plugin architecture for modem drivers
-- ⬜ **Arris / Technicolor / Sagemcom drivers**
+- ✅ **Driver architecture**: Class-based `ModemDriver` with registry and auto-loading
+- ✅ **Vodafone Station** (CGA + TG variants), **Technicolor TC4400**, **Ultra Hub 7**
+- ✅ Community-contributed drivers with [documentation template](Adding-Modem-Support)
+- ⬜ Sagemcom F@st series
 - ⬜ SNMP-based generic driver
-- ⬜ Community-contributed drivers with documentation template
 
 ---
 

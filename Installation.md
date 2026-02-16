@@ -494,7 +494,7 @@ Common causes:
 <details>
 <summary><strong>"My modem/router is not supported"</strong></summary>
 
-DOCSight currently supports AVM FRITZ!Box Cable models. Support for other DOCSIS modems (Arris, Technicolor, Sagemcom, Vodafone Station) is on the [roadmap](README.md#roadmap). If you'd like to help add support for your device, see [CONTRIBUTING.md](CONTRIBUTING.md).
+DOCSight supports AVM FRITZ!Box, Technicolor TC4400, Vodafone Station (CGA + TG variants), and Vodafone Ultra Hub 7. For other DOCSIS modems, check the [Roadmap](Roadmap) or see [Adding Modem Support](Adding-Modem-Support) to contribute a driver.
 
 </details>
 

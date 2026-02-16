@@ -20,13 +20,30 @@ DOCSight publishes two types of MQTT messages:
 | **Discovery configs** | `homeassistant/sensor/docsight/…/config` | Tells HA which sensors exist and where to find their data |
 | **Sensor data** | `{topic_prefix}/health`, `{topic_prefix}/channel/…` | The actual measurement values |
 
-The discovery prefix is currently hardcoded to `homeassistant`, which is the Home Assistant default. If you changed your HA discovery prefix, DOCSight won't work out of the box yet (configurable discovery prefix is planned).
+The discovery prefix defaults to `homeassistant` (the HA default). If you changed your HA discovery prefix, set `MQTT_DISCOVERY_PREFIX` accordingly in DOCSight (Settings or `.env`).
+
+## Availability
+
+DOCSight uses MQTT Last Will and Testament (LWT) so that sensors show as **unavailable** in Home Assistant when DOCSight is offline:
+
+- On connect: publishes `online` to `{topic_prefix}/status` (retained)
+- On clean shutdown: publishes `offline` before disconnecting
+- On unexpected disconnect: the broker automatically publishes `offline` via LWT
+
+All sensors reference this status topic. No manual configuration needed.
+
+## Device Link
+
+By default, the HA device page links to `http://docsight:{port}`. If DOCSight runs behind a reverse proxy, set `PUBLIC_URL` in your `.env` (e.g. `https://docsight.example.com`) so the link works from anywhere.
+
+## TLS
+
+DOCSight automatically enables TLS when using MQTT port `8883`. For self-signed certificates, set `MQTT_TLS_INSECURE=true` in your `.env` to skip certificate verification.
 
 ## Important
 
 - The **Topic Prefix** in DOCSight Settings is **not** the HA discovery prefix. It only controls where your data gets published.
-- Your Home Assistant MQTT integration must use the default discovery prefix `homeassistant` for auto-discovery to work.
-- If you see data in your MQTT broker (e.g. via MQTT Explorer) but HA doesn't detect the sensors, the discovery prefix mismatch is the most likely cause.
+- If you see data in your MQTT broker (e.g. via MQTT Explorer) but HA doesn't detect the sensors, a discovery prefix mismatch is the most likely cause.
 
 ## Sensors
 
@@ -68,7 +85,8 @@ Each DOCSIS channel gets its own sensor:
 5. Restart DOCSight after changing MQTT settings
 
 ### Sensors appear but show "unavailable"
-- DOCSight may not be polling yet. Wait for the next poll cycle or trigger a manual poll from the dashboard.
+- DOCSight may not be running. Check `docker ps` and `docker logs docsight`.
+- If DOCSight just started, wait for the first poll cycle or trigger a manual poll from the dashboard.
 - Check DOCSight logs for MQTT connection errors.
 
 ## Example Automations
