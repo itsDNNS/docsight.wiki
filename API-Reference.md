@@ -70,6 +70,15 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | GET | `/api/attachments/<id>` | Yes | Download attachment file |
 | DELETE | `/api/attachments/<id>` | Yes | Delete single attachment |
 
+### BNetzA / Broadband Measurement
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| POST | `/api/bnetz/upload` | Yes | Upload BNetzA measurement PDF (multipart/form-data, field: `file`) |
+| GET | `/api/bnetz/measurements` | Yes | List all uploaded measurement campaigns with individual results |
+| GET | `/api/bnetz/pdf/<id>` | Yes | Download original uploaded PDF |
+| DELETE | `/api/bnetz/<id>` | Yes | Delete a measurement campaign and its data |
+
 ### External Integrations
 
 | Method | Path | Auth | Description |

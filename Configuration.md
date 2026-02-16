@@ -65,6 +65,7 @@ Copy `.env.example` to `.env` and edit:
 | `SMOKEPING_URL` | | Smokeping base URL (optional) |
 | `SMOKEPING_TARGETS` | | Comma-separated Smokeping targets (optional) |
 | `GAMING_QUALITY_ENABLED` | `true` | Show [gaming quality badge](Features-Gaming-Quality) in dashboard |
+| `BNETZ_ENABLED` | `true` | Show [BNetzA integration](Features-BNetzA) in sidebar and dashboard |
 
 ## Settings Sections
 
@@ -73,7 +74,7 @@ The settings page is organized into sections:
 1. **Modem** -- Modem type, URL, credentials, ISP name
 2. **General** -- Poll interval, history retention, language, admin password
 3. **Integrations** -- Speedtest Tracker, BQM, Smokeping, MQTT (collapsible sections)
-4. **Appearance** -- Theme (dark/light), gaming quality index toggle
+4. **Appearance** -- Theme (dark/light), gaming quality index toggle, BNetzA integration toggle
 
 Optional sections (Speedtest, BQM, Smokeping, MQTT) are collapsed by default. Click to expand.
 

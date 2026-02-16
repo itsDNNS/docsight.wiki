@@ -16,6 +16,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ✅ **Vodafone Station Support** -- CGA6444VF/CGA4322DE + TG3442DE with auto-detection ([#14](https://github.com/itsDNNS/docsight/issues/14))
 - ✅ **Technicolor TC4400 Support** -- Standalone DOCSIS 3.1 modem driver ([#24](https://github.com/itsDNNS/docsight/issues/24))
 - ✅ **Vodafone Ultra Hub 7 Support** -- Sercomm DOCSIS 3.1 router ([#29](https://github.com/itsDNNS/docsight/issues/29))
+- ✅ **BNetzA Integration** -- Upload and analyze official Breitbandmessung PDF protocols ([#28](https://github.com/itsDNNS/docsight/issues/28))
 
 ## Modulation & Signal Intelligence
 - ✅ **Modulation Watchdog**: Track and alert on QAM modulation changes per channel with severity based on QAM hierarchy

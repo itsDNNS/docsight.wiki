@@ -333,6 +333,17 @@ When you open DOCSight for the first time, a setup wizard guides you through the
 
 Click **Test Connection** to verify. If it works, you're almost done.
 
+> **💡 Modem-Specific Tips**
+>
+> <details>
+> <summary><strong>Vodafone Station (CGA / TG)</strong></summary>
+>
+> - **Default IP:** `http://192.168.0.1` (CGA variants). TG variants may differ depending on ISP provisioning.
+> - **Username:** Always `admin`
+> - **Auto-Detection:** DOCSight automatically detects whether your Vodafone Station is a CGA (Compal, JSON API) or TG (Arris/Technicolor, AES-CCM encrypted API) variant. Just select `vodafone_station` as modem type.
+>
+> </details>
+
 > **💡 Tip: Create a dedicated user for DOCSight**
 >
 > Instead of your main admin account, create a separate user on your router. This is more secure and lets you revoke access without changing your admin password.

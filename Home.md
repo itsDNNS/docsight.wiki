@@ -27,6 +27,7 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 - **[Gaming Quality Index](Features-Gaming-Quality)** -- A-F grade for gaming readiness
 - **[Speedtest Integration](Features-Speedtest)** -- Connect your Speedtest Tracker instance
 - **[Incident Journal](Features-Incident-Journal)** -- Document ISP issues with attachments
+- **[BNetzA Integration](Features-BNetzA)** -- Official German broadband measurement protocols
 - **[BQM Integration](Features-BQM)** -- ThinkBroadband broadband quality graphs
 - **[Smokeping Integration](Features-Smokeping)** -- Live latency graphs from your Smokeping instance
 - **[LLM Export](Features-LLM-Export)** -- Generate reports for AI analysis
