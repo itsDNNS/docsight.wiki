@@ -43,8 +43,10 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ✅ **MQTT TLS**: Automatic TLS on port 8883 with optional insecure mode
 
 ## Enhanced Dashboard
-- ✅ **Changelog Splash**: "What's New" dialog on version updates
 - ✅ **Manual Poll Buttons**: On-demand data refresh
+- ✅ **Live Countdown**: Auto-refresh countdown timer in topbar
+- ✅ **Update Check**: GitHub release check with sidebar badge
+- ✅ **Sponsor Link**: GitHub Sponsors link in sidebar
 - ⬜ Combined timeline: All data sources on a single time axis
 - ⬜ Segment load indicator: Visualize peak-hour degradation patterns
 - ⬜ Network uptime calendar: Month-view heatmap of daily quality
