@@ -41,7 +41,7 @@ Copy `.env.example` to `.env` and edit:
 | `BOOKED_UPLOAD` | `0` | Your booked upload speed in Mbit/s (for speedtest color coding) |
 | `SMOKEPING_URL` | | Smokeping base URL (optional) |
 | `SMOKEPING_TARGETS` | | Comma-separated Smokeping targets (optional) |
-| `GAMING_QUALITY_ENABLED` | `false` | Show gaming quality badge in dashboard (optional) |
+| `GAMING_QUALITY_ENABLED` | `true` | Show gaming quality badge in dashboard |
 
 ## Settings Sections
 

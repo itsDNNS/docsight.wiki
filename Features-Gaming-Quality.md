@@ -32,19 +32,17 @@ For the full score, set up [Speedtest Tracker](Speedtest-Tracker-Setup).
 
 ## Enabling the Gaming Quality Index
 
-The Gaming Quality Index is **disabled by default**. To enable it:
+The Gaming Quality Index is **enabled by default**. To disable it:
 
 1. Go to **Settings > Appearance**
-2. Set **Gaming Quality Index** to "Enabled"
+2. Set **Gaming Quality Index** to "Disabled"
 3. Save
 
 Or via environment variable:
 
 ```
-GAMING_QUALITY_ENABLED=true
+GAMING_QUALITY_ENABLED=false
 ```
-
-In **Demo Mode**, the gaming index is always enabled.
 
 ## Dashboard Badge
 
