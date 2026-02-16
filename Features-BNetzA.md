@@ -50,7 +50,7 @@ The BNetzA section in the sidebar shows all uploaded campaigns. Each campaign is
 
 ## Correlation Timeline
 
-BNetzA measurement data appears as data points in the [Correlation Analysis](Features-Correlation-Analysis) timeline. This lets you cross-reference officially measured speeds with your DOCSIS signal health at the same point in time, strengthening your evidence if you need to file a complaint.
+BNetzA measurement data appears as data points in the [Correlation Analysis](Features-Correlation-Analysis) timeline. This lets you cross-reference officially measured speeds with your DOCSIS signal health at the same point in time, strengthening your evidence if you need to [file a complaint](Filing-a-Complaint).
 
 ## Enabling and Disabling
 

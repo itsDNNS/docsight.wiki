@@ -87,6 +87,33 @@ Stralsunder Straße 60
 Germany
 ```
 
+#### O2 / Telefonica
+
+**Online:**
+- **Mein O2:** https://www.o2online.de/mein-o2
+- Störung melden in the service section
+
+**Email:**
+- `kundenservice@o2online.de`
+- Subject: `Beschwerde - Kabelinternet - Kundennummer: [YOUR_NUMBER]`
+
+**Phone:**
+- 089 787 979 400 (Technical Support)
+
+**Mail:**
+```
+Telefonica Germany GmbH & Co. OHG
+Kundenbetreuung
+Georg-Brauchle-Ring 50
+80992 München
+Germany
+```
+
+**Escalation Path:**
+1. Online ticket via Mein O2 (wait 7 days)
+2. Email to Kundenservice (wait 14 days)
+3. Bundesnetzagentur complaint (see below)
+
 #### 1&1 / Versatel
 
 **Online:**
@@ -99,6 +126,20 @@ Germany
 
 **Phone:**
 - 0721 960 9121 (Technical Support)
+
+**Mail:**
+```
+1&1 Telecom GmbH
+Kundenservice
+Elgendorfer Strasse 57
+56410 Montabaur
+Germany
+```
+
+**Escalation Path:**
+1. Control Center ticket (wait 7 days)
+2. Email to info@1und1.de (wait 14 days)
+3. Bundesnetzagentur complaint (see below)
 
 #### Deutsche Telekom (Cable)
 
@@ -254,8 +295,9 @@ If your ISP doesn't respond or resolve the issue, escalate to the **Bundesnetzag
 
 1. **Use official Breitbandmessung tool:**
    - Download: https://www.breitbandmessung.de/
-   - Run 10+ measurements at different times
+   - Run a measurement campaign (30 measurements over at least 3 days)
    - Generate official measurement report
+   - See [BNetzA Integration](Features-BNetzA) for how to upload the report into DOCSight
 
 2. **Gather DOCSight evidence:**
    - Export Technical Report PDF
