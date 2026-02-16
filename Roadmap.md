@@ -45,8 +45,10 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 ## Enhanced Dashboard
 - ✅ **Manual Poll Buttons**: On-demand data refresh
 - ✅ **Live Countdown**: Auto-refresh countdown timer in topbar
-- ✅ **Update Check**: GitHub release check with sidebar badge
+- ✅ **Update Check**: GitHub release check with sidebar badge (non-blocking background check)
 - ✅ **Sponsor Link**: GitHub Sponsors link in sidebar
+- ✅ **Signal Threshold Lines**: Dashed reference lines (good/warn/critical) in Signal Trends and Channel Timeline
+- ✅ **Rolling Trend Ranges**: Week = last 7 days (intraday), Month = last 30 days
 - ⬜ Combined timeline: All data sources on a single time axis
 - ⬜ Segment load indicator: Visualize peak-hour degradation patterns
 - ⬜ Network uptime calendar: Month-view heatmap of daily quality
@@ -57,6 +59,10 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ✅ Community-contributed drivers with [documentation template](Adding-Modem-Support)
 - ⬜ Sagemcom F@st series
 - ⬜ SNMP-based generic driver
+
+## Resilience & Performance
+- ✅ **Offline-Safe Web UI**: GitHub update check runs in background thread, never blocks page loads
+- ⬜ **Parallel Collector Polling**: Run collectors in ThreadPoolExecutor to prevent timeout accumulation ([#39](https://github.com/itsDNNS/docsight/issues/39))
 
 ---
 
