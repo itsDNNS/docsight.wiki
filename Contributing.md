@@ -41,19 +41,42 @@ Dev container runs on port **8766** (production uses 8765).
 
 ```
 app/
-  main.py            — Entrypoint, polling loop, thread management
-  web.py             — Flask routes and API endpoints
-  analyzer.py        — DOCSIS channel health analysis
-  fritzbox.py        — FritzBox data.lua API client
-  config.py          — Configuration management (env + config.json)
-  storage.py         — SQLite snapshot storage
-  event_detector.py  — Signal anomaly detection
-  mqtt_publisher.py  — MQTT Auto-Discovery for Home Assistant
-  report.py          — Incident Report PDF generator (fpdf2)
-  speedtest.py       — Speedtest Tracker API client
-  thinkbroadband.py  — BQM integration
-  i18n/              — Translation files (EN/DE/FR/ES JSON)
-  fonts/             — Bundled DejaVu fonts for PDF generation
-  templates/         — Jinja2 HTML templates
-tests/               — pytest test suite (175+ tests)
+  main.py            -- Entrypoint, polling loop, thread management
+  web.py             -- Flask routes and API endpoints
+  analyzer.py        -- DOCSIS channel health analysis
+  config.py          -- Configuration management (env + config.json)
+  storage.py         -- SQLite snapshot storage
+  event_detector.py  -- Signal anomaly detection
+  mqtt_publisher.py  -- MQTT Auto-Discovery for Home Assistant
+  report.py          -- Incident Report PDF generator (fpdf2)
+  speedtest.py       -- Speedtest Tracker API client
+  thinkbroadband.py  -- BQM integration
+  gaming_index.py    -- Gaming Quality Index scoring
+  collectors/        -- Unified collector framework
+    base.py          -- BaseCollector with interval/retry logic
+    modem.py         -- DOCSIS modem data collector
+    speedtest.py     -- Speedtest Tracker collector
+    bqm.py           -- ThinkBroadband BQM collector
+    demo.py          -- Synthetic data for demo mode
+  drivers/           -- Modem driver implementations
+    base.py          -- ModemDriver abstract base class
+    fritzbox.py      -- AVM FRITZ!Box (data.lua API)
+    tc4400.py        -- Technicolor TC4400 (HTTP + HTML scraping)
+    ultrahub7.py     -- Vodafone Ultra Hub 7 (AES-CCM + JSON)
+    vodafone_station.py -- Vodafone Station CGA/TG (auto-detection)
+  i18n/              -- Translation files (EN/DE/FR/ES JSON)
+  fonts/             -- Bundled DejaVu fonts for PDF generation
+  templates/         -- Jinja2 HTML templates
+  static/            -- CSS, JS, icons
+tests/               -- pytest test suite
 ```
+
+## Collector Architecture
+
+DOCSight v2 uses a **unified collector framework** where each data source (modem, speedtest, BQM) is an independent collector with its own poll interval, retry logic, and failure tracking.
+
+All collectors inherit from `BaseCollector` and implement `collect()`. The main polling loop ticks every second and lets each collector decide when it's time to poll via `should_poll()`. This keeps the orchestrator flat and simple while supporting different intervals per source.
+
+To add a new data source, create a collector in `app/collectors/` and register it in `app/collectors/__init__.py`. See the existing collectors for the pattern.
+
+For adding new **modem drivers**, see [Adding Modem Support](Adding-Modem-Support).

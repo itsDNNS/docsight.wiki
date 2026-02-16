@@ -16,43 +16,73 @@ Access `/settings` at any time to change configuration, set an admin password, o
 
 Copy `.env.example` to `.env` and edit:
 
+### Modem
+
 | Variable | Default | Description |
 |---|---|---|
 | `MODEM_TYPE` | `fritzbox` | Modem driver (`fritzbox`, `tc4400`, `ultrahub7`, `vodafone_station`) |
 | `MODEM_URL` | `http://192.168.178.1` | Modem URL |
 | `MODEM_USER` | | Modem username |
 | `MODEM_PASSWORD` | | Modem password |
-| `MQTT_HOST` | | MQTT broker host (optional) |
+| `ISP_NAME` | | Your ISP name (used in complaint letters and reports) |
+
+### General
+
+| Variable | Default | Description |
+|---|---|---|
+| `POLL_INTERVAL` | `900` | Polling interval in seconds (60--14400) |
+| `HISTORY_DAYS` | `0` | Snapshot retention in days (0 = unlimited) |
+| `SNAPSHOT_TIME` | `06:00` | Daily snapshot time (HH:MM, used for trend aggregation) |
+| `WEB_PORT` | `8765` | Web UI port |
+| `ADMIN_PASSWORD` | | Web UI password protection (hashed with scrypt, optional) |
+| `LANGUAGE` | `en` | UI language (`en`, `de`, `fr`, `es`) |
+| `THEME` | `dark` | UI theme (`dark` or `light`) |
+| `LOG_LEVEL` | `INFO` | Logging verbosity (`DEBUG`, `INFO`, `WARNING`, `ERROR`) |
+| `DEMO_MODE` | `false` | Enable demo mode with synthetic data (no real modem needed) |
+
+### MQTT / Home Assistant
+
+| Variable | Default | Description |
+|---|---|---|
+| `MQTT_HOST` | | MQTT broker host (optional, enables HA integration) |
 | `MQTT_PORT` | `1883` | MQTT broker port (`8883` enables TLS automatically) |
 | `MQTT_USER` | | MQTT username (optional) |
 | `MQTT_PASSWORD` | | MQTT password (optional) |
-| `MQTT_TLS_INSECURE` | `false` | Disable TLS certificate verification (for self-signed certs on port 8883) |
+| `MQTT_TLS_INSECURE` | `false` | Disable TLS certificate verification (for self-signed certs) |
 | `MQTT_TOPIC_PREFIX` | `docsight` | MQTT topic prefix for sensor data |
 | `MQTT_DISCOVERY_PREFIX` | `homeassistant` | Home Assistant MQTT discovery prefix |
-| `POLL_INTERVAL` | `900` | Polling interval in seconds |
-| `WEB_PORT` | `8765` | Web UI port |
 | `PUBLIC_URL` | | Public URL for HA device link (e.g. `https://docsight.example.com`) |
-| `HISTORY_DAYS` | `0` | Snapshot retention in days (0 = unlimited) |
-| `ADMIN_PASSWORD` | | Web UI password (optional) |
-| `BQM_URL` | | ThinkBroadband BQM share URL (.png, optional) |
+
+### Integrations
+
+| Variable | Default | Description |
+|---|---|---|
 | `SPEEDTEST_TRACKER_URL` | | Speedtest Tracker URL (optional) |
 | `SPEEDTEST_TRACKER_TOKEN` | | Speedtest Tracker API token (optional) |
 | `BOOKED_DOWNLOAD` | `0` | Your booked download speed in Mbit/s (for speedtest color coding) |
 | `BOOKED_UPLOAD` | `0` | Your booked upload speed in Mbit/s (for speedtest color coding) |
+| `BQM_URL` | | ThinkBroadband BQM share URL (.png, optional) |
 | `SMOKEPING_URL` | | Smokeping base URL (optional) |
 | `SMOKEPING_TARGETS` | | Comma-separated Smokeping targets (optional) |
-| `GAMING_QUALITY_ENABLED` | `true` | Show gaming quality badge in dashboard |
+| `GAMING_QUALITY_ENABLED` | `true` | Show [gaming quality badge](Features-Gaming-Quality) in dashboard |
 
 ## Settings Sections
 
 The settings page is organized into sections:
 
-1. **Modem** — Modem type, URL, credentials, ISP name
-2. **General** — Poll interval, history retention, language, admin password
-3. **Integrations** — Speedtest Tracker, BQM, Smokeping, MQTT (collapsible sections)
-4. **Appearance** — Theme (dark/light), gaming quality index toggle
+1. **Modem** -- Modem type, URL, credentials, ISP name
+2. **General** -- Poll interval, history retention, language, admin password
+3. **Integrations** -- Speedtest Tracker, BQM, Smokeping, MQTT (collapsible sections)
+4. **Appearance** -- Theme (dark/light), gaming quality index toggle
 
 Optional sections (Speedtest, BQM, Smokeping, MQTT) are collapsed by default. Click to expand.
+
+## Security
+
+- **Passwords at rest:** Modem password, MQTT password, and Speedtest Tracker token are encrypted with Fernet (AES-128-CBC). The encryption key is stored in `.config_key` inside the data volume.
+- **Admin password:** Hashed with scrypt (via Werkzeug). The plaintext is never stored.
+- **Session:** 24-hour persistent session cookies (HTTPOnly, SameSite=Strict).
+- **Legacy migration:** Old `fritz_*` config keys and `FRITZ_*` environment variables are automatically migrated to `modem_*` on startup.
 
 ## Speedtest Color Coding
 
@@ -61,7 +91,7 @@ The speedtest card on the dashboard uses color coding to show how your actual sp
 | Ratio | Color | Meaning |
 |---|---|---|
 | ≥ 80% | 🟢 Green | Getting what you pay for |
-| 50–80% | 🟡 Yellow | Below expected performance |
+| 50-80% | 🟡 Yellow | Below expected performance |
 | < 50% | 🔴 Red | Significantly below booked speed |
 
 DOCSight automatically uses your modem's connection info to determine the booked speed (where supported). You can also set it manually in Settings under "Booked Download" and "Booked Upload".

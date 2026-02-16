@@ -15,7 +15,7 @@ Get DOCSight running in under 10 minutes. No programming knowledge required.
 
 ## Step 1: Install Docker
 
-Docker runs applications in isolated "containers" — think of it as a lightweight virtual machine. DOCSight runs inside one of these containers.
+Docker runs applications in isolated "containers" -- think of it as a lightweight virtual machine. DOCSight runs inside one of these containers.
 
 **Already have Docker?** [Skip to Step 2 →](#step-2-start-docsight)
 
@@ -26,7 +26,7 @@ Docker runs applications in isolated "containers" — think of it as a lightweig
 2. Run the installer and follow the prompts
 3. When asked, enable **WSL 2** (recommended) or Hyper-V
 4. Restart your computer when prompted
-5. Open Docker Desktop — wait until the status indicator turns green ("Engine running")
+5. Open Docker Desktop -- wait until the status indicator turns green ("Engine running")
 
 > **Requirements:** Windows 10 (64-bit, version 2004+) or Windows 11. Docker Desktop is free for personal use.
 
@@ -45,7 +45,7 @@ You should see something like `Docker version 27.x.x`.
    - **Apple Silicon (M1/M2/M3/M4):** Download the "Apple Silicon" version
    - **Intel Mac:** Download the "Intel chip" version
 2. Open the `.dmg` file and drag Docker to your Applications folder
-3. Open Docker from Applications — allow it when macOS asks for permissions
+3. Open Docker from Applications -- allow it when macOS asks for permissions
 4. Wait until the whale icon in the menu bar stops animating ("Engine running")
 
 To verify: Open **Terminal** and type:
@@ -353,7 +353,7 @@ Click **Test Connection** to verify. If it works, you're almost done.
 
 | Field | Description | Default |
 |---|---|---|
-| **ISP Name** | Your internet provider (shown in reports) | — |
+| **ISP Name** | Your internet provider (shown in reports) | -- |
 | **Poll Interval** | How often to read data (in seconds) | `900` (15 min) |
 | **History Days** | How long to keep data (0 = forever) | `0` |
 
@@ -494,7 +494,15 @@ Common causes:
 <details>
 <summary><strong>"My modem/router is not supported"</strong></summary>
 
-DOCSight supports AVM FRITZ!Box, Technicolor TC4400, Vodafone Station (CGA + TG variants), and Vodafone Ultra Hub 7. For other DOCSIS modems, check the [Roadmap](Roadmap) or see [Adding Modem Support](Adding-Modem-Support) to contribute a driver.
+DOCSight supports the following DOCSIS cable modems:
+
+- **AVM FRITZ!Box** (Cable models with DOCSIS)
+- **Vodafone Station CGA6444VF / CGA4322DE** (JSON API, double PBKDF2 auth)
+- **Vodafone Station TG3442DE** (Arris, AES-CCM encrypted auth)
+- **Technicolor TC4400** (standalone DOCSIS 3.1 modem)
+- **Vodafone Ultra Hub 7** (Sercomm DOCSIS 3.1 router)
+
+For other DOCSIS modems, check the [Roadmap](Roadmap) or see [Adding Modem Support](Adding-Modem-Support) to contribute a driver.
 
 </details>
 

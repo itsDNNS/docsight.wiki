@@ -23,8 +23,8 @@ When a channel's modulation changes, the timeline shows each change as a color-c
 
 | Color | Meaning |
 |-------|---------|
-| 🟢 Green | Upgrade (e.g. 16QAM → 64QAM) |
-| 🔴 Red | Downgrade (e.g. 64QAM → 16QAM) |
+| 🟢 Green | Upgrade (e.g. 16QAM -> 64QAM) |
+| 🔴 Red | Downgrade (e.g. 64QAM -> 16QAM) |
 | 🔵 Cyan | Stable / initial value |
 
 This makes it easy to spot when your ISP's CMTS is struggling with your return path.
@@ -32,10 +32,10 @@ This makes it easy to spot when your ISP's CMTS is struggling with your return p
 ## Time Ranges
 
 Choose from:
-- **1 Day** — detailed intraday view
-- **3 Days** — short-term trends
-- **7 Days** — weekly overview (default)
-- **30 Days** — monthly perspective
+- **1 Day** -- detailed intraday view
+- **3 Days** -- short-term trends
+- **7 Days** -- weekly overview (default)
+- **30 Days** -- monthly perspective
 
 ## API Endpoints
 

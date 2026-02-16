@@ -32,7 +32,7 @@ Click any card to expand it and see per-channel details.
 
 The speed card automatically compares your actual speed against your booked speed (from Fritz!Box connection info or manual settings):
 - 🟢 ≥ 80% of booked speed
-- 🟡 50–80% of booked speed
+- 🟡 50-80% of booked speed
 - 🔴 < 50% of booked speed
 
 ## Channel Details

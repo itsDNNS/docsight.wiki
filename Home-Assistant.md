@@ -51,9 +51,9 @@ DOCSight automatically enables TLS when using MQTT port `8883`. For self-signed 
 
 Each DOCSIS channel gets its own sensor:
 
-- `sensor.docsight_ds_ch{id}` — State: Power (dBmV)
+- `sensor.docsight_ds_ch{id}` -- State: Power (dBmV)
   - Attributes: frequency, modulation, snr, errors, docsis_version, health
-- `sensor.docsight_us_ch{id}` — State: Power (dBmV)
+- `sensor.docsight_us_ch{id}` -- State: Power (dBmV)
   - Attributes: frequency, modulation, multiplex, docsis_version, health
 
 ### Summary Sensors (16)

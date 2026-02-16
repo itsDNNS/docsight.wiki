@@ -1,0 +1,106 @@
+# API Reference
+
+DOCSight exposes a REST API for all dashboard functionality. All `/api/*` endpoints return JSON unless noted otherwise.
+
+## Authentication
+
+When an admin password is set, all API endpoints (except `/health` and `/login`) require an active session. Unauthenticated requests are redirected to `/login`.
+
+Login uses rate limiting: 5 attempts per 15-minute window with exponential backoff.
+
+## Endpoints
+
+### Health & Status
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/health` | No | Health check. Returns `{"status": "ok", "health": "good/marginal/poor"}` |
+| GET | `/api/collectors/status` | Yes | Status of all data collectors (last poll, next poll, failure count) |
+
+### Configuration
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| POST | `/api/config` | Yes | Save configuration. Body: JSON with config keys |
+| POST | `/api/test-modem` | Yes | Test modem connection with given credentials |
+| POST | `/api/test-mqtt` | Yes | Test MQTT broker connection |
+
+### Data Collection
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| POST | `/api/poll` | Yes | Trigger immediate modem poll (rate limited to 10s intervals) |
+| GET | `/api/snapshots` | Yes | List available snapshot timestamps |
+
+### Trends & Analysis
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/trends?range=day\|week\|month` | Yes | Aggregated trend data for signal metrics |
+| GET | `/api/channels` | Yes | Current DS and US channels from latest snapshot |
+| GET | `/api/channel-history?channel=ID&days=7` | Yes | Per-channel time series (power, SNR, errors, modulation) |
+| GET | `/api/correlation?hours=24` | Yes | Cross-source correlation timeline (modem + speedtest + events) |
+
+### Events
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/events?page=1&per_page=50` | Yes | List detected events with filtering and pagination |
+| GET | `/api/events/count` | Yes | Count of unacknowledged events (for badge display) |
+| POST | `/api/events/<id>/acknowledge` | Yes | Acknowledge a single event |
+| POST | `/api/events/acknowledge-all` | Yes | Acknowledge all unacknowledged events |
+
+### Speedtest
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/speedtest` | Yes | Speedtest results from connected Speedtest Tracker |
+| GET | `/api/speedtest/<id>/signal` | Yes | Closest modem snapshot for a specific speedtest result |
+
+### Incident Journal
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/incidents?page=1` | Yes | List incidents with pagination |
+| POST | `/api/incidents` | Yes | Create new incident entry |
+| GET | `/api/incidents/<id>` | Yes | Get single incident with attachment metadata |
+| PUT | `/api/incidents/<id>` | Yes | Update incident details |
+| DELETE | `/api/incidents/<id>` | Yes | Delete incident (cascades to attachments) |
+| POST | `/api/incidents/<id>/attachments` | Yes | Upload file attachment (multipart/form-data) |
+| GET | `/api/attachments/<id>` | Yes | Download attachment file |
+| DELETE | `/api/attachments/<id>` | Yes | Delete single attachment |
+
+### External Integrations
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/smokeping/targets` | Yes | List configured Smokeping monitoring targets |
+| GET | `/api/smokeping/graph/<target>/<timespan>` | Yes | Proxy Smokeping graph image (returns PNG) |
+| GET | `/api/bqm/dates` | Yes | List dates with archived BQM graphs |
+| GET | `/api/bqm/image/<date>` | Yes | Get BQM graph for specific date (returns PNG) |
+
+### Reports & Export
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/export` | Yes | Generate LLM-ready markdown report of current connection status |
+| GET | `/api/report?days=7` | Yes | Generate PDF incident report (returns application/pdf) |
+| GET | `/api/complaint` | Yes | Generate ISP complaint letter as text |
+
+## Response Format
+
+Success responses:
+
+```json
+{"ok": true, "data": {...}}
+```
+
+Error responses:
+
+```json
+{"ok": false, "error": "Description of what went wrong"}
+```
+
+Image endpoints (`/api/smokeping/graph`, `/api/bqm/image`) return raw PNG data with `Content-Type: image/png`.
+
+The `/api/report` endpoint returns a PDF file with `Content-Type: application/pdf`.
