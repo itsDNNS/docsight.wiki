@@ -22,12 +22,15 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 - **[Dashboard](Features-Dashboard)** — Live monitoring, health assessment, and metric cards
 - **[Signal Trends](Features-Signal-Trends)** — Interactive charts with DOCSIS reference zones
 - **[Channel Timeline](Features-Channel-Timeline)** — Per-channel power, SNR, error, and modulation history
+- **[Correlation Analysis](Features-Correlation-Analysis)** — Unified timeline combining signal, speedtest, and event data
 - **[Event Log](Features-Event-Log)** — Automatic anomaly detection and alert history
+- **[Gaming Quality Index](Features-Gaming-Quality)** — A-F grade for gaming readiness
 - **[Speedtest Integration](Features-Speedtest)** — Connect your Speedtest Tracker instance
 - **[Incident Journal](Features-Incident-Journal)** — Document ISP issues with attachments
 - **[BQM Integration](Features-BQM)** — ThinkBroadband broadband quality graphs
 - **[Smokeping Integration](Features-Smokeping)** — Live latency graphs from your Smokeping instance
 - **[LLM Export](Features-LLM-Export)** — Generate reports for AI analysis
+- **[Demo Mode](Features-Demo-Mode)** — Try DOCSight without a real router
 
 ### Integrations
 - **[Home Assistant (MQTT)](Home-Assistant)** — Auto-discovery sensors for every channel

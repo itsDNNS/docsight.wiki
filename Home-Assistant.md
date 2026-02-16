@@ -56,7 +56,7 @@ Each DOCSIS channel gets its own sensor:
 - `sensor.docsight_us_ch{id}` — State: Power (dBmV)
   - Attributes: frequency, modulation, multiplex, docsis_version, health
 
-### Summary Sensors (14)
+### Summary Sensors (16)
 
 | Sensor | Unit | Description |
 |---|---|---|
@@ -74,6 +74,8 @@ Each DOCSIS channel gets its own sensor:
 | `docsight_us_power_min` | dBmV | Minimum upstream power |
 | `docsight_us_power_max` | dBmV | Maximum upstream power |
 | `docsight_us_power_avg` | dBmV | Average upstream power |
+| `docsight_gaming_quality_score` | % | Gaming quality score (0-100) |
+| `docsight_gaming_quality_grade` | | Gaming quality grade (A/B/C/D/F) |
 
 ## Troubleshooting
 

@@ -11,6 +11,10 @@ At the top, a color-coded health assessment gives you an instant overview:
 
 The banner lists every issue found (e.g., "Upstream power elevated," "High uncorrectable error count") with a plain-language explanation.
 
+## Gaming Quality Badge
+
+When enabled in Settings, a colored badge appears in the hero card showing your connection's gaming readiness as an A-F grade. Hover for the numeric score. See [Gaming Quality Index](Features-Gaming-Quality) for details.
+
 ## Metric Cards
 
 Four expandable cards show your key metrics:

@@ -41,6 +41,7 @@ Copy `.env.example` to `.env` and edit:
 | `BOOKED_UPLOAD` | `0` | Your booked upload speed in Mbit/s (for speedtest color coding) |
 | `SMOKEPING_URL` | | Smokeping base URL (optional) |
 | `SMOKEPING_TARGETS` | | Comma-separated Smokeping targets (optional) |
+| `GAMING_QUALITY_ENABLED` | `false` | Show gaming quality badge in dashboard (optional) |
 
 ## Settings Sections
 
@@ -48,10 +49,8 @@ The settings page is organized into sections:
 
 1. **Modem** — Modem type, URL, credentials, ISP name
 2. **General** — Poll interval, history retention, language, admin password
-3. **Speedtest Tracker** — URL and API token (collapsible)
-4. **ThinkBroadband BQM** — BQM share URL (collapsible)
-5. **Smokeping** — URL and target names (collapsible)
-6. **MQTT Broker** — Host, port, credentials, topic prefix (collapsible)
+3. **Integrations** — Speedtest Tracker, BQM, Smokeping, MQTT (collapsible sections)
+4. **Appearance** — Theme (dark/light), gaming quality index toggle
 
 Optional sections (Speedtest, BQM, Smokeping, MQTT) are collapsed by default. Click to expand.
 
