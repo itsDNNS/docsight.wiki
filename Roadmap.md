@@ -30,6 +30,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 ## Diagnosis & Reporting
 - ✅ **Incident Report Export**: Two-step complaint flow with editable letter + technical PDF
 - ✅ **Incident Journal**: Document ISP issues with attachments
+- ✅ **ISP Contact Directory & Escalation Guide**: Per-provider complaint contacts and BNetzA escalation paths ([#44](https://github.com/itsDNNS/docsight/issues/44))
 - ⬜ **Enhanced LLM Export**: Export with historical context (Events, Speedtests, Journal) and selectable time range (Initial/Update)
 - ⬜ **Before/After Comparison**: Side-by-side overlay of two time periods
 - ⬜ **Plain-Language Explanations**: "What does this mean?" tooltips
