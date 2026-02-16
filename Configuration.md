@@ -39,6 +39,8 @@ Copy `.env.example` to `.env` and edit:
 | `SPEEDTEST_TRACKER_TOKEN` | | Speedtest Tracker API token (optional) |
 | `BOOKED_DOWNLOAD` | `0` | Your booked download speed in Mbit/s (for speedtest color coding) |
 | `BOOKED_UPLOAD` | `0` | Your booked upload speed in Mbit/s (for speedtest color coding) |
+| `SMOKEPING_URL` | | Smokeping base URL (optional) |
+| `SMOKEPING_TARGETS` | | Comma-separated Smokeping targets (optional) |
 
 ## Settings Sections
 
@@ -48,9 +50,10 @@ The settings page is organized into sections:
 2. **General** — Poll interval, history retention, language, admin password
 3. **Speedtest Tracker** — URL and API token (collapsible)
 4. **ThinkBroadband BQM** — BQM share URL (collapsible)
-5. **MQTT Broker** — Host, port, credentials, topic prefix (collapsible)
+5. **Smokeping** — URL and target names (collapsible)
+6. **MQTT Broker** — Host, port, credentials, topic prefix (collapsible)
 
-Optional sections (Speedtest, BQM, MQTT) are collapsed by default. Click to expand.
+Optional sections (Speedtest, BQM, Smokeping, MQTT) are collapsed by default. Click to expand.
 
 ## Speedtest Color Coding
 

@@ -6,13 +6,13 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 
 **[Milestone](https://github.com/itsDNNS/docsight/milestone/1)** | DOCSight v2.0 introduces a standardized data ingestion pipeline so multiple sources can be correlated to build stronger ISP complaint evidence.
 
-- ⬜ **Unified Collector Interface** — Standardized pattern for all data sources ([#23](https://github.com/itsDNNS/docsight/issues/23))
+- ✅ **Unified Collector Interface** — Standardized pattern for all data sources ([#23](https://github.com/itsDNNS/docsight/issues/23))
 - ⬜ **FritzBox Event Log Parser** — Extract T3/T4 Timeout events and DOCSIS error codes ([#17](https://github.com/itsDNNS/docsight/issues/17))
 - ⬜ **OFDMA Channel Analysis** — Subcarrier quality scoring and heatmap visualization ([#18](https://github.com/itsDNNS/docsight/issues/18))
 - ⬜ **Notification System** — Alerts via webhook, Telegram, Discord, email, Gotify/ntfy ([#19](https://github.com/itsDNNS/docsight/issues/19))
 - ⬜ **Ping Monitor** — Built-in latency/jitter tracking with gaming quality index ([#20](https://github.com/itsDNNS/docsight/issues/20))
-- ⬜ **Modulation Watchdog & Power Drift Detection** — Early warning for signal degradation ([#21](https://github.com/itsDNNS/docsight/issues/21))
-- ⬜ **Smokeping Integration** — External latency correlation ([#22](https://github.com/itsDNNS/docsight/issues/22))
+- ✅ **Modulation Watchdog & Power Drift Detection** — Early warning for signal degradation ([#21](https://github.com/itsDNNS/docsight/issues/21))
+- ✅ **Smokeping Integration** — External latency correlation ([#22](https://github.com/itsDNNS/docsight/issues/22))
 - ✅ **Vodafone Station Support** — CGA6444VF/CGA4322DE + TG3442DE with auto-detection ([#14](https://github.com/itsDNNS/docsight/issues/14))
 - ✅ **Technicolor TC4400 Support** — Standalone DOCSIS 3.1 modem driver ([#24](https://github.com/itsDNNS/docsight/issues/24))
 - ✅ **Vodafone Ultra Hub 7 Support** — Sercomm DOCSIS 3.1 router ([#29](https://github.com/itsDNNS/docsight/issues/29))
@@ -35,6 +35,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 
 ## External Monitoring Integration
 - ✅ **ThinkBroadband BQM**: Daily broadband quality graph archive
+- ✅ **Smokeping**: Live latency graphs via proxy integration ([#22](https://github.com/itsDNNS/docsight/issues/22))
 - ✅ **Speedtest Tracker**: Speed test history with charts and caching
 - ✅ **Configurable HA Discovery Prefix**: Support non-standard Home Assistant discovery prefixes ([#12](https://github.com/itsDNNS/docsight/issues/12))
 - ✅ **MQTT LWT & Availability**: Sensors show as unavailable when DOCSight is offline ([#36](https://github.com/itsDNNS/docsight/issues/36))
