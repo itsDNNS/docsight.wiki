@@ -74,34 +74,58 @@ class YourModemDriver(ModemDriver):
 
 ### 2. Return Format for `get_docsis_data()`
 
-Your driver must return a dict with this structure:
+Your driver must return a dict with channel data. There are two supported formats:
+
+**Format A: Pre-split by DOCSIS version (preferred for mixed-mode modems)**
+
+Use this when your modem has both SC-QAM (DOCSIS 3.0) and OFDM/OFDMA (DOCSIS 3.1) channels. This ensures correct SNR interpretation (MSE for 3.0, MER for 3.1) and proper upstream power thresholds.
 
 ```python
 {
-    "docsis": "3.1",  # or "3.0"
+    "channelDs": {
+        "docsis30": [
+            # SC-QAM downstream channels
+            {"channelID": "1", "type": "qam_256", "frequency": "602 MHz",
+             "powerLevel": 3.2, "mse": -37.5, "mer": 37.5,
+             "latency": 0, "corrError": 150, "nonCorrError": 5},
+        ],
+        "docsis31": [
+            # OFDM downstream channels
+            {"channelID": "33", "type": "ofdm", "frequency": "763 MHz",
+             "powerLevel": 5.1, "mse": None, "mer": 39.0,
+             "latency": 0, "corrError": 0, "nonCorrError": 0},
+        ],
+    },
+    "channelUs": {
+        "docsis30": [
+            # SC-QAM upstream channels
+            {"channelID": "1", "type": "qam_64", "frequency": "37 MHz",
+             "powerLevel": 42.0, "multiplex": ""},
+        ],
+        "docsis31": [
+            # OFDMA upstream channels
+            {"channelID": "5", "type": "ofdma", "frequency": "54 MHz",
+             "powerLevel": 38.0, "multiplex": ""},
+        ],
+    },
+}
+```
+
+**Format B: Flat lists with single DOCSIS version**
+
+Use this only when all channels are the same DOCSIS version (e.g., pure DOCSIS 3.0 modem). The analyzer will place all channels into a single bucket.
+
+```python
+{
+    "docsis": "3.0",  # or "3.1"
     "downstream": [
-        {
-            "channelID": "1",
-            "type": "qam_256",          # qam_256, qam_64, ofdm, etc.
-            "frequency": "602 MHz",
-            "powerLevel": 3.2,          # float, dBmV
-            "mse": -37.5,              # float, negative dB (SC-QAM) or None
-            "mer": 37.5,               # float, positive dB (OFDM) or None
-            "latency": 0,
-            "corrError": 150,           # int, correctable errors
-            "nonCorrError": 5,          # int, uncorrectable errors
-        },
-        # ... more channels
+        {"channelID": "1", "type": "qam_256", "frequency": "602 MHz",
+         "powerLevel": 3.2, "mse": -37.5, "mer": 37.5,
+         "latency": 0, "corrError": 150, "nonCorrError": 5},
     ],
     "upstream": [
-        {
-            "channelID": "1",
-            "type": "qam_64",          # qam_64, atdma, ofdma, etc.
-            "frequency": "37 MHz",
-            "powerLevel": 42.0,         # float, dBmV
-            "multiplex": "",            # optional
-        },
-        # ... more channels
+        {"channelID": "1", "type": "qam_64", "frequency": "37 MHz",
+         "powerLevel": 42.0, "multiplex": ""},
     ],
 }
 ```
@@ -112,6 +136,7 @@ Your driver must return a dict with this structure:
 - SC-QAM downstream: set both `mse` (negative) and `mer` (positive)
 - OFDM downstream: set `mse` to `None`, only `mer`
 - Modulation normalized: `qam_256`, `qam_64`, `ofdm`, `ofdma`, `atdma`
+- For mixed-mode modems, always use Format A to avoid incorrect DOCSIS version classification
 
 ### 3. Register the Driver
 

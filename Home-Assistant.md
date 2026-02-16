@@ -47,35 +47,44 @@ DOCSight automatically enables TLS when using MQTT port `8883`. For self-signed 
 
 ## Sensors
 
-### Per-Channel Sensors (~37 DS + 4 US)
+### Enabled by Default
 
-Each DOCSIS channel gets its own sensor:
+DOCSight publishes many entities but only enables the most important ones by default. The rest can be enabled manually in Home Assistant (Settings > Devices > DOCSight > click on any disabled entity > Enable).
 
-- `sensor.docsight_ds_ch{id}` -- State: Power (dBmV)
-  - Attributes: frequency, modulation, snr, errors, docsis_version, health
-- `sensor.docsight_us_ch{id}` -- State: Power (dBmV)
-  - Attributes: frequency, modulation, multiplex, docsis_version, health
-
-### Summary Sensors (16)
+**Enabled by default:**
 
 | Sensor | Unit | Description |
 |---|---|---|
 | `docsight_health` | | Overall health (good/marginal/poor) |
-| `docsight_health_details` | | Detail text |
-| `docsight_ds_total` | | Number of downstream channels |
-| `docsight_ds_power_min` | dBmV | Minimum downstream power |
-| `docsight_ds_power_max` | dBmV | Maximum downstream power |
+| `docsight_health_details` | | Detail text (human-readable issue summary) |
 | `docsight_ds_power_avg` | dBmV | Average downstream power |
 | `docsight_ds_snr_min` | dB | Minimum downstream SNR |
 | `docsight_ds_snr_avg` | dB | Average downstream SNR |
 | `docsight_ds_correctable_errors` | | Total correctable errors |
 | `docsight_ds_uncorrectable_errors` | | Total uncorrectable errors |
-| `docsight_us_total` | | Number of upstream channels |
-| `docsight_us_power_min` | dBmV | Minimum upstream power |
-| `docsight_us_power_max` | dBmV | Maximum upstream power |
 | `docsight_us_power_avg` | dBmV | Average upstream power |
 | `docsight_gaming_quality_score` | % | Gaming quality score (0-100) |
 | `docsight_gaming_quality_grade` | | Gaming quality grade (A/B/C/D/F) |
+
+**Disabled by default** (enable manually if needed):
+
+| Sensor | Unit | Description |
+|---|---|---|
+| `docsight_ds_total` | | Number of downstream channels |
+| `docsight_ds_power_min` | dBmV | Minimum downstream power |
+| `docsight_ds_power_max` | dBmV | Maximum downstream power |
+| `docsight_us_total` | | Number of upstream channels |
+| `docsight_us_power_min` | dBmV | Minimum upstream power |
+| `docsight_us_power_max` | dBmV | Maximum upstream power |
+
+### Per-Channel Sensors (~37 DS + 4 US)
+
+Each DOCSIS channel gets its own sensor (disabled by default):
+
+- `sensor.docsight_ds_ch{id}` -- State: Power (dBmV)
+  - Attributes: frequency, modulation, snr, errors, docsis_version, health
+- `sensor.docsight_us_ch{id}` -- State: Power (dBmV)
+  - Attributes: frequency, modulation, multiplex, docsis_version, health
 
 ## Troubleshooting
 
