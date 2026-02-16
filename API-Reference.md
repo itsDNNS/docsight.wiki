@@ -96,6 +96,20 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | GET | `/api/report?days=7` | Yes | Generate PDF incident report (returns application/pdf) |
 | GET | `/api/complaint` | Yes | Generate ISP complaint letter as text |
 
+#### `/api/complaint` Query Parameters
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `days` | int | 7 | Report period in days (1-90) |
+| `lang` | string | UI language | Language code for the letter (en, de, fr, es) |
+| `name` | string | | Customer name for the letter closing |
+| `number` | string | | Customer/contract number |
+| `address` | string | | Customer address |
+| `include_bnetz` | boolean | false | Include the most relevant BNetzA measurement from the report period |
+| `bnetz_id` | int | | Include a specific BNetzA measurement by ID (overrides include_bnetz) |
+
+When `include_bnetz=true`, DOCSight selects the most recent BNetzA campaign within the report period that has a "deviation" verdict. If no deviation exists, the most recent campaign is used as supporting documentation. When `bnetz_id` is specified, that exact campaign is used regardless of the report period.
+
 ## Response Format
 
 Success responses:

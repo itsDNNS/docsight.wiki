@@ -52,6 +52,22 @@ The BNetzA section in the sidebar shows all uploaded campaigns. Each campaign is
 
 BNetzA measurement data appears as data points in the [Correlation Analysis](Features-Correlation-Analysis) timeline. This lets you cross-reference officially measured speeds with your DOCSIS signal health at the same point in time, strengthening your evidence if you need to [file a complaint](Filing-a-Complaint).
 
+## Complaint Letter
+
+When a BNetzA measurement campaign shows a **deviation** (i.e., the measured speeds fall below the contractually guaranteed levels), you can generate a complaint letter directly from the BNetzA view:
+
+1. Navigate to **BNetzA** in the sidebar
+2. Find a campaign with a "Deviation found" verdict
+3. Click the **pencil icon** next to that campaign
+4. The complaint letter modal opens with the BNetzA data pre-selected
+5. Optionally fill in your customer details, then generate the letter
+
+The generated complaint letter includes a dedicated BNetzA section citing the official measurement protocol date, contracted vs. measured speeds, and the relevant legal basis (Section 57(4) TKG for Germany, ARCEP for France, or Secretaria de Telecomunicaciones for Spain).
+
+You can also include BNetzA data when generating a complaint from the regular **File Complaint** button: check the "Include BNetzA measurement data" checkbox in the complaint modal. DOCSight will automatically select the most recent campaign with a deviation from the report period.
+
+For ISP contact details and complaint filing guidance, see [Filing a Complaint](Filing-a-Complaint).
+
 ## Enabling and Disabling
 
 The BNetzA feature is **enabled by default**. To disable it:
