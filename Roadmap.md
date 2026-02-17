@@ -2,14 +2,14 @@
 
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
-## v2.0 -- Unified Collector Architecture
+## v2.0 -- Complete Platform Redesign ✅
 
-**[Milestone](https://github.com/itsDNNS/docsight/milestone/1)** | DOCSight v2.0 introduces a standardized data ingestion pipeline so multiple sources can be correlated to build stronger ISP complaint evidence.
+**[Released](https://github.com/itsDNNS/docsight/releases/tag/v2026-02-17.1)** | **[Milestone](https://github.com/itsDNNS/docsight/milestone/1)** (9/9 closed)
 
+DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics platform with a completely redesigned UI.
+
+- ✅ **Complete UI Redesign** -- Charcoal + Purple design system, collapsible sidebar, hero card with sparkline, channel health donuts, all views modernized, mobile-responsive
 - ✅ **Unified Collector Interface** -- Standardized pattern for all data sources ([#23](https://github.com/itsDNNS/docsight/issues/23))
-- 🚫 **FritzBox Event Log Parser** -- Closed: redundant with existing event log, FritzBox-specific, fragile parsing ([#17](https://github.com/itsDNNS/docsight/issues/17))
-- 🚫 **OFDMA Channel Analysis** -- Closed: subcarrier data not exposed by any modem API ([#18](https://github.com/itsDNNS/docsight/issues/18))
-- ⬜ **Notification System** -- Alerts via webhook, Telegram, Discord, email, Gotify/ntfy ([#19](https://github.com/itsDNNS/docsight/issues/19))
 - ✅ **Gaming Quality Index** -- A-F grade with dedicated view: score gauge band, weighted component breakdown (Latency 30%, Jitter 25%, Packet Loss 20%, DOCSIS 15%, SNR 10%), and per-genre game compatibility cards ([#20](https://github.com/itsDNNS/docsight/issues/20))
 - ✅ **Modulation Watchdog & Power Drift Detection** -- Early warning for signal degradation ([#21](https://github.com/itsDNNS/docsight/issues/21))
 - ✅ **Smokeping Integration** -- External latency correlation ([#22](https://github.com/itsDNNS/docsight/issues/22))
@@ -17,6 +17,14 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ✅ **Technicolor TC4400 Support** -- Standalone DOCSIS 3.1 modem driver ([#24](https://github.com/itsDNNS/docsight/issues/24))
 - ✅ **Vodafone Ultra Hub 7 Support** -- Sercomm DOCSIS 3.1 router ([#29](https://github.com/itsDNNS/docsight/issues/29))
 - ✅ **BNetzA Integration** -- Upload and analyze official Breitbandmessung PDF protocols ([#28](https://github.com/itsDNNS/docsight/issues/28))
+- ✅ **Demo/Test Mode** -- Evaluate DOCSight without a real router, 90 days of seeded history ([#30](https://github.com/itsDNNS/docsight/issues/30))
+- 🚫 **FritzBox Event Log Parser** -- Closed: redundant with existing event log, FritzBox-specific, fragile parsing ([#17](https://github.com/itsDNNS/docsight/issues/17))
+- 🚫 **OFDMA Channel Analysis** -- Closed: subcarrier data not exposed by any modem API ([#18](https://github.com/itsDNNS/docsight/issues/18))
+
+## Planned
+
+- ⬜ **Notification System** -- Alerts via webhook, Telegram, Discord, email, Gotify/ntfy ([#19](https://github.com/itsDNNS/docsight/issues/19))
+- ⬜ **Before/After Comparison** -- Side-by-side signal quality overlay for two time periods ([#50](https://github.com/itsDNNS/docsight/issues/50))
 
 ## Modulation & Signal Intelligence
 - ✅ **Modulation Watchdog**: Track and alert on QAM modulation changes per channel with severity based on QAM hierarchy
