@@ -57,7 +57,7 @@ DOCSight works with cable modems in both **Router Mode** and **Bridge Mode**. Br
 
 **Cause:** Older driver version (pre-v2.0) had incorrect variable extraction for TG3442DE.
 
-**Solution:** Update to latest v2-dev image:
+**Solution:** Update to latest latest image:
 ```bash
 docker compose pull && docker compose up -d
 ```
@@ -70,7 +70,7 @@ docker compose pull && docker compose up -d
 
 **Cause:** Older driver used wrong DOCSIS endpoint.
 
-**Solution:** Update to latest v2-dev image (see above).
+**Solution:** Update to latest latest image (see above).
 
 **Fixed in:** [d5fa532](https://github.com/itsDNNS/docsight/commit/d5fa532) (February 2026)
 

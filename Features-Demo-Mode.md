@@ -5,7 +5,7 @@ Demo Mode lets you explore the full DOCSight dashboard without a real cable mode
 ## Quick Start
 
 ```bash
-docker run -d --name docsight-demo -p 8765:8765 -e DEMO_MODE=true ghcr.io/itsdnns/docsight:v2-dev
+docker run -d --name docsight-demo -p 8765:8765 -e DEMO_MODE=true ghcr.io/itsdnns/docsight:latest
 ```
 
 Open `http://localhost:8765`. No setup wizard, no credentials needed.
