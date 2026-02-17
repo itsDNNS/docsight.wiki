@@ -7,8 +7,8 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 **[Milestone](https://github.com/itsDNNS/docsight/milestone/1)** | DOCSight v2.0 introduces a standardized data ingestion pipeline so multiple sources can be correlated to build stronger ISP complaint evidence.
 
 - ✅ **Unified Collector Interface** -- Standardized pattern for all data sources ([#23](https://github.com/itsDNNS/docsight/issues/23))
-- ⬜ **FritzBox Event Log Parser** -- Extract T3/T4 Timeout events and DOCSIS error codes ([#17](https://github.com/itsDNNS/docsight/issues/17))
-- ⬜ **OFDMA Channel Analysis** -- Subcarrier quality scoring and heatmap visualization ([#18](https://github.com/itsDNNS/docsight/issues/18))
+- 🚫 **FritzBox Event Log Parser** -- Closed: redundant with existing event log, FritzBox-specific, fragile parsing ([#17](https://github.com/itsDNNS/docsight/issues/17))
+- 🚫 **OFDMA Channel Analysis** -- Closed: subcarrier data not exposed by any modem API ([#18](https://github.com/itsDNNS/docsight/issues/18))
 - ⬜ **Notification System** -- Alerts via webhook, Telegram, Discord, email, Gotify/ntfy ([#19](https://github.com/itsDNNS/docsight/issues/19))
 - ✅ **Gaming Quality Index** -- A-F grade with dedicated view: score gauge band, weighted component breakdown (Latency 30%, Jitter 25%, Packet Loss 20%, DOCSIS 15%, SNR 10%), and per-genre game compatibility cards ([#20](https://github.com/itsDNNS/docsight/issues/20))
 - ✅ **Modulation Watchdog & Power Drift Detection** -- Early warning for signal degradation ([#21](https://github.com/itsDNNS/docsight/issues/21))
@@ -31,7 +31,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ✅ **Incident Report Export**: Two-step complaint flow with editable letter + technical PDF
 - ✅ **Incident Journal**: Document ISP issues with attachments
 - ✅ **ISP Contact Directory & Escalation Guide**: Per-provider complaint contacts and BNetzA escalation paths ([#44](https://github.com/itsDNNS/docsight/issues/44))
-- ⬜ **Enhanced LLM Export**: Export with historical context (Events, Speedtests, Journal) and selectable time range (Initial/Update)
+- ✅ **Enhanced LLM Export**: Export with historical context (Events, Speedtests, Journal) and selectable time range (Initial/Update)
 - ⬜ **Before/After Comparison**: Side-by-side overlay of two time periods
 - ⬜ **Plain-Language Explanations**: "What does this mean?" tooltips
 
@@ -64,7 +64,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 
 ## Resilience & Performance
 - ✅ **Offline-Safe Web UI**: GitHub update check runs in background thread, never blocks page loads
-- ⬜ **Parallel Collector Polling**: Run collectors in ThreadPoolExecutor to prevent timeout accumulation ([#39](https://github.com/itsDNNS/docsight/issues/39))
+- ✅ **Parallel Collector Polling**: Run collectors in ThreadPoolExecutor to prevent timeout accumulation ([#39](https://github.com/itsDNNS/docsight/issues/39))
 
 ---
 
