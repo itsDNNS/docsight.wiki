@@ -61,11 +61,14 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/incidents?page=1` | Yes | List incidents with pagination |
-| POST | `/api/incidents` | Yes | Create new incident entry |
+| GET | `/api/incidents?limit=100&search=query` | Yes | List incidents with optional full-text search |
+| POST | `/api/incidents` | Yes | Create new incident entry (supports `icon` field) |
 | GET | `/api/incidents/<id>` | Yes | Get single incident with attachment metadata |
-| PUT | `/api/incidents/<id>` | Yes | Update incident details |
+| PUT | `/api/incidents/<id>` | Yes | Update incident details (supports `icon` field) |
 | DELETE | `/api/incidents/<id>` | Yes | Delete incident (cascades to attachments) |
+| POST | `/api/incidents/import/preview` | Yes | Upload Excel/CSV file, returns parsed preview with column auto-detection |
+| POST | `/api/incidents/import/confirm` | Yes | Bulk-import selected rows from preview |
+| DELETE | `/api/incidents/batch` | Yes | Batch delete incidents by IDs or delete all |
 | POST | `/api/incidents/<id>/attachments` | Yes | Upload file attachment (multipart/form-data) |
 | GET | `/api/attachments/<id>` | Yes | Download attachment file |
 | DELETE | `/api/attachments/<id>` | Yes | Delete single attachment |
@@ -127,3 +130,57 @@ Error responses:
 Image endpoints (`/api/smokeping/graph`, `/api/bqm/image`) return raw PNG data with `Content-Type: image/png`.
 
 The `/api/report` endpoint returns a PDF file with `Content-Type: application/pdf`.
+
+### Import Endpoints
+
+#### `POST /api/incidents/import/preview`
+
+Upload an Excel or CSV file for parsing. Returns auto-detected column mapping and parsed rows.
+
+- Content-Type: `multipart/form-data`
+- Field: `file` (`.xlsx` or `.csv`, max 5 MB)
+
+Response:
+
+```json
+{
+  "columns": ["A", "B", "C"],
+  "mapping": {"date": 1, "title": 2, "description": 3},
+  "rows": [
+    {"idx": 0, "date": "2024-01-15", "title": "Outage", "description": "...", "duplicate": false}
+  ],
+  "total": 50,
+  "skipped": 3,
+  "duplicates": 2
+}
+```
+
+#### `POST /api/incidents/import/confirm`
+
+Bulk-import rows from the preview. Checks for duplicates (same date + title) before inserting.
+
+```json
+{
+  "rows": [
+    {"date": "2024-01-15", "title": "Outage", "description": "Full outage for 2 hours"}
+  ]
+}
+```
+
+Response: `{"imported": 48, "duplicates": 2}`
+
+#### `DELETE /api/incidents/batch`
+
+Delete multiple incidents at once.
+
+By IDs:
+```json
+{"ids": [1, 2, 3]}
+```
+
+Delete all (requires confirmation string):
+```json
+{"all": true, "confirm": "DELETE_ALL"}
+```
+
+Response: `{"deleted": 50}`
