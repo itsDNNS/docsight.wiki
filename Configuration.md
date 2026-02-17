@@ -20,7 +20,7 @@ Copy `.env.example` to `.env` and edit:
 
 | Variable | Default | Description |
 |---|---|---|
-| `MODEM_TYPE` | `fritzbox` | Modem driver (`fritzbox`, `tc4400`, `ultrahub7`, `vodafone_station`) |
+| `MODEM_TYPE` | `fritzbox` | Modem driver (`fritzbox`, `tc4400`, `ultrahub7`, `vodafone_station`, `ch7465`) |
 | `MODEM_URL` | `http://192.168.178.1` | Modem URL |
 | `MODEM_USER` | | Modem username |
 | `MODEM_PASSWORD` | | Modem password |

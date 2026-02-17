@@ -510,6 +510,7 @@ DOCSight supports the following DOCSIS cable modems:
 - **AVM FRITZ!Box** (Cable models with DOCSIS)
 - **Vodafone Station CGA6444VF / CGA4322DE** (JSON API, double PBKDF2 auth)
 - **Vodafone Station TG3442DE** (Arris, AES-CCM encrypted auth)
+- **Compal CH7465 / Unitymedia Connect Box** (DOCSIS 3.0, XML API)
 - **Technicolor TC4400** (standalone DOCSIS 3.1 modem)
 - **Vodafone Ultra Hub 7** (Sercomm DOCSIS 3.1 router)
 
