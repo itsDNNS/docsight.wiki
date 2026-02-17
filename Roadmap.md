@@ -36,11 +36,18 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ✅ **Plain-Language Explanations**: [DOCSIS Glossary](DOCSIS-Glossary) covers all terms in plain language; health banner shows human-readable issue descriptions
 
 ## External Monitoring Integration
+
+**Latency & Speed:**
 - ✅ **ThinkBroadband BQM**: Daily broadband quality graph archive
 - ✅ **Smokeping**: Live latency graphs via proxy integration ([#22](https://github.com/itsDNNS/docsight/issues/22))
 - ✅ **Speedtest Tracker**: Speed test history with charts and caching
+
+**Home Assistant (MQTT):**
+- ✅ **MQTT Auto-Discovery**: Full sensor set with per-channel entities and health status
 - ✅ **Configurable HA Discovery Prefix**: Support non-standard Home Assistant discovery prefixes ([#12](https://github.com/itsDNNS/docsight/issues/12))
 - ✅ **MQTT LWT & Availability**: Sensors show as unavailable when DOCSight is offline ([#36](https://github.com/itsDNNS/docsight/issues/36))
+- ✅ **DOCSight Status Sensor**: `binary_sensor` with `device_class: running` based on LWT topic ([#47](https://github.com/itsDNNS/docsight/issues/47))
+- ✅ **Selective Entity Defaults**: Only important entities enabled by default; rest opt-in ([#46](https://github.com/itsDNNS/docsight/issues/46))
 - ✅ **Public URL for HA**: User-defined `PUBLIC_URL` for device configuration link ([#37](https://github.com/itsDNNS/docsight/issues/37))
 - ✅ **MQTT TLS**: Automatic TLS on port 8883 with optional insecure mode
 
