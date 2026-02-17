@@ -51,7 +51,7 @@ This is the development roadmap for DOCSight. Items marked with ✅ are complete
 - ✅ **Sponsor Link**: GitHub Sponsors link in sidebar
 - ✅ **Signal Threshold Lines**: Dashed reference lines (good/warn/critical) in Signal Trends and Channel Timeline
 - ✅ **Rolling Trend Ranges**: Week = last 7 days (intraday), Month = last 30 days
-- ⬜ Combined timeline: All data sources on a single time axis
+- ✅ **Cross-Source Correlation**: All data sources on a single time axis — DOCSIS events, speedtest results, and signal snapshots correlated ([#23](https://github.com/itsDNNS/docsight/issues/23))
 - ⬜ Segment load indicator: Visualize peak-hour degradation patterns
 - ⬜ Network uptime calendar: Month-view heatmap of daily quality
 
