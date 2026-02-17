@@ -32,6 +32,8 @@ DOCSight uses MQTT Last Will and Testament (LWT) so that sensors show as **unava
 
 All sensors reference this status topic. No manual configuration needed.
 
+Additionally, DOCSight publishes a dedicated **Status** binary sensor (`binary_sensor.docsight_status` with `device_class: running`) that directly reflects the LWT status. This gives you a quick at-a-glance indicator in HA dashboards and can be used in automations to detect when DOCSight goes offline.
+
 ## Device Link
 
 By default, the HA device page links to `http://docsight:{port}`. If DOCSight runs behind a reverse proxy, set `PUBLIC_URL` in your `.env` (e.g. `https://docsight.example.com`) so the link works from anywhere.
