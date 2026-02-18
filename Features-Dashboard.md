@@ -22,7 +22,7 @@ Four expandable cards show your key metrics:
 | Card | What it shows |
 |---|---|
 | **↓ Downstream** | Signal level (dBmV) and signal clarity/SNR (dB) with visual range bars |
-| **↑ Upstream** | Transmit power (dBmV) with visual range bar |
+| **↑ Upstream** | Transmit power (dBmV) and theoretical upstream capacity (Mbit/s) |
 | **⚠ Errors** | Uncorrectable and correctable error counts |
 | **⚡ Speed** | Latest speedtest result (download, upload, ping, jitter) with color coding |
 
@@ -39,7 +39,7 @@ The speed card automatically compares your actual speed against your booked spee
 
 Below the metric cards, expandable sections show:
 - **Downstream Channels**: All DS channels grouped by DOCSIS version, with per-channel health indicators
-- **Upstream Channels**: All US channels with warnings for individual issues
+- **Upstream Channels**: All US channels with per-channel theoretical bitrate (e.g. "30.72 Mbit/s" for 64-QAM) and warnings for individual issues. Bitrate cells turn amber/red when modulation degrades.
 
 ## Event Widget
 

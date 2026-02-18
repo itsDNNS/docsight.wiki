@@ -31,6 +31,7 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **Arris CM3500B Driver** -- DOCSIS 3.1 standalone modem with mixed 3.0/3.1 channel support and HTTPS enforcement ([#77](https://github.com/itsDNNS/docsight/issues/77))
 - ✅ **Unitymedia Connect Box (CH7465) Driver** -- Session-based auth support
 - ✅ **Speedtest Server Tracking** -- Server ID and name displayed in the results table ([#79](https://github.com/itsDNNS/docsight/issues/79))
+- ✅ **Upstream Bandwidth Display** -- Theoretical per-channel bitrate and aggregate capacity based on QAM order ([#81](https://github.com/itsDNNS/docsight/issues/81))
 
 ## Planned
 
@@ -41,7 +42,8 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **Modulation Watchdog**: Track and alert on QAM modulation changes per channel with severity based on QAM hierarchy
 - ✅ **Per-Channel Timeline**: Historical view of individual channel metrics (DS Power, SNR, Error rates, US Modulation, US Power) over time
 - ✅ **Modulation History Graph**: Stepped line chart with fixed QAM scales per DOCSIS version ([#16](https://github.com/itsDNNS/docsight/issues/16))
-- ✅ **Modulation-Aware Thresholds**: Per-modulation health evaluation based on VFKD guidelines, with configurable `thresholds.json` (256QAM, 64QAM, 1024QAM for DS; EuroDOCSIS 3.0/3.1 for US; per-modulation SNR)
+- ✅ **Modulation-Aware Thresholds**: Per-modulation health evaluation based on VFKD guidelines, with configurable `thresholds.json` (256QAM, 64QAM, 1024QAM, 4096QAM/OFDM for DS; EuroDOCSIS 3.0/3.1 for US; per-modulation SNR)
+- ✅ **Upstream Bandwidth Display**: Theoretical per-channel bitrate and aggregate capacity from QAM order and symbol rate ([#81](https://github.com/itsDNNS/docsight/issues/81))
 - ⬜ **Adaptive Polling**: Automatically increase poll frequency when errors spike
 - ⬜ **Upstream Channel Count Monitoring**: Alert when upstream channels drop
 - ⬜ **Ingress/Return Path Scoring**: Composite score for return path interference detection
