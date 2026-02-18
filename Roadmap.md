@@ -32,6 +32,8 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **Unitymedia Connect Box (CH7465) Driver** -- Session-based auth support
 - ✅ **Speedtest Server Tracking** -- Server ID and name displayed in the results table ([#79](https://github.com/itsDNNS/docsight/issues/79))
 - ✅ **Upstream Bandwidth Display** -- Theoretical per-channel bitrate and aggregate capacity based on QAM order ([#81](https://github.com/itsDNNS/docsight/issues/81))
+- ✅ **BQM Calendar View** -- Month calendar grid with date indicators, live today refresh, slideshow/auto-play, cross-view date linking ([#65](https://github.com/itsDNNS/docsight/issues/65))
+- ✅ **4096QAM MER Threshold Fix** -- Corrected from extrapolated 42/45 dB to CableLabs PHYv3.1 spec values (39/40 dB)
 
 ## Planned
 
@@ -62,7 +64,7 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 ## External Monitoring Integration
 
 **Latency & Speed:**
-- ✅ **ThinkBroadband BQM**: Daily broadband quality graph archive
+- ✅ **ThinkBroadband BQM**: Calendar view with live refresh, slideshow, and cross-view date linking ([#65](https://github.com/itsDNNS/docsight/issues/65))
 - ✅ **Smokeping**: Live latency graphs via proxy integration ([#22](https://github.com/itsDNNS/docsight/issues/22))
 - ✅ **Speedtest Tracker**: Speed test history with charts, caching, and server tracking ([#79](https://github.com/itsDNNS/docsight/issues/79))
 

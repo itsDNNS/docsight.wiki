@@ -32,14 +32,14 @@ All thresholds are defined in `app/thresholds.json` and can be customized for yo
 
 | Tier | 64QAM | 256QAM | 1024QAM | 4096QAM (OFDM) |
 |---|---|---|---|---|
-| ✅ Regelkonform | > 27.0 | > 33.0 | > 39.0 | > 45.0 |
-| ⚠️ Tolerierte Abweichung | 26.0 to 27.0 | 32.0 to 33.0 | 38.0 to 39.0 | 44.0 to 45.0 |
-| 🔧 Beseitigung Monatsfrist | 24.0 to 26.0 | 30.0 to 32.0 | 36.0 to 38.0 | 42.0 to 44.0 |
-| 🔴 Sofortige Beseitigung | < 24.0 | < 30.0 | < 36.0 | < 42.0 |
+| ✅ Regelkonform | > 27.0 | > 33.0 | > 39.0 | > 40.0 |
+| ⚠️ Tolerierte Abweichung | 26.0 to 27.0 | 32.0 to 33.0 | 38.0 to 39.0 | 39.0 to 40.0 |
+| 🔧 Beseitigung Monatsfrist | 24.0 to 26.0 | 30.0 to 32.0 | 36.0 to 38.0 | 37.0 to 39.0 |
+| 🔴 Sofortige Beseitigung | < 24.0 | < 30.0 | < 36.0 | < 36.0 |
 
 > **Note:** Fritz!Box shows MSE as negative values. DOCSight uses the absolute value for comparison.
 >
-> **4096QAM SNR:** The +6 dB increase per modulation step follows the CableLabs DOCSIS 3.1 PHY specification. Higher-order modulation packs more data into each symbol, requiring a cleaner signal to decode correctly.
+> **4096QAM SNR:** The CableLabs DOCSIS 3.1 PHY specification (Table 46) defines a minimum MER of 39 dB for 4096-QAM. DOCSight uses 40 dB as the "good" threshold to provide a comfortable operating margin above the spec minimum.
 
 ### Customizing Thresholds
 

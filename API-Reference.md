@@ -102,6 +102,7 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | GET | `/api/smokeping/graph/<target>/<timespan>` | Yes | Proxy Smokeping graph image (returns PNG) |
 | GET | `/api/bqm/dates` | Yes | List dates with archived BQM graphs |
 | GET | `/api/bqm/image/<date>` | Yes | Get BQM graph for specific date (returns PNG) |
+| GET | `/api/bqm/live` | Yes | Fetch live BQM graph from ThinkBroadband (falls back to today's cached image). Returns `X-BQM-Source: live\|cached` and `X-BQM-Timestamp` headers |
 
 ### Reports & Export
 
@@ -139,7 +140,7 @@ Error responses:
 {"ok": false, "error": "Description of what went wrong"}
 ```
 
-Image endpoints (`/api/smokeping/graph`, `/api/bqm/image`) return raw PNG data with `Content-Type: image/png`.
+Image endpoints (`/api/smokeping/graph`, `/api/bqm/image`, `/api/bqm/live`) return raw PNG data with `Content-Type: image/png`.
 
 The `/api/report` endpoint returns a PDF file with `Content-Type: application/pdf`.
 
