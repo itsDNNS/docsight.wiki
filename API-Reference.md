@@ -57,21 +57,33 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | GET | `/api/speedtest` | Yes | Speedtest results from connected Speedtest Tracker |
 | GET | `/api/speedtest/<id>/signal` | Yes | Closest modem snapshot for a specific speedtest result |
 
-### Incident Journal
+### Journal Entries
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/incidents?limit=100&search=query` | Yes | List incidents with optional full-text search |
-| POST | `/api/incidents` | Yes | Create new incident entry (supports `icon` field) |
-| GET | `/api/incidents/<id>` | Yes | Get single incident with attachment metadata |
-| PUT | `/api/incidents/<id>` | Yes | Update incident details (supports `icon` field) |
-| DELETE | `/api/incidents/<id>` | Yes | Delete incident (cascades to attachments) |
-| POST | `/api/incidents/import/preview` | Yes | Upload Excel/CSV file, returns parsed preview with column auto-detection |
-| POST | `/api/incidents/import/confirm` | Yes | Bulk-import selected rows from preview |
-| DELETE | `/api/incidents/batch` | Yes | Batch delete incidents by IDs or delete all |
-| POST | `/api/incidents/<id>/attachments` | Yes | Upload file attachment (multipart/form-data) |
+| GET | `/api/journal?limit=1000&search=...&incident_id=N` | Yes | List entries (incident_id: omit=all, 0=unassigned, N=specific) |
+| POST | `/api/journal` | Yes | Create new journal entry (supports `icon` and `incident_id` fields) |
+| GET | `/api/journal/<id>` | Yes | Get single entry with attachments |
+| PUT | `/api/journal/<id>` | Yes | Update entry (title, date, description, icon, incident_id) |
+| DELETE | `/api/journal/<id>` | Yes | Delete entry (cascades to attachments) |
+| POST | `/api/journal/<id>/attachments` | Yes | Upload file attachment (multipart/form-data) |
+| POST | `/api/journal/import/preview` | Yes | Upload Excel/CSV file, returns parsed preview with column auto-detection |
+| POST | `/api/journal/import/confirm` | Yes | Bulk-import selected rows from preview |
+| DELETE | `/api/journal/batch` | Yes | Batch delete entries (body: `{all: true, confirm: "DELETE_ALL"}`) |
+| POST | `/api/journal/unassign` | Yes | Remove incident assignment (body: `{entry_ids: [...]}`) |
 | GET | `/api/attachments/<id>` | Yes | Download attachment file |
 | DELETE | `/api/attachments/<id>` | Yes | Delete single attachment |
+
+### Incident Groups
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/incidents?status=open` | Yes | List incident containers (optional status filter) with entry counts |
+| POST | `/api/incidents` | Yes | Create incident (name, description, status, start_date, end_date, icon) |
+| GET | `/api/incidents/<id>` | Yes | Get single incident with entry count |
+| PUT | `/api/incidents/<id>` | Yes | Update incident |
+| DELETE | `/api/incidents/<id>` | Yes | Delete incident (entries become unassigned, not deleted) |
+| POST | `/api/incidents/<id>/assign` | Yes | Assign entries to incident (body: `{entry_ids: [...]}`) |
 
 ### BNetzA / Broadband Measurement
 

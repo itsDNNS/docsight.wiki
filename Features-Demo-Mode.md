@@ -20,7 +20,7 @@ Demo Mode creates a fully populated DOCSight instance:
 | **History** | 90 days of historical snapshots with realistic variation |
 | **Events** | Pre-populated event log with health changes and power drift |
 | **Speedtest** | Simulated speed test results with realistic patterns |
-| **Incident Journal** | Works fully (create, edit, delete, attachments) |
+| **Incident Journal** | Works fully (entries, attachments, incident groups with 2 demo containers) |
 | **Trends** | Day/week/month charts with diurnal and seasonal patterns |
 | **Correlation** | Cross-source timeline with all three data sources |
 | **Gaming Index** | Automatically enabled in demo mode |

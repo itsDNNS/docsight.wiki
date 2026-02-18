@@ -37,7 +37,8 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 
 ## Diagnosis & Reporting
 - ✅ **Incident Report Export**: Two-step complaint flow with editable letter + technical PDF
-- ✅ **Incident Journal**: Document ISP issues with attachments
+- ✅ **Incident Journal**: Document ISP issues with attachments, icons, search, and Excel/CSV import
+- ✅ **Incident Groups**: Organize journal entries under named incidents with status tracking and filter bar ([#66](https://github.com/itsDNNS/docsight/issues/66))
 - ✅ **ISP Contact Directory & Escalation Guide**: Per-provider complaint contacts and BNetzA escalation paths ([#44](https://github.com/itsDNNS/docsight/issues/44))
 - ✅ **BNetzA Breitbandmessung Integration**: Import official BNetzA measurement PDFs, view results in a dedicated sidebar page, and include them as evidence in the ISP complaint letter ([#28](https://github.com/itsDNNS/docsight/issues/28))
 - ✅ **Enhanced LLM Export**: Export with historical context (Events, Speedtests, Journal) and selectable time range (Initial/Update)
