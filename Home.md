@@ -1,7 +1,7 @@
 # DOCSight Wiki
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/docsight.png" alt="DOCSight" width="96">
+  <img src="https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/docsight-logo-v2.svg" alt="DOCSight" width="128">
 </p>
 
 Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, use, and understand DOCSight.
