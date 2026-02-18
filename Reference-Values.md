@@ -22,7 +22,7 @@ All thresholds are defined in `app/thresholds.json` and can be customized for yo
 | Tier | SC-QAM (EuroDOCSIS 3.0) | OFDMA (DOCSIS 3.1) |
 |---|---|---|
 | ✅ Regelkonform | 41.1 to 47.0 | 44.1 to 47.0 |
-| ⚠️ Tolerierte Abweichung | 37.1 to 41.0 / 47.1 to 51.0 | 41.1 to 44.0 / 47.1 to 48.0 |
+| ⚠️ Tolerierte Abweichung | 37.1 to 41.0 / 47.1 to 51.0 | 40.1 to 44.0 / 47.1 to 48.0 |
 | 🔧 Beseitigung Monatsfrist | 35.1 to 37.0 / 51.1 to 53.0 | 38.1 to 41.0 / 48.1 to 50.0 |
 | 🔴 Sofortige Beseitigung | < 35.0 / > 53.0 | < 38.0 / > 50.0 |
 
