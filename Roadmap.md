@@ -1,5 +1,7 @@
 # Roadmap
 
+> Documentation current as of **v2026-02-18.4**
+
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
 ## v2.0 -- Complete Platform Redesign ✅
@@ -21,6 +23,12 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - 🚫 **FritzBox Event Log Parser** -- Closed: redundant with existing event log, FritzBox-specific, fragile parsing ([#17](https://github.com/itsDNNS/docsight/issues/17))
 - 🚫 **OFDMA Channel Analysis** -- Closed: subcarrier data not exposed by any modem API ([#18](https://github.com/itsDNNS/docsight/issues/18))
 
+## Post-v2.0 Releases
+
+- ✅ **Incident Import, Icons & Search** -- Excel/CSV import, icon picker, full-text search for the incident journal ([#58](https://github.com/itsDNNS/docsight/issues/58))
+- ✅ **Incident Groups** -- Organize journal entries under named incidents with status tracking ([#66](https://github.com/itsDNNS/docsight/issues/66))
+- ✅ **BNetzA Automated Measurements** -- File watcher collector for auto-importing BNetzA PDFs/CSVs, CSV parser, docker-compose sidecar for headless Breitbandmessung ([#63](https://github.com/itsDNNS/docsight/issues/63))
+
 ## Planned
 
 - ⬜ **Notification System** -- Alerts via webhook, Telegram, Discord, email, Gotify/ntfy ([#19](https://github.com/itsDNNS/docsight/issues/19))
@@ -41,6 +49,7 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **Incident Groups**: Organize journal entries under named incidents with status tracking and filter bar ([#66](https://github.com/itsDNNS/docsight/issues/66))
 - ✅ **ISP Contact Directory & Escalation Guide**: Per-provider complaint contacts and BNetzA escalation paths ([#44](https://github.com/itsDNNS/docsight/issues/44))
 - ✅ **BNetzA Breitbandmessung Integration**: Import official BNetzA measurement PDFs, view results in a dedicated sidebar page, and include them as evidence in the ISP complaint letter ([#28](https://github.com/itsDNNS/docsight/issues/28))
+- ✅ **BNetzA Automated Measurements**: File watcher for auto-importing PDFs/CSVs from a watched directory, CSV parser, docker-compose sidecar ([#63](https://github.com/itsDNNS/docsight/issues/63))
 - ✅ **Enhanced LLM Export**: Export with historical context (Events, Speedtests, Journal) and selectable time range (Initial/Update)
 - ⬜ **Before/After Comparison**: Side-by-side overlay of two time periods ([#50](https://github.com/itsDNNS/docsight/issues/50))
 - ✅ **Plain-Language Explanations**: [DOCSIS Glossary](DOCSIS-Glossary) covers all terms in plain language; health banner shows human-readable issue descriptions

@@ -49,3 +49,7 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 ---
 
 **DOCSight is open source (MIT) and runs 100% locally. Your data never leaves your network.**
+
+---
+
+Wiki documentation current as of **v2026-02-18.4**.
