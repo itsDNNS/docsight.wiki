@@ -6,8 +6,10 @@ DOCSight supports multiple cable modems through a class-based driver architectur
 
 | Modem | Driver Key | Auth Method |
 |---|---|---|
+| Arris CM3500B | `cm3500` | Form POST (IP-based session, HTTPS required) |
 | AVM FRITZ!Box (Cable) | `fritzbox` | SID-based session |
 | Technicolor TC4400 | `tc4400` | HTTP Basic Auth |
+| Unitymedia Connect Box (CH7465) | `ch7465` | Session-based |
 | Vodafone Ultra Hub 7 | `ultrahub7` | AES-CCM + PBKDF2 |
 | Vodafone Station (CGA/TG) | `vodafone_station` | Double PBKDF2 / AES-CCM (auto-detected) |
 
@@ -197,7 +199,9 @@ docker build -t docsight:test .
 | Driver | Complexity | Good example for |
 |---|---|---|
 | `app/drivers/fritzbox.py` | Simple | Wrapping an existing module |
+| `app/drivers/cm3500.py` | Medium | HTML scraping, HTTPS enforcement, mixed DOCSIS 3.0/3.1 |
 | `app/drivers/tc4400.py` | Medium | HTML scraping, Basic Auth |
+| `app/drivers/ch7465.py` | Medium | Session-based auth |
 | `app/drivers/ultrahub7.py` | Complex | Encrypted auth, JSON API |
 | `app/drivers/vodafone_station.py` | Complex | Multi-variant auto-detection |
 

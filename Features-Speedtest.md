@@ -6,7 +6,8 @@ Connect DOCSight to a self-hosted [Speedtest Tracker](https://github.com/alexjus
 
 - **Dashboard Card**: Latest speed test result with color-coded health (green/yellow/red vs. booked speed)
 - **Overview Chart**: Speed history visualized over time
-- **Sortable History Table**: All results with download, upload, ping, and jitter
+- **Sortable History Table**: All results with server ID, download, upload, ping, and jitter
+- **Server Tracking**: Each result shows the Ookla server ID used for the test (hover for full server name)
 - **Anomaly Highlighting**: Poor results automatically highlighted in the table
 - **Client-Side Date Filtering**: Filter results by date range
 - **Incremental Caching**: Results cached locally in SQLite for fast loading

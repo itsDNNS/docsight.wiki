@@ -52,4 +52,4 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 
 ---
 
-Wiki documentation current as of **v2026-02-18.4**.
+Wiki documentation current as of **v2026-02-18.8**.

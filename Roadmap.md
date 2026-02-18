@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-02-18.4**
+> Documentation current as of **v2026-02-18.8**
 
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
@@ -28,6 +28,9 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **Incident Import, Icons & Search** -- Excel/CSV import, icon picker, full-text search for the incident journal ([#58](https://github.com/itsDNNS/docsight/issues/58))
 - ✅ **Incident Groups** -- Organize journal entries under named incidents with status tracking ([#66](https://github.com/itsDNNS/docsight/issues/66))
 - ✅ **BNetzA Automated Measurements** -- File watcher collector for auto-importing BNetzA PDFs/CSVs, CSV parser, docker-compose sidecar for headless Breitbandmessung ([#63](https://github.com/itsDNNS/docsight/issues/63))
+- ✅ **Arris CM3500B Driver** -- DOCSIS 3.1 standalone modem with mixed 3.0/3.1 channel support and HTTPS enforcement ([#77](https://github.com/itsDNNS/docsight/issues/77))
+- ✅ **Unitymedia Connect Box (CH7465) Driver** -- Session-based auth support
+- ✅ **Speedtest Server Tracking** -- Server ID and name displayed in the results table ([#79](https://github.com/itsDNNS/docsight/issues/79))
 
 ## Planned
 
@@ -59,7 +62,7 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 **Latency & Speed:**
 - ✅ **ThinkBroadband BQM**: Daily broadband quality graph archive
 - ✅ **Smokeping**: Live latency graphs via proxy integration ([#22](https://github.com/itsDNNS/docsight/issues/22))
-- ✅ **Speedtest Tracker**: Speed test history with charts and caching
+- ✅ **Speedtest Tracker**: Speed test history with charts, caching, and server tracking ([#79](https://github.com/itsDNNS/docsight/issues/79))
 
 **Home Assistant (MQTT):**
 - ✅ **MQTT Auto-Discovery**: Full sensor set with per-channel entities and health status
@@ -84,6 +87,8 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 ## Multi-Modem Support
 - ✅ **Driver architecture**: Class-based `ModemDriver` with registry and auto-loading
 - ✅ **Vodafone Station** (CGA + TG variants), **Technicolor TC4400**, **Ultra Hub 7**
+- ✅ **Arris CM3500B** -- Mixed DOCSIS 3.0/3.1, HTTPS enforcement ([#77](https://github.com/itsDNNS/docsight/issues/77))
+- ✅ **Unitymedia Connect Box (CH7465)** -- Session-based auth
 - ✅ Community-contributed drivers with [documentation template](Adding-Modem-Support)
 - ⬜ Sagemcom F@st series
 - ⬜ SNMP-based generic driver
