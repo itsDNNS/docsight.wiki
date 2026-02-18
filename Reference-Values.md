@@ -26,7 +26,7 @@ All thresholds are defined in `app/thresholds.json` and can be customized for yo
 | 🔧 Beseitigung Monatsfrist | 35.1 to 37.0 / 51.1 to 53.0 | 38.1 to 41.0 / 48.1 to 50.0 |
 | 🔴 Sofortige Beseitigung | < 35.0 / > 53.0 | < 38.0 / > 50.0 |
 
-> ⚠️ **Fritz!Box DOCSIS 3.1 Upstream Bug**: Fritz!Box displays DOCSIS 3.1 upstream power 6 dB lower than the actual value. DOCSight's `thresholds.json` already accounts for this offset (values shifted by -6 dB internally).
+> ⚠️ **Fritz!Box DOCSIS 3.1 Upstream Bug**: Fritz!Box displays DOCSIS 3.1 upstream power 6 dB lower than the actual value. DOCSight's FritzBox driver automatically compensates for this (+6 dB) so that the same real VFKD thresholds work correctly for all modems.
 
 ### SNR / MER (dB)
 
