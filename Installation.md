@@ -287,6 +287,44 @@ Older DSM versions don't have the Project feature. Use the Container UI instead:
 </details>
 
 <details>
+<summary><h3>🦭 Podman (Quadlet / systemd)</h3></summary>
+
+Podman is a daemonless container engine popular on Fedora, RHEL, and similar distributions. DOCSight runs as a **systemd Quadlet** — a single unit file that Podman converts into a proper service.
+
+See the dedicated **[Podman Quadlet Setup](Podman-Quadlet)** guide for full instructions.
+
+Quick start (rootless):
+
+```bash
+mkdir -p ~/.config/containers/systemd/
+cat > ~/.config/containers/systemd/docsight.container << 'EOF'
+[Unit]
+Description=DOCSight DOCSIS Monitoring
+After=network-online.target
+
+[Container]
+Image=ghcr.io/itsdnns/docsight:latest
+ContainerName=docsight
+PublishPort=8765:8765
+Volume=docsight_data:/data
+Environment=TZ=Europe/Berlin
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
+EOF
+
+systemctl --user daemon-reload
+systemctl --user enable --now docsight
+```
+
+**Open DOCSight:** Go to **http://localhost:8765** in your browser.
+
+</details>
+
+<details>
 <summary><h3>🐳 Portainer</h3></summary>
 
 1. Open your Portainer web UI
