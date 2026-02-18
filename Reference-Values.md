@@ -8,34 +8,38 @@ All thresholds are defined in `app/thresholds.json` and can be customized for yo
 
 ### Downstream Power Level (dBmV)
 
-| Tier | 256QAM (DOCSIS 3.0/3.1) | 64QAM (DOCSIS 3.0/3.1) | 1024QAM (DOCSIS 3.1) |
-|---|---|---|---|
-| ✅ Regelkonform | -3.9 to 13.0 | -9.9 to 7.0 | -1.9 to 15.0 |
-| ⚠️ Tolerierte Abweichung | -5.9 to -4.0 / 13.1 to 18.0 | -11.9 to -10.0 / 7.1 to 12.0 | -3.9 to -2.0 / 15.1 to 20.0 |
-| 🔧 Beseitigung Monatsfrist | -7.9 to -6.0 / 18.1 to 20.0 | -13.9 to -12.0 / 12.1 to 14.0 | -5.9 to -4.0 / 20.1 to 22.0 |
-| 🔴 Sofortige Beseitigung | < -8.0 / > 20.0 | < -14.0 / > 14.0 | < -6.0 / > 22.0 |
+| Tier | 64QAM | 256QAM | 1024QAM | 4096QAM (OFDM) |
+|---|---|---|---|---|
+| ✅ Regelkonform | -9.9 to 7.0 | -3.9 to 13.0 | -1.9 to 15.0 | -1.9 to 15.0 |
+| ⚠️ Tolerierte Abweichung | -11.9 to -10.0 / 7.1 to 12.0 | -5.9 to -4.0 / 13.1 to 18.0 | -3.9 to -2.0 / 15.1 to 20.0 | -3.9 to -2.0 / 15.1 to 20.0 |
+| 🔧 Beseitigung Monatsfrist | -13.9 to -12.0 / 12.1 to 14.0 | -7.9 to -6.0 / 18.1 to 20.0 | -5.9 to -4.0 / 20.1 to 22.0 | -5.9 to -4.0 / 20.1 to 22.0 |
+| 🔴 Sofortige Beseitigung | < -14.0 / > 14.0 | < -8.0 / > 20.0 | < -6.0 / > 22.0 | < -6.0 / > 22.0 |
+
+> **SC-QAM vs OFDM:** 64QAM and 256QAM are SC-QAM channels (DOCSIS 3.0, 8 MHz each). 1024QAM and 4096QAM are typically OFDM channels (DOCSIS 3.1, up to 192 MHz). Power thresholds for 4096QAM are the same as 1024QAM since OFDM power measurement follows the same per-subcarrier rules.
 
 ### Upstream Power Level (dBmV)
 
-| Tier | EuroDOCSIS 3.0 | DOCSIS 3.1 |
+| Tier | SC-QAM (EuroDOCSIS 3.0) | OFDMA (DOCSIS 3.1) |
 |---|---|---|
 | ✅ Regelkonform | 41.1 to 47.0 | 44.1 to 47.0 |
 | ⚠️ Tolerierte Abweichung | 37.1 to 41.0 / 47.1 to 51.0 | 41.1 to 44.0 / 47.1 to 48.0 |
 | 🔧 Beseitigung Monatsfrist | 35.1 to 37.0 / 51.1 to 53.0 | 38.1 to 41.0 / 48.1 to 50.0 |
 | 🔴 Sofortige Beseitigung | < 35.0 / > 53.0 | < 38.0 / > 50.0 |
 
-> ⚠️ **Fritz!Box DOCSIS 3.1 Upstream Bug**: Fritz!Box displays DOCSIS 3.1 upstream power 6 dB lower than the actual value. DOCSight's `thresholds.json` already accounts for this offset.
+> ⚠️ **Fritz!Box DOCSIS 3.1 Upstream Bug**: Fritz!Box displays DOCSIS 3.1 upstream power 6 dB lower than the actual value. DOCSight's `thresholds.json` already accounts for this offset (values shifted by -6 dB internally).
 
 ### SNR / MER (dB)
 
-| Tier | 64QAM | 256QAM | 1024QAM |
-|---|---|---|---|
-| ✅ Regelkonform | > 27.0 | > 33.0 | > 39.0 |
-| ⚠️ Tolerierte Abweichung | 26.0 to 27.0 | 32.0 to 33.0 | 38.0 to 39.0 |
-| 🔧 Beseitigung Monatsfrist | 24.0 to 26.0 | 30.0 to 32.0 | 36.0 to 38.0 |
-| 🔴 Sofortige Beseitigung | < 24.0 | < 30.0 | < 36.0 |
+| Tier | 64QAM | 256QAM | 1024QAM | 4096QAM (OFDM) |
+|---|---|---|---|---|
+| ✅ Regelkonform | > 27.0 | > 33.0 | > 39.0 | > 45.0 |
+| ⚠️ Tolerierte Abweichung | 26.0 to 27.0 | 32.0 to 33.0 | 38.0 to 39.0 | 44.0 to 45.0 |
+| 🔧 Beseitigung Monatsfrist | 24.0 to 26.0 | 30.0 to 32.0 | 36.0 to 38.0 | 42.0 to 44.0 |
+| 🔴 Sofortige Beseitigung | < 24.0 | < 30.0 | < 36.0 | < 42.0 |
 
 > **Note:** Fritz!Box shows MSE as negative values. DOCSight uses the absolute value for comparison.
+>
+> **4096QAM SNR:** The +6 dB increase per modulation step follows the CableLabs DOCSIS 3.1 PHY specification. Higher-order modulation packs more data into each symbol, requiring a cleaner signal to decode correctly.
 
 ### Customizing Thresholds
 
