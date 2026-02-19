@@ -31,6 +31,7 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 - **[BQM Integration](Features-BQM)** -- ThinkBroadband broadband quality graphs
 - **[Smokeping Integration](Features-Smokeping)** -- Live latency graphs from your Smokeping instance
 - **[LLM Export](Features-LLM-Export)** -- Generate reports for AI analysis
+- **[Backup & Restore](Backup-and-Restore)** -- One-click backups, scheduled automatic backups, restore from setup
 - **[Demo Mode](Features-Demo-Mode)** -- Try DOCSight without a real router
 
 ### Integrations
@@ -52,4 +53,4 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 
 ---
 
-Wiki documentation current as of **v2026-02-19.1**.
+Wiki documentation current as of **v2026-02-19.2**.
