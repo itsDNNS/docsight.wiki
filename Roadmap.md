@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-02-18.8**
+> Documentation current as of **v2026-02-19.2**
 
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
@@ -34,10 +34,14 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **Upstream Bandwidth Display** -- Theoretical per-channel bitrate and aggregate capacity based on QAM order ([#81](https://github.com/itsDNNS/docsight/issues/81))
 - ✅ **BQM Calendar View** -- Month calendar grid with date indicators, live today refresh, slideshow/auto-play, cross-view date linking ([#65](https://github.com/itsDNNS/docsight/issues/65))
 - ✅ **4096QAM MER Threshold Fix** -- Corrected from extrapolated 42/45 dB to CableLabs PHYv3.1 spec values (39/40 dB)
+- ✅ **Multi-Channel Comparison** -- Overlay multiple channels on a single chart for side-by-side analysis ([#80](https://github.com/itsDNNS/docsight/issues/80))
+- ✅ **Notification System** -- Alerts via webhook, ntfy, Discord, Gotify, and custom endpoints ([#19](https://github.com/itsDNNS/docsight/issues/19))
+- ✅ **BQM Bulk Import** -- Upload historical ThinkBroadband BQM images with auto-date detection, configurable collection time, deletion support ([#67](https://github.com/itsDNNS/docsight/issues/67))
+- ✅ **Backup & Restore** -- One-click backup download, scheduled automatic backups with retention, restore from setup wizard, server-side directory browser ([#64](https://github.com/itsDNNS/docsight/issues/64))
+- ✅ **CM3500 Provisioned Speeds** -- Parse downstream/upstream provisioned speeds from service flow configuration ([#84](https://github.com/itsDNNS/docsight/issues/84))
 
 ## Planned
 
-- ⬜ **Notification System** -- Alerts via webhook, Telegram, Discord, email, Gotify/ntfy ([#19](https://github.com/itsDNNS/docsight/issues/19))
 - ⬜ **Before/After Comparison** -- Side-by-side signal quality overlay for two time periods ([#50](https://github.com/itsDNNS/docsight/issues/50))
 
 ## Modulation & Signal Intelligence
@@ -59,12 +63,14 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **BNetzA Automated Measurements**: File watcher for auto-importing PDFs/CSVs from a watched directory, CSV parser, docker-compose sidecar ([#63](https://github.com/itsDNNS/docsight/issues/63))
 - ✅ **Enhanced LLM Export**: Export with historical context (Events, Speedtests, Journal) and selectable time range (Initial/Update)
 - ⬜ **Before/After Comparison**: Side-by-side overlay of two time periods ([#50](https://github.com/itsDNNS/docsight/issues/50))
+- ✅ **Notification System**: Alerts via webhook, ntfy, Discord, Gotify, and custom endpoints with severity filtering and cooldown ([#19](https://github.com/itsDNNS/docsight/issues/19))
 - ✅ **Plain-Language Explanations**: [DOCSIS Glossary](DOCSIS-Glossary) covers all terms in plain language; health banner shows human-readable issue descriptions
 
 ## External Monitoring Integration
 
 **Latency & Speed:**
 - ✅ **ThinkBroadband BQM**: Calendar view with live refresh, slideshow, and cross-view date linking ([#65](https://github.com/itsDNNS/docsight/issues/65))
+- ✅ **BQM Bulk Import**: Upload historical BQM images with auto-date detection, configurable collection time, deletion support ([#67](https://github.com/itsDNNS/docsight/issues/67))
 - ✅ **Smokeping**: Live latency graphs via proxy integration ([#22](https://github.com/itsDNNS/docsight/issues/22))
 - ✅ **Speedtest Tracker**: Speed test history with charts, caching, and server tracking ([#79](https://github.com/itsDNNS/docsight/issues/79))
 
@@ -85,6 +91,7 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **Signal Threshold Lines**: Dashed reference lines (good/warn/critical) in Signal Trends and Channel Timeline
 - ✅ **Rolling Trend Ranges**: Week = last 7 days (intraday), Month = last 30 days
 - ✅ **Cross-Source Correlation**: All data sources on a single time axis — DOCSIS events, speedtest results, and signal snapshots correlated ([#23](https://github.com/itsDNNS/docsight/issues/23))
+- ✅ **Multi-Channel Comparison**: Overlay multiple channels on a single chart for side-by-side analysis ([#80](https://github.com/itsDNNS/docsight/issues/80))
 - ⬜ Segment load indicator: Visualize peak-hour degradation patterns
 - ⬜ Network uptime calendar: Month-view heatmap of daily quality
 
@@ -100,6 +107,7 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 ## Resilience & Performance
 - ✅ **Offline-Safe Web UI**: GitHub update check runs in background thread, never blocks page loads
 - ✅ **Parallel Collector Polling**: Run collectors in ThreadPoolExecutor to prevent timeout accumulation ([#39](https://github.com/itsDNNS/docsight/issues/39))
+- ✅ **Backup & Restore**: One-click backup download, scheduled automatic backups with configurable retention, restore from setup wizard ([#64](https://github.com/itsDNNS/docsight/issues/64))
 
 ---
 
