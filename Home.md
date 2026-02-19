@@ -21,7 +21,7 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 ### Features
 - **[Dashboard](Features-Dashboard)** -- Live monitoring, health assessment, and metric cards
 - **[Signal Trends](Features-Signal-Trends)** -- Interactive charts with DOCSIS reference zones
-- **[Channel Timeline](Features-Channel-Timeline)** -- Per-channel power, SNR, error, and modulation history
+- **[Channel Timeline & Compare](Features-Channel-Timeline)** -- Per-channel history and multi-channel comparison overlay
 - **[Correlation Analysis](Features-Correlation-Analysis)** -- Unified timeline combining signal, speedtest, and event data
 - **[Event Log](Features-Event-Log)** -- Automatic anomaly detection and alert history
 - **[Gaming Quality Index](Features-Gaming-Quality)** -- A-F grade for gaming readiness
@@ -52,4 +52,4 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 
 ---
 
-Wiki documentation current as of **v2026-02-18.8**.
+Wiki documentation current as of **v2026-02-19.1**.

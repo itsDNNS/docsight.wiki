@@ -39,6 +39,7 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | GET | `/api/trends?range=day\|week\|month` | Yes | Aggregated trend data for signal metrics |
 | GET | `/api/channels` | Yes | Current DS and US channels from latest snapshot |
 | GET | `/api/channel-history?channel=ID&days=7` | Yes | Per-channel time series (power, SNR, errors, modulation) |
+| GET | `/api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Yes | Multi-channel time series for overlay comparison (max 6 channels) |
 | GET | `/api/correlation?hours=24` | Yes | Cross-source correlation timeline (modem + speedtest + events) |
 
 ### Events
