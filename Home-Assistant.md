@@ -62,6 +62,7 @@ DOCSight publishes many entities but only enables the most important ones by def
 | `docsight_health_details` | | Detail text (human-readable issue summary) |
 | `docsight_ds_power_avg` | dBmV | Average downstream power |
 | `docsight_ds_snr_min` | dB | Minimum downstream SNR |
+| `docsight_ds_snr_max` | dB | Maximum downstream SNR |
 | `docsight_ds_snr_avg` | dB | Average downstream SNR |
 | `docsight_ds_correctable_errors` | | Total correctable errors |
 | `docsight_ds_uncorrectable_errors` | | Total uncorrectable errors |
@@ -82,12 +83,16 @@ DOCSight publishes many entities but only enables the most important ones by def
 
 ### Per-Channel Sensors (~37 DS + 4 US)
 
-Each DOCSIS channel gets its own sensor (disabled by default):
+Each DOCSIS channel gets its own set of sensors (all disabled by default):
 
 - `sensor.docsight_ds_ch{id}` -- State: Power (dBmV)
   - Attributes: frequency, modulation, snr, errors, docsis_version, health
+- `sensor.docsight_ds_ch{id}_snr` -- State: SNR (dB)
+  - Dedicated sensor for per-channel SNR graphing
 - `sensor.docsight_us_ch{id}` -- State: Power (dBmV)
   - Attributes: frequency, modulation, multiplex, docsis_version, health
+
+> **Tip:** The per-channel SNR sensors let you graph individual channel signal quality over time. Enable only the channels you care about under Settings > Devices > DOCSight > Entities.
 
 ## Troubleshooting
 
