@@ -10,6 +10,7 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 
 ### Getting Started
 - **[Installation Guide](Installation)** -- Docker setup for Windows, Mac, Linux, and Synology NAS
+- **[Running without Docker](Running-without-Docker)** -- Native Python setup for advanced users
 - **[Quick Start](Quick-Start)** -- From zero to monitoring in 5 minutes
 - **[Configuration](Configuration)** -- All settings explained (Web UI + environment variables)
 
@@ -53,4 +54,4 @@ Welcome to the DOCSight Wiki! Here you'll find everything you need to set up, us
 
 ---
 
-Wiki documentation current as of **v2026-02-19.2**.
+Wiki documentation current as of **v2026-02-20.1**.
