@@ -2,6 +2,8 @@
 
 Get DOCSight running in under 10 minutes. No programming knowledge required.
 
+> **No Docker?** If you prefer a native Python setup (e.g. on a home server or Raspberry Pi), see the **[Running without Docker](Running-without-Docker)** guide.
+
 ## Table of Contents
 
 - [Step 1: Install Docker](#step-1-install-docker)
