@@ -1,6 +1,6 @@
 # Demo Mode
 
-Demo Mode lets you explore the full DOCSight dashboard without a real cable modem. It generates realistic DOCSIS signal data so you can evaluate the UI, test integrations, or use it for development.
+Demo Mode lets you explore the full DOCSight dashboard without a real cable modem. It generates 9 months of realistic DOCSIS data so you can evaluate the UI, test integrations, or use it for development.
 
 ## Quick Start
 
@@ -10,56 +10,58 @@ docker run -d --name docsight-demo -p 8765:8765 -e DEMO_MODE=true ghcr.io/itsdnn
 
 Open `http://localhost:8765`. No setup wizard, no credentials needed.
 
-## What You Get
+## What Gets Generated
 
-Demo Mode creates a fully populated DOCSight instance:
+Demo Mode seeds the database with comprehensive synthetic data on first start:
 
-| Feature | Details |
-|---|---|
-| **Channels** | 25 downstream + 4 upstream channels (DOCSIS 3.0 + 3.1) |
-| **History** | 90 days of historical snapshots with realistic variation |
-| **Events** | Pre-populated event log with health changes and power drift |
-| **Speedtest** | Simulated speed test results with realistic patterns |
-| **Incident Journal** | Works fully (entries, attachments, incident groups with 2 demo containers) |
-| **Trends** | Day/week/month charts with diurnal and seasonal patterns |
-| **Correlation** | Cross-source timeline with all three data sources |
-| **Gaming Index** | Automatically enabled in demo mode |
+### Signal Data (270 days, 15-min intervals)
 
-## Simulated Data Characteristics
+- **25 downstream + 4 upstream channels** (DOCSIS 3.0 + 3.1 mix)
+- **Diurnal cycle**: Power drifts by about 0.5 dBmV over 12-hour periods (simulating temperature effects on cable attenuation)
+- **Seasonal drift**: Slow 0.3 dBmV variation over ~45-day cycles
+- **Bad periods**: Every 10 days, a 2-8 AM window with SNR drops (2-5 dB), elevated power, and uncorrectable error spikes
+- **Error accumulation**: Correctable errors grow slowly (0-5 per poll), uncorrectable errors are rare (2% chance per poll) but spike during bad periods
 
-The demo data is designed to look realistic:
+### Speedtest Results (~600 results over 270 days)
 
-- **Power levels** vary slightly per poll (random drift within normal range)
-- **SNR values** fluctuate naturally around baseline
-- **Errors** slowly accumulate over time with occasional spikes
-- **Speedtest results** follow diurnal patterns (slightly slower during peak hours)
-- **Uptime** is simulated based on system time
+About 3 tests per day with realistic patterns:
+- **Normal**: 220-265 Mbps download, 35-42 Mbps upload, 8-15 ms ping
+- **Bad periods**: 150-200 Mbps download, 15-35 ms ping
+- **Server rotation**: Results cycle through 3 Ookla servers
 
-## Configuration
+### BNetzA Campaigns (9 campaigns)
 
-Demo mode is activated via environment variable:
+Monthly measurement campaigns over 270 days. 3 campaigns intentionally show "deviation" verdicts (download below 200 Mbps, upload below 30 Mbps) to demonstrate the complaint workflow.
 
-```
-DEMO_MODE=true
-```
+### Incident Journal (12 entries, 3 incident groups)
 
-Or in `docker-compose.yml`:
+Pre-written entries covering common scenarios: initial setup notes, seasonal drift observations, ISP upgrade, channel drops, noise issues, maintenance windows, firmware updates, speed complaints. Organized into 3 incident containers ("Seasonal Signal Drift", "Upstream Noise Issue", "Firmware Update Issues").
 
-```yaml
-environment:
-  - DEMO_MODE=true
-```
+### BQM Quality Graphs (30 days)
 
-### Optional integrations in demo mode
+Procedurally generated PNG quality graphs with green/yellow/red latency bands.
 
-- **MQTT**: If configured, demo data is published to your MQTT broker, including HA auto-discovery
-- **Speedtest/BQM/Smokeping**: These integrations are simulated in demo mode, no external services needed
+### Events (30+ entries)
+
+Health changes, power shifts, SNR drops, channel changes, and error spikes spread across the 270-day history.
+
+## Integrations in Demo Mode
+
+- **MQTT**: If configured, demo data is published to your broker with Home Assistant auto-discovery. Useful for testing HA dashboards.
+- **Speedtest/BQM/Smokeping**: Simulated, no external services needed.
+- All features work: Correlation Analysis, LLM Export, Filing a Complaint, Backup & Restore.
 
 ## Device Info
 
 The demo modem reports itself as:
 
-- **Manufacturer**: DOCSight
-- **Model**: Demo Router
-- **Software Version**: Demo v2.0
-- **Connection**: 250/40 Mbit/s Cable
+| Field | Value |
+|---|---|
+| Manufacturer | DOCSight |
+| Model | Demo Router |
+| Software | Demo v2.0 |
+| Connection | 250/40 Mbit/s Cable |
+
+## Switching to Real Monitoring
+
+When you connect a real modem in Settings, demo data is kept separate (marked with `is_demo=1` in the database). Use **Settings > Purge Demo Data** to clean it up, or call `POST /api/demo/migrate` to transition cleanly.

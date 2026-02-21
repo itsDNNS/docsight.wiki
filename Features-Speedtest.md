@@ -4,18 +4,51 @@ Connect DOCSight to a self-hosted [Speedtest Tracker](https://github.com/alexjus
 
 ## What You Get
 
-- **Dashboard Card**: Latest speed test result with color-coded health (green/yellow/red vs. booked speed)
-- **Overview Chart**: Speed history visualized over time
-- **Sortable History Table**: All results with server ID, download, upload, ping, and jitter
-- **Server Tracking**: Each result shows the Ookla server ID used for the test (hover for full server name)
-- **Anomaly Highlighting**: Poor results automatically highlighted in the table
-- **Client-Side Date Filtering**: Filter results by date range
-- **Incremental Caching**: Results cached locally in SQLite for fast loading
+### Dashboard Card
 
-## Setup
+The speed card on the dashboard shows your latest result with color coding against your booked tariff:
 
-See [Speedtest Tracker Setup](Speedtest-Tracker-Setup) for connection instructions.
+| Download ratio | Color | Meaning |
+|---|---|---|
+| 80% or more | Green | Getting what you pay for |
+| 50-79% | Amber | Below expected, worth monitoring |
+| Below 50% | Red | Significant underperformance |
+
+The same logic applies to upload. If no booked speed is configured, the card defaults to green.
+
+### Speedtest History
+
+A sortable table showing all results with download/upload speed, ping, jitter, packet loss, and Ookla server ID. Hover over the server ID to see the full server name. Poor results are automatically highlighted.
+
+Use the date range filter above the table to narrow down to a specific period.
+
+### Speed Chart
+
+A line chart showing download and upload speed over time. Useful for spotting patterns like evening slowdowns (congestion) or sustained degradation.
 
 ## How Caching Works
 
-DOCSight fetches all results from Speedtest Tracker on first load and caches them in SQLite. After that, only new results are fetched (delta sync). This keeps the speedtest view fast even with thousands of results.
+DOCSight syncs results from your Speedtest Tracker instance and caches them locally in SQLite:
+
+1. **First sync**: Pulls up to 2,000 historical results
+2. **Subsequent syncs**: Only fetches results newer than the last cached ID (delta sync)
+3. **Poll interval**: Checks for new results every 5 minutes (300 seconds)
+4. **Dashboard**: The latest result is always fetched fresh, independent of the cache
+
+This keeps the speedtest view fast even with thousands of results.
+
+## Correlation with Signal Data
+
+Speedtest results appear in the [Correlation Analysis](Features-Correlation-Analysis) timeline. For each speed test, DOCSight finds the closest modem snapshot (within 2 hours) and shows the signal health at the time of the test. This makes it easy to prove that a speed drop coincided with signal degradation.
+
+## Setup
+
+See [Speedtest Tracker Setup](Speedtest-Tracker-Setup) for connection instructions (URL and API token).
+
+## Booked Speed Configuration
+
+To enable color coding, tell DOCSight your contracted speeds:
+
+- **Settings UI**: Set "Booked Download" and "Booked Upload" (in Mbit/s) under Integrations
+- **Environment variables**: `BOOKED_DOWNLOAD=250` and `BOOKED_UPLOAD=40`
+- **Auto-detection**: Some modems (Fritz!Box, CM3500) report provisioned speeds automatically

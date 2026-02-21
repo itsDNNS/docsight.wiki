@@ -4,57 +4,63 @@
   <img src="https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/docsight-logo-v2.svg" alt="DOCSight" width="128">
 </p>
 
-Welcome to the DOCSight Wiki.
+DOCSight monitors your DOCSIS cable connection around the clock, detects problems before you notice them, and helps you build evidence when your ISP falls short.
 
-## Start Paths
+## Getting Started
 
-- **[Start Here](Start-Here)**
-- **[Choose Your Setup](Choose-Your-Setup)**
-- **[Use Cases](Use-Cases)**
+| Your situation | Where to go |
+|---|---|
+| **First time, just want it running** | [Quick Start](Quick-Start) -- 5 minutes with Docker |
+| **Need step-by-step for your platform** | [Installation](Installation) -- Docker, Synology, Unraid, Podman, Portainer |
+| **No Docker / bare metal** | [Running without Docker](Running-without-Docker) |
+| **Want to try it first** | `docker run -d -p 8765:8765 -e DEMO_MODE=true ghcr.io/itsdnns/docsight:latest` |
 
-## Core Navigation
+After setup: [Configuration](Configuration) for fine-tuning, integrations, and admin password.
 
-### Getting Started
-- **[Installation](Installation)**
-- **[Running without Docker](Running-without-Docker)**
-- **[Quick Start](Quick-Start)**
-- **[Configuration](Configuration)**
+## Features
 
-### Understanding DOCSIS
-- **[DOCSIS Glossary](DOCSIS-Glossary)**
-- **[Reference Values](Reference-Values)**
-- **[Filing a Complaint](Filing-a-Complaint)**
+### Monitoring
+- **[Dashboard](Features-Dashboard)** -- Live health assessment, metric cards, per-channel details
+- **[Signal Trends](Features-Signal-Trends)** -- Historical charts with DOCSIS reference zones
+- **[Channel Timeline & Compare](Features-Channel-Timeline)** -- Per-channel history and multi-channel overlay
+- **[Event Log](Features-Event-Log)** -- Automatic anomaly detection (power drift, SNR drops, error spikes)
+- **[Gaming Quality Index](Features-Gaming-Quality)** -- A-F grade for gaming readiness
 
-### Features
-- **[Features Overview](Features-Overview)** -- Fast feature map and decision guide
-- **[Features-Dashboard](Features-Dashboard)**
-- **[Features-Signal-Trends](Features-Signal-Trends)**
-- **[Features-Channel-Timeline](Features-Channel-Timeline)**
-- **[Features-Correlation-Analysis](Features-Correlation-Analysis)**
-- **[Features-Event-Log](Features-Event-Log)**
-- **[Features-Gaming-Quality](Features-Gaming-Quality)**
-- **[Features-Speedtest](Features-Speedtest)**
-- **[Features-Incident-Journal](Features-Incident-Journal)**
-- **[Features-BNetzA](Features-BNetzA)**
-- **[Features-BQM](Features-BQM)**
-- **[Features-Smokeping](Features-Smokeping)**
-- **[Features-LLM-Export](Features-LLM-Export)**
-- **[Backup-and-Restore](Backup-and-Restore)**
-- **[Features-Demo-Mode](Features-Demo-Mode)**
+### Documentation & Evidence
+- **[Incident Journal](Features-Incident-Journal)** -- Track ISP issues with attachments and Excel/CSV import
+- **[Correlation Analysis](Features-Correlation-Analysis)** -- Signal, speed, and events on one timeline
+- **[Filing a Complaint](Filing-a-Complaint)** -- Generate ISP complaint letters with your data as evidence
+- **[LLM Export](Features-LLM-Export)** -- Structured report for AI-assisted analysis
 
 ### Integrations
-- **[Home-Assistant](Home-Assistant)**
-- **[Speedtest-Tracker-Setup](Speedtest-Tracker-Setup)**
+- **[Speedtest Tracker](Features-Speedtest)** -- Speed test history alongside signal data ([Setup](Speedtest-Tracker-Setup))
+- **[BNetzA Breitbandmessung](Features-BNetzA)** -- Official German measurement protocols with legal weight
+- **[ThinkBroadband BQM](Features-BQM)** -- Daily quality graphs with calendar view
+- **[Smokeping](Features-Smokeping)** -- Live latency graphs from your Smokeping instance
+- **[Home Assistant](Home-Assistant)** -- MQTT sensors with auto-discovery
 
-### Troubleshooting
-- **[Bridge-Mode-Compatibility](Bridge-Mode-Compatibility)**
+### System
+- **[Backup & Restore](Backup-and-Restore)** -- Scheduled backups, one-click download, restore from setup wizard
+- **[Demo Mode](Features-Demo-Mode)** -- 9 months of realistic synthetic data for evaluation
 
-### Development
-- **[Contributing](Contributing)**
-- **[Adding-Modem-Support](Adding-Modem-Support)**
-- **[API-Reference](API-Reference)**
-- **[Roadmap](Roadmap)**
+## Common Goals
+
+**"My internet is slow and I want proof"** -- Start with [Correlation Analysis](Features-Correlation-Analysis), upload your [BNetzA measurement](Features-BNetzA), then [file a complaint](Filing-a-Complaint).
+
+**"I want my Home Assistant to know about my connection"** -- See [Home Assistant Integration](Home-Assistant) for MQTT setup and sensor list.
+
+**"I game and want to know if my connection is stable"** -- Check the [Gaming Quality Index](Features-Gaming-Quality) and [Signal Trends](Features-Signal-Trends) for jitter and latency patterns.
+
+## Reference & Development
+
+- **[DOCSIS Glossary](DOCSIS-Glossary)** -- All terms explained in plain language
+- **[Reference Values](Reference-Values)** -- VFKD thresholds for power, SNR, and errors
+- **[Bridge Mode Compatibility](Bridge-Mode-Compatibility)** -- Modem access behind a separate router
+- **[API Reference](API-Reference)** -- REST endpoints for automation
+- **[Adding Modem Support](Adding-Modem-Support)** -- Contribute a driver for your modem
+- **[Contributing](Contributing)** -- Development setup and guidelines
+- **[Roadmap](Roadmap)** -- What's done, what's planned
 
 ---
 
-DOCSight is open source MIT and runs locally.
+DOCSight is open source (MIT) and runs entirely on your local network.
