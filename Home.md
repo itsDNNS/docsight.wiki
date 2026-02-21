@@ -26,6 +26,7 @@ Welcome to the DOCSight Wiki.
 - **[Filing a Complaint](Filing-a-Complaint)**
 
 ### Features
+- **[Features Overview](Features-Overview)** -- Fast feature map and decision guide
 - **[Features-Dashboard](Features-Dashboard)**
 - **[Features-Signal-Trends](Features-Signal-Trends)**
 - **[Features-Channel-Timeline](Features-Channel-Timeline)**

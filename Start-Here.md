@@ -11,6 +11,7 @@ If you are new, follow this path:
 
 ## What you can do after setup
 
+- Explore the full capability map: **[Features Overview](Features-Overview)**
 - Understand your values with **[DOCSIS Glossary](DOCSIS-Glossary)** and **[Reference Values](Reference-Values)**
 - Connect integrations with **[Home Assistant](Home-Assistant)** and **[Speedtest Tracker Setup](Speedtest-Tracker-Setup)**
 - Use issue evidence workflow with **[Filing a Complaint](Filing-a-Complaint)**
