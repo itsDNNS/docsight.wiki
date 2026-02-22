@@ -4,7 +4,19 @@ DOCSight exposes a REST API for all dashboard functionality. All `/api/*` endpoi
 
 ## Authentication
 
-When an admin password is set, all API endpoints (except `/health` and `/login`) require an active session. Unauthenticated requests are redirected to `/login`.
+When an admin password is set, all API endpoints (except `/health` and `/login`) require authentication. There are two methods:
+
+**Session (browser):** Log in at `/login` with the admin password. The session cookie authenticates subsequent requests.
+
+**API Token (programmatic):** Create a Bearer token in Settings > General. Pass it via the `Authorization` header:
+
+```
+Authorization: Bearer dsk_...
+```
+
+API tokens can be individually revoked without changing the admin password. Token creation and revocation require a session login (tokens cannot manage other tokens).
+
+Unauthenticated requests to `/api/*` endpoints return `401 JSON` instead of a redirect. Non-API paths still redirect to `/login`.
 
 Login uses rate limiting: 5 attempts per 15-minute window with exponential backoff.
 
@@ -105,10 +117,21 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | GET | `/api/bqm/image/<date>` | Yes | Get BQM graph for specific date (returns PNG) |
 | GET | `/api/bqm/live` | Yes | Fetch live BQM graph from ThinkBroadband (falls back to today's cached image). Returns `X-BQM-Source: live\|cached` and `X-BQM-Timestamp` headers |
 
+### API Tokens
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/tokens` | Yes | List all API tokens (name, prefix, created, last used; no hashes) |
+| POST | `/api/tokens` | Session only | Create a new token. Body: `{"name": "Home Assistant"}`. Returns the plaintext token once |
+| DELETE | `/api/tokens/<id>` | Session only | Revoke a token (soft delete) |
+
+Token creation and revocation are restricted to session-authenticated users. Bearer tokens cannot manage other tokens.
+
 ### Reports & Export
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
+| GET | `/api/journal/export?format=csv\|json\|markdown` | Yes | Export journal entries in the specified format |
 | GET | `/api/export` | Yes | Generate LLM-ready markdown report of current connection status |
 | GET | `/api/report?days=7` | Yes | Generate PDF incident report (returns application/pdf) |
 | GET | `/api/complaint` | Yes | Generate ISP complaint letter as text |

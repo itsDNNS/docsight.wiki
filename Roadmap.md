@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-02-22.2**
+> Documentation current as of **v2026-02-22.3**
 
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
@@ -39,6 +39,8 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **Notification System** -- Webhook, ntfy, Discord, Gotify with severity filtering and cooldown ([#19](https://github.com/itsDNNS/docsight/issues/19))
 - ✅ **Backup & Restore** -- Scheduled backups with retention, one-click download, restore from setup wizard ([#64](https://github.com/itsDNNS/docsight/issues/64))
 - ✅ **CM3500 Provisioned Speeds** -- Parse speeds from service flow configuration ([#84](https://github.com/itsDNNS/docsight/issues/84))
+- ✅ **Journal Export** -- CSV, JSON, and Markdown export for journal entries ([#68](https://github.com/itsDNNS/docsight/issues/68))
+- ✅ **API Token Authentication** -- Bearer tokens for programmatic access by external clients like Home Assistant or companion apps
 
 ## Planned
 

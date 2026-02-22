@@ -7,6 +7,7 @@ A built-in log to document ISP issues over time. Replaces spreadsheet-based trac
 ## Features at a Glance
 
 - **Incident groups** to organize entries under named containers (e.g., "Upstream Noise 2024")
+- **Export** entries as CSV, JSON, or Markdown
 - **Import** existing documentation from Excel (.xlsx) or CSV files
 - **Auto-detect icons** based on entry keywords (phone, outage, technician, ...)
 - **Customizable icons** via icon picker in the edit modal
@@ -143,6 +144,18 @@ When an incident is selected, a summary panel appears showing:
 
 ---
 
+## Export
+
+Click **Export** in the journal header to download your entries. Three formats are available:
+
+- **CSV** -- for spreadsheets and further analysis
+- **JSON** -- for programmatic use or backup
+- **Markdown** -- for pasting into documents, wikis, or LLMs
+
+The export includes all entries matching the current filter (incident selection and search query). Each entry contains its date, title, description, icon, and incident assignment.
+
+---
+
 ## Storage
 
 - All entries and incidents are stored permanently in the SQLite database (not subject to history cleanup)
@@ -161,6 +174,7 @@ When an incident is selected, a summary panel appears showing:
 | POST | `/api/journal/import/preview` | Upload file, get parsed preview |
 | POST | `/api/journal/import/confirm` | Bulk-import selected rows |
 | DELETE | `/api/journal/batch` | Batch delete (by IDs or all) |
+| GET | `/api/journal/export?format=csv\|json\|markdown` | Export entries in the specified format |
 | GET | `/api/incidents` | List incident containers with entry counts |
 | POST | `/api/incidents` | Create incident container |
 | PUT | `/api/incidents/<id>` | Update incident |
