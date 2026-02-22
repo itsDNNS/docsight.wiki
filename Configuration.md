@@ -39,6 +39,7 @@ Copy `.env.example` to `.env` and edit:
 | `LANGUAGE` | `en` | UI language (`en`, `de`, `fr`, `es`) |
 | `THEME` | `dark` | UI theme (`dark` or `light`) |
 | `LOG_LEVEL` | `INFO` | Logging verbosity (`DEBUG`, `INFO`, `WARNING`, `ERROR`) |
+| `DOCSIGHT_AUDIT_JSON` | | Set to `1` to emit audit log entries as structured JSON instead of plain text |
 | `DEMO_MODE` | `false` | Enable demo mode with synthetic data (no real modem needed) |
 
 ### MQTT / Home Assistant
