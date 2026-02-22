@@ -105,6 +105,8 @@ Optional sections (Speedtest, BQM, Smokeping, MQTT) are collapsed by default. Cl
 
 ## Timezone
 
+DOCSight stores all timestamps internally as UTC with Z-suffix (`YYYY-MM-DDTHH:MM:SSZ`). The configured timezone is used to convert UTC to local time for display in the web UI, charts, and reports. API responses return raw UTC timestamps -- clients are responsible for local conversion.
+
 DOCSight uses IANA timezones (e.g. `Europe/Berlin`, `America/New_York`) which correctly handle daylight saving time. The timezone dropdown in Setup and Settings only shows IANA names -- POSIX abbreviations like `CET` or `EST` are excluded because they do not support DST transitions.
 
 **How timezone is determined (in order of priority):**
@@ -114,6 +116,8 @@ DOCSight uses IANA timezones (e.g. `Europe/Berlin`, `America/New_York`) which co
 3. System default from `/etc/localtime`
 
 If your container uses a POSIX abbreviation (e.g. `TZ=CET`), DOCSight shows a warning in Settings prompting you to select a proper IANA timezone. This prevents clock drift during summer time.
+
+**Migration from older versions:** On first startup after upgrading to v2026-02-22.4+, DOCSight automatically converts existing naive local timestamps to UTC using the configured timezone. A safety backup of the database (`docsis_history.db.pre_utc_migration`) is created before conversion. The migration runs once and is recorded in the `_docsight_meta` table.
 
 ## Speedtest Color Coding
 

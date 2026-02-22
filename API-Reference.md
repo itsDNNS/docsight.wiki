@@ -2,6 +2,8 @@
 
 DOCSight exposes a REST API for all dashboard functionality. All `/api/*` endpoints return JSON unless noted otherwise.
 
+**Timestamps:** All timestamp fields in API responses use UTC with Z-suffix (`YYYY-MM-DDTHH:MM:SSZ`). Date-only fields (`date`, `start_date`, `end_date`) use `YYYY-MM-DD` without timezone. Clients should convert UTC timestamps to the user's local timezone for display.
+
 ## Authentication
 
 When an admin password is set, all API endpoints (except `/health` and `/login`) require authentication. There are two methods:
