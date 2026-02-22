@@ -33,6 +33,7 @@ Copy `.env.example` to `.env` and edit:
 | `POLL_INTERVAL` | `900` | Polling interval in seconds (60--14400) |
 | `HISTORY_DAYS` | `0` | Snapshot retention in days (0 = unlimited) |
 | `SNAPSHOT_TIME` | `06:00` | Daily snapshot time (HH:MM, used for trend aggregation) |
+| `TIMEZONE` | | IANA timezone (e.g. `Europe/Berlin`). Overrides the container `TZ` variable. Configurable via UI. |
 | `WEB_PORT` | `8765` | Web UI port |
 | `ADMIN_PASSWORD` | | Web UI password protection (hashed with scrypt, optional) |
 | `LANGUAGE` | `en` | UI language (`en`, `de`, `fr`, `es`) |
@@ -72,7 +73,7 @@ Copy `.env.example` to `.env` and edit:
 The settings page is organized into sections:
 
 1. **Modem** -- Modem type, URL, credentials, ISP name
-2. **General** -- Poll interval, history retention, language, admin password
+2. **General** -- Poll interval, history retention, timezone, language, admin password
 3. **Integrations** -- Speedtest Tracker, BQM, Smokeping, MQTT (collapsible sections)
 4. **Appearance** -- Theme (dark/light), gaming quality index toggle, BNetzA integration toggle
 
@@ -84,6 +85,18 @@ Optional sections (Speedtest, BQM, Smokeping, MQTT) are collapsed by default. Cl
 - **Admin password:** Hashed with scrypt (via Werkzeug). The plaintext is never stored.
 - **Session:** 24-hour persistent session cookies (HTTPOnly, SameSite=Strict).
 - **Legacy migration:** Old `fritz_*` config keys and `FRITZ_*` environment variables are automatically migrated to `modem_*` on startup.
+
+## Timezone
+
+DOCSight uses IANA timezones (e.g. `Europe/Berlin`, `America/New_York`) which correctly handle daylight saving time. The timezone dropdown in Setup and Settings only shows IANA names -- POSIX abbreviations like `CET` or `EST` are excluded because they do not support DST transitions.
+
+**How timezone is determined (in order of priority):**
+
+1. Timezone selected in the DOCSight UI (stored in `config.json`)
+2. Container `TZ` environment variable (fallback)
+3. System default from `/etc/localtime`
+
+If your container uses a POSIX abbreviation (e.g. `TZ=CET`), DOCSight shows a warning in Settings prompting you to select a proper IANA timezone. This prevents clock drift during summer time.
 
 ## Speedtest Color Coding
 

@@ -180,7 +180,7 @@ services:
     volumes:
       - docsight_data:/data
     environment:
-      - TZ=Europe/Berlin  # optional: set your timezone
+      - TZ=Europe/Berlin  # fallback; timezone is configurable via the web UI
 
 volumes:
   docsight_data:
@@ -217,7 +217,7 @@ services:
     volumes:
       - docsight_data:/data
     environment:
-      - TZ=Europe/Berlin  # optional: set your timezone
+      - TZ=Europe/Berlin  # fallback; timezone is configurable via the web UI
 
 volumes:
   docsight_data:
@@ -309,7 +309,7 @@ Image=ghcr.io/itsdnns/docsight:latest
 ContainerName=docsight
 PublishPort=8765:8765
 Volume=docsight_data:/data
-Environment=TZ=Europe/Berlin
+Environment=TZ=Europe/Berlin  # fallback; timezone is configurable via the web UI
 
 [Service]
 Restart=always
