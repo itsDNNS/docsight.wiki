@@ -1,6 +1,6 @@
 # BNetzA / Broadband Measurement
 
-> Documentation current as of **v2026-02-22.1**
+> Documentation current as of **v2026-02-22.2**
 
 The BNetzA integration lets you upload official broadband measurement reports from the German Federal Network Agency (Bundesnetzagentur) and view the results alongside your DOCSIS data. Since v2026-02-18.4, DOCSight can also **automatically import** measurement files from a watched directory and supports **CSV imports** alongside PDF protocols.
 

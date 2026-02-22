@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-02-22.1**
+> Documentation current as of **v2026-02-22.2**
 
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
