@@ -20,7 +20,7 @@ Copy `.env.example` to `.env` and edit:
 
 | Variable | Default | Description |
 |---|---|---|
-| `MODEM_TYPE` | `fritzbox` | Modem driver (`fritzbox`, `tc4400`, `ultrahub7`, `vodafone_station`, `ch7465`) |
+| `MODEM_TYPE` | `fritzbox` | Modem driver (`fritzbox`, `tc4400`, `ultrahub7`, `vodafone_station`, `ch7465`, `cm3500`) |
 | `MODEM_URL` | `http://192.168.178.1` | Modem URL |
 | `MODEM_USER` | | Modem username |
 | `MODEM_PASSWORD` | | Modem password |
@@ -67,6 +67,22 @@ Copy `.env.example` to `.env` and edit:
 | `SMOKEPING_TARGETS` | | Comma-separated Smokeping targets (optional) |
 | `GAMING_QUALITY_ENABLED` | `true` | Show [gaming quality badge](Features-Gaming-Quality) in dashboard |
 | `BNETZ_ENABLED` | `true` | Show [BNetzA integration](Features-BNetzA) in sidebar and dashboard |
+
+### Notifications
+
+| Variable | Default | Description |
+|---|---|---|
+| `NOTIFY_WEBHOOK_URL` | | Webhook URL for alerts (optional, enables notifications) |
+| `NOTIFY_WEBHOOK_TOKEN` | | Webhook auth token (optional) |
+| `NOTIFY_MIN_SEVERITY` | `warning` | Minimum severity to trigger alerts (`info`, `warning`, `critical`) |
+| `NOTIFY_COOLDOWN` | `3600` | Cooldown between repeated alerts in seconds |
+
+### BNetzA File Watcher
+
+| Variable | Default | Description |
+|---|---|---|
+| `BNETZ_WATCH_ENABLED` | `false` | Auto-import measurement files from a watched directory |
+| `BNETZ_WATCH_DIR` | `/data/bnetz` | Directory to watch for BNetzA measurement files |
 
 ## Settings Sections
 
