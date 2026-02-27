@@ -72,8 +72,8 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/speedtest` | Yes | Speedtest results from connected Speedtest Tracker |
-| GET | `/api/speedtest/<id>` | Yes | Full speedtest result by ID |
+| GET | `/api/speedtest` | Yes | Speedtest results with speed quality classification |
+| GET | `/api/speedtest/<id>` | Yes | Full speedtest result by ID with speed quality classification |
 | GET | `/api/speedtest/<id>/signal` | Yes | Closest modem snapshot for a specific speedtest result |
 
 ### Journal Entries
@@ -239,9 +239,9 @@ Returns the full analysis at a specific point in time. Returns `404` if the time
 }
 ```
 
-### `GET /api/speedtest/<id>`
+### `GET /api/speedtest` and `GET /api/speedtest/<id>`
 
-Returns the full speedtest result by ID. Returns `404` if not found.
+Both endpoints now include speed quality classification fields. The list endpoint returns an array, the detail endpoint a single object. Returns `404` if the ID is not found.
 
 ```json
 {
@@ -252,9 +252,22 @@ Returns the full speedtest result by ID. Returns `404` if not found.
   "ping_ms": 12.0,
   "jitter_ms": 2.0,
   "packet_loss_pct": 0.0,
-  "server_name": "Frankfurt"
+  "server_name": "Frankfurt",
+  "speed_health": "good",
+  "download_class": "good",
+  "upload_class": "good"
 }
 ```
+
+**Classification fields:**
+
+| Field | Values | Description |
+|---|---|---|
+| `download_class` | `good` / `warn` / `poor` / `null` | Download speed vs. booked speed |
+| `upload_class` | `good` / `warn` / `poor` / `null` | Upload speed vs. booked speed |
+| `speed_health` | `good` / `warn` / `poor` / `null` | Worst of download/upload class |
+
+**Thresholds:** `good` = ≥80% of booked speed, `warn` = ≥50%, `poor` = <50%. All three fields are `null` when no booked speeds are configured.
 
 ---
 
