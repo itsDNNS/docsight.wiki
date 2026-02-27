@@ -28,7 +28,8 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/health` | No | Health check. Returns `{"status": "ok", "health": "good/marginal/poor"}` |
+| GET | `/health` | No | Health check. Returns `{"status": "ok", "docsis_health": "good/marginal/poor/waiting", "version": "v..."}` |
+| GET | `/api/device` | Yes | Modem device information (model, manufacturer, firmware, uptime) |
 | GET | `/api/collectors/status` | Yes | Status of all data collectors (last poll, next poll, failure count) |
 
 ### Configuration
@@ -38,6 +39,7 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | POST | `/api/config` | Yes | Save configuration. Body: JSON with config keys |
 | POST | `/api/test-modem` | Yes | Test modem connection with given credentials |
 | POST | `/api/test-mqtt` | Yes | Test MQTT broker connection |
+| GET | `/api/thresholds` | Yes | Active analysis thresholds (read-only). Internal keys stripped |
 
 ### Data Collection
 
@@ -45,13 +47,14 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 |---|---|---|---|
 | POST | `/api/poll` | Yes | Trigger immediate modem poll (rate limited to 10s intervals) |
 | GET | `/api/snapshots` | Yes | List available snapshot timestamps |
+| GET | `/api/snapshots/<timestamp>` | Yes | Full analysis at a specific point in time |
 
 ### Trends & Analysis
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | GET | `/api/trends?range=day\|week\|month` | Yes | Aggregated trend data for signal metrics |
-| GET | `/api/channels` | Yes | Current DS and US channels from latest snapshot |
+| GET | `/api/channels` | Yes | Current DS and US channels with overall health summary |
 | GET | `/api/channel-history?channel=ID&days=7` | Yes | Per-channel time series (power, SNR, errors, modulation) |
 | GET | `/api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Yes | Multi-channel time series for overlay comparison (max 6 channels) |
 | GET | `/api/correlation?hours=24` | Yes | Cross-source correlation timeline (modem + speedtest + events) |
@@ -70,6 +73,7 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | GET | `/api/speedtest` | Yes | Speedtest results from connected Speedtest Tracker |
+| GET | `/api/speedtest/<id>` | Yes | Full speedtest result by ID |
 | GET | `/api/speedtest/<id>/signal` | Yes | Closest modem snapshot for a specific speedtest result |
 
 ### Journal Entries
@@ -151,6 +155,108 @@ Token creation and revocation are restricted to session-authenticated users. Bea
 | `bnetz_id` | int | | Include a specific BNetzA measurement by ID (overrides include_bnetz) |
 
 When `include_bnetz=true`, DOCSight selects the most recent BNetzA campaign within the report period that has a "deviation" verdict. If no deviation exists, the most recent campaign is used as supporting documentation. When `bnetz_id` is specified, that exact campaign is used regardless of the report period.
+
+## New in v2026-02-27.1
+
+### `GET /health`
+
+Returns application health, DOCSIS connection health, and version.
+
+```json
+{
+  "status": "ok",
+  "docsis_health": "good",
+  "version": "v2026-02-27.1"
+}
+```
+
+`docsis_health` is `"waiting"` if no modem data has been collected yet, otherwise `"good"`, `"marginal"`, or `"poor"`.
+
+### `GET /api/device`
+
+Returns modem device information. Returns `{}` if no device info is available yet.
+
+```json
+{
+  "model": "FRITZ!Box 6690 Cable",
+  "manufacturer": "AVM",
+  "sw_version": "7.57",
+  "uptime_seconds": 86400
+}
+```
+
+### `GET /api/channels` (extended)
+
+Now includes a `summary` object with aggregated signal metrics and health assessment. `summary` is `null` if no analysis has been performed yet.
+
+```json
+{
+  "ds_channels": [...],
+  "us_channels": [...],
+  "summary": {
+    "health": "marginal",
+    "health_issues": ["ds_power_warn", "snr_warn"],
+    "ds_total": 33, "us_total": 4,
+    "ds_power_avg": 5.2, "ds_power_min": 2.1, "ds_power_max": 8.3,
+    "us_power_avg": 43.1, "us_power_min": 41.0, "us_power_max": 45.2,
+    "ds_snr_avg": 38.5, "ds_snr_min": 35.0, "ds_snr_max": 42.0,
+    "ds_correctable_errors": 1234, "ds_uncorrectable_errors": 0,
+    "us_capacity_mbps": 50.0
+  }
+}
+```
+
+### `GET /api/thresholds`
+
+Returns the active analysis thresholds (read-only). Internal keys (prefixed with `_`) are stripped. Thresholds are organized by modulation type per category.
+
+```json
+{
+  "downstream_power": {
+    "256QAM": {"good_min": -3.9, "good_max": 13.0, "tolerated_min": -5.9, "tolerated_max": 18.0, ...},
+    "64QAM": {...},
+    "1024QAM": {...},
+    "4096QAM": {...}
+  },
+  "upstream_power": {
+    "EuroDOCSIS 3.0": {"good_min": 41.1, "good_max": 47.0, ...},
+    "DOCSIS 3.1": {...}
+  },
+  "snr": {...},
+  "errors": {...}
+}
+```
+
+### `GET /api/snapshots/<timestamp>`
+
+Returns the full analysis at a specific point in time. Returns `404` if the timestamp is not found.
+
+```json
+{
+  "summary": {"health": "good", ...},
+  "ds_channels": [...],
+  "us_channels": [...]
+}
+```
+
+### `GET /api/speedtest/<id>`
+
+Returns the full speedtest result by ID. Returns `404` if not found.
+
+```json
+{
+  "id": 42,
+  "timestamp": "2026-02-27T12:00:00Z",
+  "download_mbps": 500.0,
+  "upload_mbps": 50.0,
+  "ping_ms": 12.0,
+  "jitter_ms": 2.0,
+  "packet_loss_pct": 0.0,
+  "server_name": "Frankfurt"
+}
+```
+
+---
 
 ## Response Format
 
