@@ -30,6 +30,7 @@ These ship with every DOCSight installation:
 | **MQTT** | Home Assistant auto-discovery with per-channel sensors | Integration |
 | **Reports** | Generate complaint letters and technical PDF reports | Analysis |
 | **Speedtest** | Speed test history from Speedtest Tracker | Integration |
+| **VFKD Thresholds** | Signal thresholds based on Vodafone Kabel Deutschland community guidelines ([details](Reference-Values)) | Driver |
 | **Weather** | Correlate signal quality with outdoor temperature via Open-Meteo | Integration |
 
 **Core features** like the Dashboard, Signal Trends, Channel Timeline, Event Log, Correlation Analysis, and DOCSIS signal analysis are part of the core and always available — they cannot be disabled.
@@ -187,6 +188,7 @@ The `manifest.json` declares everything:
 | `static` | CSS and JavaScript (auto-loaded if named `style.css` / `main.js`) |
 | `tab` | Dashboard tab |
 | `card` | Dashboard card widget |
+| `thresholds` | Signal threshold profile (only one active at a time — see [Reference Values](Reference-Values#regional-threshold-profiles)) |
 
 ### Reference Implementations
 
@@ -198,6 +200,7 @@ Study the built-in modules for real-world examples:
 | [Journal](https://github.com/itsDNNS/docsight/tree/main/app/modules/journal) | Routes + JavaScript + i18n | Medium |
 | [Weather](https://github.com/itsDNNS/docsight/tree/main/app/modules/weather) | Full module: collector + routes + settings + i18n | Full |
 | [MQTT](https://github.com/itsDNNS/docsight/tree/main/app/modules/mqtt) | Publisher pattern (data export) | Medium |
+| [VFKD Thresholds](https://github.com/itsDNNS/docsight/tree/main/app/modules/thresholds_vfkd) | Threshold profile (data-only, no code) | Minimal |
 
 ## Architecture
 
