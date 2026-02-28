@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-02-22.3**
+> Documentation current as of **v2026-02-28.5**
 
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
@@ -41,6 +41,21 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **CM3500 Provisioned Speeds** -- Parse speeds from service flow configuration ([#84](https://github.com/itsDNNS/docsight/issues/84))
 - ✅ **Journal Export** -- CSV, JSON, and Markdown export for journal entries ([#68](https://github.com/itsDNNS/docsight/issues/68))
 - ✅ **API Token Authentication** -- Bearer tokens for programmatic access by external clients like Home Assistant or companion apps
+
+## Module System ✅
+
+**[Epic #128](https://github.com/itsDNNS/docsight/issues/128)** | Released in v2026-02-28.x
+
+DOCSight is now modular. Every major feature is a self-contained module that can be enabled, disabled, or replaced. Community developers can build and share their own modules.
+
+- ✅ **Core Loader Framework** -- Manifest-first auto-discovery, dynamic loading, error isolation ([#122](https://github.com/itsDNNS/docsight/issues/122))
+- ✅ **Frontend Integration** -- Dynamic sidebar, settings panels, CSS/JS auto-loading from modules ([#123](https://github.com/itsDNNS/docsight/issues/123))
+- ✅ **Management API & Settings UI** -- Enable/disable modules, status badges, restart banner ([#124](https://github.com/itsDNNS/docsight/issues/124))
+- ✅ **Pilot Migration: Weather** -- First module migration, validates architecture end-to-end ([#125](https://github.com/itsDNNS/docsight/issues/125))
+- ✅ **Migrate All Features** -- 8 built-in modules: Backup, BNetzA, BQM, Journal, MQTT, Reports, Speedtest, Weather ([#126](https://github.com/itsDNNS/docsight/issues/126))
+- ✅ **Community Module Registry** -- [docsight-modules](https://github.com/itsDNNS/docsight-modules) repo with starter template and development guide ([#127](https://github.com/itsDNNS/docsight/issues/127))
+
+See the **[Module System wiki page](Modules)** for how to install, manage, and build modules.
 
 ## Planned
 

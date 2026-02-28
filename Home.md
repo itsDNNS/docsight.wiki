@@ -40,6 +40,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[Home Assistant](Home-Assistant)** -- MQTT sensors with auto-discovery
 
 ### System
+- **[Module System](Modules)** -- Modular architecture with enable/disable, community modules via volume mount, [build your own](https://github.com/itsDNNS/docsight-modules)
 - **[Backup & Restore](Backup-and-Restore)** -- Scheduled backups, one-click download, restore from setup wizard
 - **[Demo Mode](Features-Demo-Mode)** -- 9 months of realistic synthetic data for evaluation
 
@@ -57,6 +58,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[Reference Values](Reference-Values)** -- VFKD thresholds for power, SNR, and errors
 - **[Bridge Mode Compatibility](Bridge-Mode-Compatibility)** -- Modem access behind a separate router
 - **[API Reference](API-Reference)** -- REST endpoints for automation
+- **[Building Modules](https://github.com/itsDNNS/docsight-modules)** -- Build and share your own DOCSight modules
 - **[Adding Modem Support](Adding-Modem-Support)** -- Contribute a driver for your modem
 - **[Contributing](Contributing)** -- Development setup and guidelines
 - **[Roadmap](Roadmap)** -- What's done, what's planned

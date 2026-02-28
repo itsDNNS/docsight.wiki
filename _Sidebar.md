@@ -38,6 +38,7 @@
 
 ## System
 
+- [Module System](Modules)
 - [Backup & Restore](Backup-and-Restore)
 - [Demo Mode](Features-Demo-Mode)
 
@@ -53,5 +54,6 @@
 ## Development
 
 - [Contributing](Contributing)
+- [Building Modules](https://github.com/itsDNNS/docsight-modules)
 - [Adding Modem Support](Adding-Modem-Support)
 - [Roadmap](Roadmap)

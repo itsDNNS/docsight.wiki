@@ -1,0 +1,273 @@
+# Module System
+
+> Since v2026-02-28 — DOCSight is modular. Every major feature is a self-contained module that can be enabled, disabled, or replaced.
+
+## What Are Modules?
+
+Modules are self-contained feature packages that plug into DOCSight without touching core code. Each module lives in its own directory with a `manifest.json` that tells DOCSight what the module provides — API endpoints, data collectors, settings panels, translations, and more.
+
+DOCSight discovers modules automatically on startup. Drop a folder in the right place, restart, and it's live. No config files to edit, no code to change.
+
+**There are two kinds:**
+
+| | Built-in Modules | Community Modules |
+|---|---|---|
+| **Ship with DOCSight** | Yes — inside the Docker image | No — you add them yourself |
+| **Location** | `app/modules/` (read-only) | `/modules/` volume mount |
+| **Badge in Settings** | "Built-in" | "Community" |
+| **Updates** | With DOCSight releases | Independent, from module author |
+
+## Built-in Modules
+
+These ship with every DOCSight installation:
+
+| Module | What It Does | Type |
+|--------|-------------|------|
+| **Backup** | Scheduled backups, one-click download, restore from setup wizard | Integration |
+| **BNetzA** | Import official German broadband measurement protocols (PDF/CSV) | Integration |
+| **BQM** | ThinkBroadband broadband quality monitoring with calendar view | Integration |
+| **Incident Journal** | Document ISP issues with icons, attachments, incident groups, and export | Analysis |
+| **MQTT** | Home Assistant auto-discovery with per-channel sensors | Integration |
+| **Reports** | Generate complaint letters and technical PDF reports | Analysis |
+| **Speedtest** | Speed test history from Speedtest Tracker | Integration |
+| **Weather** | Correlate signal quality with outdoor temperature via Open-Meteo | Integration |
+
+**Core features** like the Dashboard, Signal Trends, Channel Timeline, Event Log, Correlation Analysis, and DOCSIS signal analysis are part of the core and always available — they cannot be disabled.
+
+## Managing Modules
+
+### Viewing Installed Modules
+
+Go to **Settings > Modules** to see all installed modules with their status, version, and type.
+
+### Enabling / Disabling
+
+Each module card has an enable/disable toggle. Changes require a container restart to take effect — a banner will remind you.
+
+**Disabling a module:**
+- Removes its sidebar entry, API endpoints, and settings panel
+- Does **not** delete any stored data (safe to re-enable later)
+- Core features are unaffected
+
+### Module Settings
+
+Modules that have configuration options appear under **Settings > Extensions** in the sidebar. Click the module name to open its settings panel.
+
+Not all modules have settings — for example, Journal and Reports work out of the box without any configuration.
+
+## Installing Community Modules
+
+Community modules extend DOCSight with features built by other users. They are **not** reviewed or maintained by the DOCSight team unless marked as verified.
+
+### Step 1: Mount the Modules Directory
+
+Add a volume mount to your `docker-compose.yml`:
+
+```yaml
+services:
+  docsight:
+    image: ghcr.io/itsdnns/docsight:latest
+    volumes:
+      - docsight_data:/data
+      - ./modules:/modules    # <-- add this line
+    ports:
+      - "8765:8765"
+```
+
+Or if you use `docker run`:
+
+```bash
+docker run -d --name docsight \
+  -p 8765:8765 \
+  -v docsight_data:/data \
+  -v ./modules:/modules \
+  ghcr.io/itsdnns/docsight:latest
+```
+
+### Step 2: Download a Module
+
+Clone or download a community module into the `modules/` directory:
+
+```bash
+mkdir -p modules
+cd modules
+git clone https://github.com/author/docsight-mymodule mymodule
+```
+
+The directory name doesn't matter — DOCSight reads the `manifest.json` inside it.
+
+### Step 3: Restart DOCSight
+
+```bash
+docker compose restart docsight
+```
+
+### Step 4: Verify
+
+Go to **Settings > Modules**. Your new module should appear with a "Community" badge.
+
+If something went wrong, check the container logs:
+
+```bash
+docker compose logs docsight | grep -i module
+```
+
+DOCSight never crashes due to a broken module. If a manifest is invalid or the module fails to load, it's logged and skipped — everything else keeps running.
+
+### Finding Community Modules
+
+Browse the **[Community Module Registry](https://github.com/itsDNNS/docsight-modules)** for available modules. The registry lists each module with its description, author, repository link, and whether it's been verified by the DOCSight team.
+
+### Updating a Community Module
+
+```bash
+cd modules/mymodule
+git pull
+docker compose restart docsight
+```
+
+### Removing a Community Module
+
+```bash
+rm -rf modules/mymodule
+docker compose restart docsight
+```
+
+The module disappears from Settings and all its routes/settings are removed. Any data the module stored in its own SQLite tables remains in the data volume but is inert.
+
+## Building Your Own Module
+
+Want to build a module? The **[Community Module Registry](https://github.com/itsDNNS/docsight-modules)** has everything you need:
+
+- **[Starter template](https://github.com/itsDNNS/docsight-modules/tree/main/TEMPLATE)** — copy, rename, customize
+- **[Manifest reference](https://github.com/itsDNNS/docsight-modules#manifest-reference)** — all required and optional fields
+- **[Contribution types](https://github.com/itsDNNS/docsight-modules#contribution-types)** — routes, collectors, publishers, settings, i18n, tabs, cards, static assets
+- **[Testing locally](https://github.com/itsDNNS/docsight-modules#testing-locally)** — how to develop and test with Docker
+- **[Submission process](https://github.com/itsDNNS/docsight-modules#submitting-a-module)** — get your module listed in the registry
+
+### Quick Overview
+
+A module is a directory with at least these two files:
+
+```
+my-module/
+├── manifest.json    # What the module is and what it provides
+└── __init__.py      # Python package marker (can be empty)
+```
+
+The `manifest.json` declares everything:
+
+```json
+{
+  "id": "community.mymodule",
+  "name": "My Module",
+  "description": "What this module does",
+  "version": "1.0.0",
+  "author": "your-github-username",
+  "minAppVersion": "2026.2",
+  "type": "integration",
+  "contributes": {
+    "routes": "routes.py",
+    "i18n": "i18n/"
+  }
+}
+```
+
+**Module types:** `driver` (modem support), `integration` (external services), `analysis` (data visualization), `theme` (UI customization)
+
+**What modules can contribute:**
+
+| Contribution | What It Does |
+|-------------|-------------|
+| `routes` | Flask Blueprint with API endpoints and pages |
+| `collector` | Scheduled data collection (runs in polling loop) |
+| `publisher` | Data export to external services (e.g., MQTT) |
+| `settings` | Configuration panel in Settings > Extensions |
+| `i18n` | Translation files (EN/DE/FR/ES) |
+| `static` | CSS and JavaScript (auto-loaded if named `style.css` / `main.js`) |
+| `tab` | Dashboard tab |
+| `card` | Dashboard card widget |
+
+### Reference Implementations
+
+Study the built-in modules for real-world examples:
+
+| Start With | If You Want To Build | Complexity |
+|------------|---------------------|------------|
+| [Reports](https://github.com/itsDNNS/docsight/tree/main/app/modules/reports) | Routes-only module (API endpoints, no config) | Minimal |
+| [Journal](https://github.com/itsDNNS/docsight/tree/main/app/modules/journal) | Routes + JavaScript + i18n | Medium |
+| [Weather](https://github.com/itsDNNS/docsight/tree/main/app/modules/weather) | Full module: collector + routes + settings + i18n | Full |
+| [MQTT](https://github.com/itsDNNS/docsight/tree/main/app/modules/mqtt) | Publisher pattern (data export) | Medium |
+
+## Architecture
+
+For the technically curious — here's how the module system works under the hood.
+
+### Discovery Flow
+
+```
+Startup
+  ├── Scan app/modules/     (built-in, inside Docker image)
+  ├── Scan /modules/         (community, volume mount)
+  │
+  ├── For each directory with manifest.json:
+  │     ├── Validate manifest (required fields, ID format, type)
+  │     ├── Check for duplicates (first found wins)
+  │     ├── Check disabled list (from config.json)
+  │     └── Create ModuleInfo
+  │
+  └── For each enabled module:
+        ├── Register config defaults (bool/int auto-detected)
+        ├── Merge i18n translations (namespaced under module ID)
+        ├── Load Flask Blueprint (routes)
+        ├── Mount static files at /modules/<id>/static/
+        ├── Resolve template paths (settings, tab, card)
+        ├── Load Collector class (instantiated later in polling loop)
+        └── Load Publisher class (instantiated later)
+```
+
+### Error Isolation
+
+Every step is wrapped in try/except. A broken module never takes down DOCSight:
+
+- **Invalid manifest** → logged, skipped, discovery continues
+- **Import error in routes/collector** → module marked with error, other modules unaffected
+- **Runtime crash in collector** → base class catches it, applies exponential backoff
+
+The Settings > Modules page shows error states so you can diagnose issues.
+
+### ID Format
+
+Module IDs must match `^[a-z][a-z0-9_.]+$`:
+- `docsight.*` — reserved for built-in modules
+- `community.*` — recommended for community modules
+- `username.*` — also valid (use your GitHub username)
+
+### Config Integration
+
+Modules declare config defaults in their manifest:
+
+```json
+"config": {
+  "mymodule_enabled": false,
+  "mymodule_interval": 300
+}
+```
+
+These are auto-registered in DOCSight's config system:
+- Boolean values → `BOOL_KEYS` (checkbox parsing)
+- Integer values → `INT_KEYS` (number parsing)
+- Saved to `config.json` alongside core config
+- Accessible via `get_config_manager()` in routes
+
+### API
+
+The module management API (used by the Settings UI):
+
+| Method | Endpoint | What It Does |
+|--------|----------|-------------|
+| `GET` | `/api/modules` | List all modules with status |
+| `POST` | `/api/modules/<id>/enable` | Enable a disabled module |
+| `POST` | `/api/modules/<id>/disable` | Disable an enabled module |
+
+Both enable/disable return `{"success": true, "restart_required": true}` — the change only takes effect after a container restart.

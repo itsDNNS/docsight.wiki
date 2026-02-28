@@ -80,3 +80,13 @@ All collectors inherit from `BaseCollector` and implement `collect()`. The main 
 To add a new data source, create a collector in `app/collectors/` and register it in `app/collectors/__init__.py`. See the existing collectors for the pattern.
 
 For adding new **modem drivers**, see [Adding Modem Support](Adding-Modem-Support).
+
+## Building Modules
+
+Since v2026-02-28, DOCSight supports a **module system**. Modules are self-contained feature packages that can add API endpoints, data collectors, settings panels, and more — without modifying core code.
+
+If your feature is independent from core DOCSIS monitoring, building it as a module is the preferred approach:
+
+- **[Module System Overview](Modules)** — how modules work, managing installed modules
+- **[Community Module Registry](https://github.com/itsDNNS/docsight-modules)** — starter template, manifest reference, contribution types, testing, and submission process
+- Study the [built-in modules](https://github.com/itsDNNS/docsight/tree/main/app/modules) for real-world examples
