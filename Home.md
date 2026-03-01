@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/docsight-logo-v2.svg" alt="DOCSight" width="128">
 </p>
 
-DOCSight monitors your DOCSIS cable connection around the clock, detects problems before you notice them, and helps you build evidence when your ISP falls short.
+DOCSight monitors your DOCSIS cable connection around the clock, detects problems before you notice them, and helps you build evidence when your ISP falls short. The mobile-first PWA interface with themeable design works on any device -- install it to your home screen for instant access, even offline.
 
 ## Getting Started
 
@@ -20,7 +20,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 ## Features
 
 ### Monitoring
-- **[Dashboard](Features-Dashboard)** -- Live health assessment, metric cards, per-channel details
+- **[Dashboard](Features-Dashboard)** -- Mobile-first PWA with hero card, health rings, metric cards, and responsive channel tables
 - **[Signal Trends](Features-Signal-Trends)** -- Historical charts with DOCSIS reference zones
 - **[Channel Timeline & Compare](Features-Channel-Timeline)** -- Per-channel history and multi-channel overlay
 - **[Event Log](Features-Event-Log)** -- Automatic anomaly detection (power drift, SNR drops, error spikes)
@@ -40,7 +40,8 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[Home Assistant](Home-Assistant)** -- MQTT sensors with auto-discovery
 
 ### System
-- **[Module System](Modules)** -- Modular architecture with enable/disable, community modules via volume mount, [build your own](https://github.com/itsDNNS/docsight-modules)
+- **[Module System](Modules)** -- Modular architecture with enable/disable, theme modules, community modules via volume mount, [build your own](https://github.com/itsDNNS/docsight-modules)
+- **[Themes](Modules#theme-modules)** -- Switchable UI themes (Classic, Ocean, Tribu) with live preview. Community themes supported.
 - **[Backup & Restore](Backup-and-Restore)** -- Scheduled backups, one-click download, restore from setup wizard
 - **[Demo Mode](Features-Demo-Mode)** -- 9 months of realistic synthetic data for evaluation
 
@@ -65,4 +66,4 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 
 ---
 
-DOCSight is open source (MIT) and runs entirely on your local network.
+DOCSight is open source (MIT) and runs entirely on your local network. It works offline as a PWA -- no cloud dependency.

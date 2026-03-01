@@ -431,6 +431,8 @@ If you run a self-hosted [Speedtest Tracker](https://github.com/alexjustesen/spe
 
 Click **Complete Setup**. DOCSight starts monitoring immediately. Your dashboard will show data after the first poll (default: 15 minutes).
 
+> **PWA:** DOCSight works as a Progressive Web App. On your phone or tablet, use your browser's "Add to Home Screen" option for a native app experience with offline access to your most recent data.
+
 ---
 
 <details>

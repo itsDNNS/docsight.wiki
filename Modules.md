@@ -29,11 +29,93 @@ These ship with every DOCSight installation:
 | **Incident Journal** | Document ISP issues with icons, attachments, incident groups, and export | Analysis |
 | **MQTT** | Home Assistant auto-discovery with per-channel sensors | Integration |
 | **Reports** | Generate complaint letters and technical PDF reports | Analysis |
+| **Smokeping** | Live latency graphs from your Smokeping instance | Integration |
 | **Speedtest** | Speed test history from Speedtest Tracker | Integration |
+| **Classic** | Default DOCSight theme (charcoal + purple) | Theme |
+| **Ocean** | Blue-toned dark theme | Theme |
+| **Tribu** | Warm, modern theme inspired by the Tribu design system | Theme |
 | **VFKD Thresholds** | Signal thresholds based on Vodafone Kabel Deutschland community guidelines ([details](Reference-Values)) | Driver |
 | **Weather** | Correlate signal quality with outdoor temperature via Open-Meteo | Integration |
 
 **Core features** like the Dashboard, Signal Trends, Channel Timeline, Event Log, Correlation Analysis, and DOCSIS signal analysis are part of the core and always available — they cannot be disabled.
+
+## Theme Modules
+
+Themes are a special module type that customize DOCSight's visual appearance. They use the same module system as other modules but declare `"contributes": "theme"` and include a `theme.json` file with design tokens.
+
+### Built-in Themes
+
+DOCSight ships with three themes:
+
+| Theme | Description |
+|-------|-------------|
+| **Classic** | The default charcoal + purple design |
+| **Ocean** | A blue-toned dark theme |
+| **Tribu** | A warm, modern theme inspired by the Tribu design system |
+
+Switch themes in **Settings > Appearance**. Changes apply instantly with a live preview -- no restart required.
+
+Only one theme can be active at a time (mutual exclusion). Enabling a new theme automatically disables the previous one.
+
+### How Theme Modules Work
+
+A theme module contains two key files:
+
+```
+my-theme/
+├── manifest.json    # Module metadata with "contributes": "theme"
+└── theme.json       # Design tokens (colors, fonts, radii, shadows)
+```
+
+The `manifest.json` for a theme looks like:
+
+```json
+{
+  "id": "community.mytheme",
+  "name": "My Theme",
+  "description": "A custom color scheme for DOCSight",
+  "version": "1.0.0",
+  "author": "your-github-username",
+  "minAppVersion": "2026.3",
+  "type": "theme",
+  "contributes": "theme"
+}
+```
+
+The `theme.json` defines CSS custom properties that override the default design tokens:
+
+```json
+{
+  "colors": {
+    "bg-primary": "#1a1b2e",
+    "bg-secondary": "#242640",
+    "accent": "#7c5cff",
+    "text-primary": "#e8e8f0",
+    "text-secondary": "#a0a0b8",
+    "success": "#4caf50",
+    "warning": "#ff9800",
+    "danger": "#f44336"
+  },
+  "fonts": {
+    "heading": "Outfit, sans-serif",
+    "body": "Inter, sans-serif",
+    "mono": "JetBrains Mono, monospace"
+  },
+  "radii": {
+    "card": "12px",
+    "button": "8px"
+  }
+}
+```
+
+### Creating a Custom Theme
+
+1. Copy any built-in theme directory as a starting point
+2. Change the `id`, `name`, and `author` in `manifest.json`
+3. Edit `theme.json` with your preferred colors, fonts, and radii
+4. Install as a [community module](#installing-community-modules)
+
+Community themes can also be shared via the **[Community Module Registry](https://github.com/itsDNNS/docsight-modules)**.
 
 ## Managing Modules
 
@@ -188,6 +270,7 @@ The `manifest.json` declares everything:
 | `static` | CSS and JavaScript (auto-loaded if named `style.css` / `main.js`) |
 | `tab` | Dashboard tab |
 | `card` | Dashboard card widget |
+| `theme` | UI theme with design tokens (`theme.json`) — only one active at a time |
 | `thresholds` | Signal threshold profile (only one active at a time — see [Reference Values](Reference-Values#regional-threshold-profiles)) |
 
 ### Reference Implementations

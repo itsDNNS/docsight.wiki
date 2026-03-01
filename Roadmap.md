@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-02-28.5**
+> Documentation current as of **v2026-03-01.1**
 
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
@@ -57,6 +57,19 @@ DOCSight is now modular. Every major feature is a self-contained module that can
 
 See the **[Module System wiki page](Modules)** for how to install, manage, and build modules.
 
+## Dashboard & Settings Redesign ✅
+
+Released in v2026-03-01.1
+
+Complete UI overhaul with mobile-first design, theme engine, and PWA support.
+
+- ✅ **Dashboard Redesign** -- Mobile-first PWA dashboard: hero card with status dot, health summary, provider info, gaming badge, inline refresh. Metric cards (DS Power, US Power, SNR, Errors, Speed) with health badges and range bars. Health rings, clean grouped channel tables, responsive breakpoints with sticky header and bottom tab bar on mobile.
+- ✅ **Settings Redesign** -- Rebuilt with modular design system: core settings (Modem, System, Notifications, Security, Appearance, Modules) plus module settings sidebar. Glass cards, toggle rows, consistent layout.
+- ✅ **Theme Engine** -- Themes as modules (`contributes: theme` in manifest.json + `theme.json`). 3 built-in themes (Classic, Ocean, Tribu), live preview, instant switch, mutual exclusion. Community theme support via module registry.
+- ✅ **PWA & Offline** -- Service worker for offline access, self-hosted dependencies (Chart.js, Lucide, date-fns), self-hosted fonts (Inter, Outfit, JetBrains Mono), installable as PWA.
+- ✅ **Design System** -- Modular CSS architecture: tokens.css, components.css, views.css, modals.css, fonts.css. Per-module CSS isolation.
+- ✅ **Smokeping Module Extraction** -- Smokeping extracted to full module with own routes, i18n, templates, and JS.
+
 ## Planned
 
 ### Signal Intelligence
@@ -72,6 +85,8 @@ See the **[Module System wiki page](Modules)** for how to install, manage, and b
 ### Modem Drivers
 - ⬜ **Sagemcom F@st series**
 - ⬜ **SNMP-based generic driver**
+- ⬜ **Community Modem Drivers** -- Pluggable modem driver architecture for community contributions ([#131](https://github.com/itsDNNS/docsight/issues/131))
+- ⬜ **Non-DOCSIS Router Support** -- Extend monitoring to non-DOCSIS routers and gateways ([#129](https://github.com/itsDNNS/docsight/issues/129))
 
 ---
 

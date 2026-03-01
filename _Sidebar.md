@@ -39,6 +39,7 @@
 ## System
 
 - [Module System](Modules)
+- [Themes](Modules#theme-modules)
 - [Backup & Restore](Backup-and-Restore)
 - [Demo Mode](Features-Demo-Mode)
 

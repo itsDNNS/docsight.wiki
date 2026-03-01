@@ -1,54 +1,76 @@
 # Dashboard
 
-The Live Dashboard is your primary view into your cable connection's health.
+The Dashboard is your primary view into your cable connection's health. It uses a mobile-first responsive layout that adapts from phone screens to ultrawide monitors.
 
-## Health Banner
+## Hero Card
 
-At the top, a color-coded health assessment gives you an instant overview:
-- 🟢 **Good**: Everything within ideal parameters
-- 🟡 **Marginal**: Some values outside ideal range, with specific explanations
-- 🔴 **Poor**: Critical issues detected, with actionable recommendations
+The hero card at the top combines the most important information in a single glance:
 
-The banner lists every issue found (e.g., "Upstream power elevated," "High uncorrectable error count") with a plain-language explanation.
-
-## Gaming Quality Badge
-
-When enabled in Settings, a colored badge appears in the hero card showing your connection's gaming readiness as an A-F grade. Hover for the numeric score. See [Gaming Quality Index](Features-Gaming-Quality) for details.
+- **Status dot** -- Color-coded health indicator (green/yellow/red)
+- **Health summary** -- Plain-language assessment: "Good", "Marginal", or "Poor" with a list of detected issues (e.g., "Upstream power elevated," "High uncorrectable error count")
+- **Provider info** -- Your ISP name, modem model, and connection type
+- **Gaming badge** -- When enabled, an A-F grade badge shows gaming readiness inline. See [Gaming Quality Index](Features-Gaming-Quality) for details.
+- **Refresh button** -- Trigger an immediate modem poll without waiting for the next scheduled cycle
 
 ## Metric Cards
 
-Four expandable cards show your key metrics:
+Five metric cards form a responsive grid below the hero card:
 
-| Card | What it shows |
+| Card | What It Shows |
 |---|---|
-| **↓ Downstream** | Signal level (dBmV) and signal clarity/SNR (dB) with visual range bars |
-| **↑ Upstream** | Transmit power (dBmV) and theoretical upstream capacity (Mbit/s) |
-| **⚠ Errors** | Uncorrectable and correctable error counts |
-| **⚡ Speed** | Latest speedtest result (download, upload, ping, jitter) with color coding |
+| **DS Power** | Downstream signal level (dBmV) with health badge and reference range bar |
+| **US Power** | Upstream transmit power (dBmV) with health badge and reference range bar |
+| **SNR** | Signal-to-noise ratio (dB) with health badge and reference range bar |
+| **Errors** | Uncorrectable and correctable error counts with health badge |
+| **Speed** | Latest speedtest result (download, upload, ping, jitter) with color coding against booked speed |
 
-Click any card to expand it and see per-channel details.
+Each card shows a health badge indicating the metric's status:
+- **Good** -- Within ideal DOCSIS parameters
+- **Marginal** -- Outside ideal range but within tolerance
+- **Poor** -- Critical values that likely affect your connection
+
+Click any card to expand per-channel details.
 
 ### Speed Card Colors
 
-The speed card automatically compares your actual speed against your booked speed (from Fritz!Box connection info or manual settings):
-- 🟢 ≥ 80% of booked speed
-- 🟡 50-80% of booked speed
-- 🔴 < 50% of booked speed
+The speed card compares your actual speed against your booked speed (from Fritz!Box connection info or manual settings):
+- Green: >= 80% of booked speed
+- Yellow: 50-80% of booked speed
+- Red: < 50% of booked speed
 
-## Channel Details
+## Health Rings
 
-Below the metric cards, expandable sections show:
-- **Downstream Channels**: All DS channels grouped by DOCSIS version, with per-channel health indicators
-- **Upstream Channels**: All US channels with per-channel theoretical bitrate (e.g. "30.72 Mbit/s" for 64-QAM) and warnings for individual issues. Bitrate cells turn amber/red when modulation degrades.
+Below the metric cards, health rings provide a visual summary of your connection's overall quality. Each ring represents a metric category (downstream, upstream, errors) with fill level and color indicating health status at a glance.
+
+## Channel Tables
+
+Channel details are organized in clean, grouped tables:
+
+- **Downstream Channels** -- Grouped by DOCSIS version (3.0 SC-QAM / 3.1 OFDM), with per-channel power, SNR, and health indicators
+- **Upstream Channels** -- Per-channel transmit power, modulation, theoretical bitrate (e.g. "30.72 Mbit/s" for 64-QAM), and warnings for individual issues. Bitrate cells turn amber/red when modulation degrades.
+
+Tables collapse into expandable groups on smaller screens.
 
 ## Event Widget
 
-The 5 most recent events from the last 24 hours appear below the health banner. See [Event Log](Features-Event-Log) for details.
+The 5 most recent events from the last 24 hours appear below the hero card. See [Event Log](Features-Event-Log) for details.
 
 ## Date Navigation
 
 Use the date navigator in the topbar to browse historical snapshots. Navigate by day to see how your connection looked at any point in the past.
 
-## Manual Poll
+## Responsive Layout
 
-Click the refresh button to trigger an immediate poll of your modem and/or speedtest tracker, without waiting for the next scheduled poll.
+The dashboard adapts to your screen size:
+
+| Viewport | Layout |
+|---|---|
+| **Desktop** (>1024px) | Full sidebar, 5-column metric grid, expanded channel tables |
+| **Tablet** (768-1024px) | Collapsed sidebar, 3-column metric grid, grouped tables |
+| **Mobile** (<768px) | Sticky header, bottom tab bar, single-column cards, swipeable sections |
+
+On mobile, the sticky header keeps the health status visible while scrolling, and a bottom tab bar provides quick navigation between Dashboard, Trends, Events, and Settings.
+
+## PWA Support
+
+DOCSight is installable as a Progressive Web App. Add it to your home screen for a native app experience with offline access to your most recent dashboard snapshot.
