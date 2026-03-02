@@ -42,9 +42,9 @@ When viewing today's date, DOCSight fetches a **live graph** directly from Think
 
 ### Daily Collection Spread
 
-DOCSight collects the daily BQM graph once per day at the configured time (default: `02:00`). To avoid all instances requesting the graph simultaneously, each instance applies a **random spread offset of 0–60 minutes** on startup. This offset is added to the configured collection time and remains constant for the lifetime of the process.
+DOCSight collects the daily BQM graph once per day at the configured time (default: `02:00`). To avoid all instances requesting the graph simultaneously, each instance applies a **random spread offset of 0–120 minutes** on startup. This offset is subtracted from the configured collection time and remains constant for the lifetime of the process.
 
-For example, with the default `02:00` collection time, different instances will collect between `02:00` and `03:00`.
+For example, with the default `02:00` collection time, different instances will collect between `00:00` and `02:00`.
 
 > **Note:** The spread offset only affects _when_ the graph is fetched, not which date the graph is stored as. Graphs collected before 12:00 are always stored as the previous day's date, regardless of the offset.
 
