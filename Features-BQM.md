@@ -34,9 +34,19 @@ The BQM view shows a **month calendar grid** for navigating archived graphs:
 
 When viewing today's date, DOCSight fetches a **live graph** directly from ThinkBroadband instead of showing the daily archive. The live image:
 
-- Auto-refreshes every **5 minutes** while the BQM view is active
+- Auto-refreshes approximately every **15–17 minutes** while the BQM view is active
 - Shows a **Live** badge and last-updated timestamp
 - Falls back gracefully to the cached daily image if the live fetch fails
+
+> **Polling jitter:** Each refresh cycle adds a random offset of 0–120 seconds to the 15-minute base interval. This prevents multiple DOCSight instances (or browser tabs) from hitting ThinkBroadband at the exact same moment, reducing server load and avoiding rate limiting.
+
+### Daily Collection Spread
+
+DOCSight collects the daily BQM graph once per day at the configured time (default: `02:00`). To avoid all instances requesting the graph simultaneously, each instance applies a **random spread offset of 0–60 minutes** on startup. This offset is added to the configured collection time and remains constant for the lifetime of the process.
+
+For example, with the default `02:00` collection time, different instances will collect between `02:00` and `03:00`.
+
+> **Note:** The spread offset only affects _when_ the graph is fetched, not which date the graph is stored as. Graphs collected before 12:00 are always stored as the previous day's date, regardless of the offset.
 
 ### Slideshow / Auto-Play
 
