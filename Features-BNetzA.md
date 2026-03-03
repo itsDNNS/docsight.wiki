@@ -100,21 +100,9 @@ When the file watcher is active, a status banner appears at the top of the BNetz
 
 ### Docker Compose Sidecar
 
-DOCSight ships with an optional `docker-compose.bnetz.yml` overlay that adds a [breitbandmessung](https://github.com/fabianbees/breitbandmessung) sidecar container. This container runs the official BNetzA Desktop App in a headless browser and automatically performs measurements on a configurable schedule.
+You can run a [breitbandmessung](https://github.com/fabianbees/breitbandmessung-docker) sidecar container alongside DOCSight. The sidecar runs the official BNetzA Desktop App in a headless browser on a configurable schedule and writes results to a shared volume that DOCSight imports automatically.
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.bnetz.yml up -d
-```
-
-The sidecar writes measurement results into a shared volume that DOCSight's file watcher picks up automatically. Access the sidecar's noVNC web UI on port 5800 for initial setup (selecting your ISP and tariff in the Breitbandmessung app).
-
-**Sidecar environment variables:**
-
-| Variable | Default | Description |
-|---|---|---|
-| `TZ` | `Europe/Berlin` | Timezone for measurement scheduling |
-| `TIME_START` | `13:00` | Earliest time to start measurements |
-| `TIME_END` | `22:30` | Latest time to start measurements |
+See the [Example Compose Stacks](Example-Compose-Stacks#with-bnetz%C3%A4-sidecar) page for a ready-made `docker-compose.yml`.
 
 ## CSV Import
 

@@ -9,6 +9,7 @@
 - [Running without Docker](Running-without-Docker)
 - [Podman Quadlet](Podman-Quadlet)
 - [Configuration](Configuration)
+- [Example Compose Stacks](Example-Compose-Stacks)
 
 ---
 
