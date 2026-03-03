@@ -433,6 +433,8 @@ Click **Complete Setup**. DOCSight starts monitoring immediately. Your dashboard
 
 > **PWA:** DOCSight works as a Progressive Web App. On your phone or tablet, use your browser's "Add to Home Screen" option for a native app experience with offline access to your most recent data.
 
+> **Want to add integrations?** See [Example Compose Stacks](Example-Compose-Stacks) for ready-made compose files that include Speedtest Tracker, BNetzA sidecar, MQTT, and more.
+
 ---
 
 <details>

@@ -47,3 +47,7 @@ docker restart docsight
 ```
 
 Your data is stored in the `docsight_data` volume and survives updates.
+
+## Compose Examples
+
+Want to add Speedtest Tracker, BNetzA sidecar, or MQTT? See [Example Compose Stacks](Example-Compose-Stacks) for ready-made `docker-compose.yml` files.
