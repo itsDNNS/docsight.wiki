@@ -556,7 +556,9 @@ DOCSight supports the following DOCSIS cable modems:
 - **Technicolor TC4400** (standalone DOCSIS 3.1 modem)
 - **Vodafone Ultra Hub 7** (Sercomm DOCSIS 3.1 router)
 
-For other DOCSIS modems, check the [Roadmap](Roadmap) or see [Adding Modem Support](Adding-Modem-Support) to contribute a driver.
+**Not on cable?** Select **Generic Router** in the setup wizard. This works with any router (fiber, DSL, satellite, Starlink) and lets you use speedtest tracking, the incident journal, BNetzA integration, and other features without DOCSIS data. No credentials needed.
+
+**Have a DOCSIS modem that's not listed?** Community-contributed driver modules can add support for new hardware. Check the [Community Module Registry](https://github.com/itsDNNS/docsight-modules) for available drivers, or see [Adding Modem Support](Adding-Modem-Support) to build your own.
 
 </details>
 

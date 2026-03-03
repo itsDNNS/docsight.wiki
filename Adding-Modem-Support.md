@@ -12,6 +12,7 @@ DOCSight supports multiple cable modems through a class-based driver architectur
 | Unitymedia Connect Box (CH7465) | `ch7465` | Session-based |
 | Vodafone Ultra Hub 7 | `ultrahub7` | AES-CCM + PBKDF2 |
 | Vodafone Station (CGA/TG) | `vodafone_station` | Double PBKDF2 / AES-CCM (auto-detected) |
+| Generic Router (No DOCSIS) | `generic` | None (no credentials needed) |
 
 ## Architecture (v2)
 
@@ -19,7 +20,7 @@ DOCSight v2 uses a class-based driver model:
 
 1. **`ModemDriver`** (`app/drivers/base.py`) -- Abstract base class defining the interface
 2. **Driver implementations** (`app/drivers/*.py`) -- One file per modem, inherits from `ModemDriver`
-3. **Driver registry** (`app/drivers/__init__.py`) -- Maps driver keys to classes
+3. **Driver registry** (`app/drivers/registry.py`) -- `DriverRegistry` class that maps driver keys to classes (built-in + module-contributed)
 4. **Analyzer** (`app/analyzer.py`) -- Transforms raw driver output into standardized format
 
 The analyzer, storage, web UI, MQTT, and all other components work with the standardized output and don't need to know which modem produced the data.
@@ -142,19 +143,16 @@ Use this only when all channels are the same DOCSIS version (e.g., pure DOCSIS 3
 
 ### 3. Register the Driver
 
-Add your driver to `app/drivers/__init__.py`:
+**Built-in drivers:** Add your driver to the `_BUILTINS` dict in `app/drivers/registry.py`:
 
 ```python
-DRIVER_REGISTRY = {
+_BUILTINS = {
     # ... existing drivers ...
     "your_modem": "app.drivers.your_modem.YourModemDriver",
 }
-
-DRIVER_DISPLAY_NAMES = {
-    # ... existing drivers ...
-    "your_modem": "Your Modem Display Name",
-}
 ```
+
+**Community drivers:** You don't need to edit any DOCSight source files. Instead, package your driver as a module with `"contributes": {"driver": "driver.py:YourModemDriver"}` in `manifest.json`. See [Driver Modules](Modules#driver-modules) for details.
 
 ### 4. Add UI Defaults (optional)
 
@@ -204,6 +202,19 @@ docker build -t docsight:test .
 | `app/drivers/ch7465.py` | Medium | Session-based auth |
 | `app/drivers/ultrahub7.py` | Complex | Encrypted auth, JSON API |
 | `app/drivers/vodafone_station.py` | Complex | Multi-variant auto-detection |
+
+## Contributing a Driver via Module
+
+Since v2026-03-03, you can contribute modem support as a community module without modifying DOCSight core. This is the recommended approach for third-party drivers.
+
+1. Create a Python file with your `ModemDriver` subclass (same interface as above)
+2. Create a `manifest.json` with `"type": "driver"` and `"contributes": {"driver": "yourfile.py:YourClass"}`
+3. Test locally by mounting the module directory (see [Installing Community Modules](Modules#installing-community-modules))
+4. Share via the [Community Module Registry](https://github.com/itsDNNS/docsight-modules)
+
+Module drivers take priority over built-in drivers with the same key. For security, driver modules cannot also contribute collectors or publishers.
+
+See [Driver Modules](Modules#driver-modules) for full documentation.
 
 ## Wanted Drivers
 

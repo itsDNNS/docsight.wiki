@@ -185,6 +185,8 @@ Returns modem device information. Returns `{}` if no device info is available ye
 }
 ```
 
+**Generic Router mode:** Returns `{"model": "Generic Router", "manufacturer": "N/A"}` with no firmware or uptime fields. `/api/channels` returns empty `ds_channels` and `us_channels` arrays with `summary: null`.
+
 ### `GET /api/channels` (extended)
 
 Now includes a `summary` object with aggregated signal metrics and health assessment. `summary` is `null` if no analysis has been performed yet.

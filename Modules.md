@@ -272,6 +272,60 @@ The `manifest.json` declares everything:
 | `card` | Dashboard card widget |
 | `theme` | UI theme with design tokens (`theme.json`) — only one active at a time |
 | `thresholds` | Signal threshold profile (only one active at a time — see [Reference Values](Reference-Values#regional-threshold-profiles)) |
+| `driver` | Modem/router hardware driver (extends `ModemDriver`) — see [Driver Modules](#driver-modules) |
+
+## Driver Modules
+
+> Since v2026-03-03 — Community modules can contribute modem/router drivers, adding hardware support without modifying DOCSight core.
+
+Driver modules declare `"contributes": {"driver": "driver.py:ClassName"}` in their manifest. The class must extend `ModemDriver` from `app/drivers/base.py` and implement four methods: `login()`, `get_docsis_data()`, `get_device_info()`, and `get_connection_info()`.
+
+### How Driver Modules Work
+
+A driver module contains:
+
+```
+my-driver/
+├── manifest.json    # Module metadata with "contributes": {"driver": "..."}
+├── driver.py        # ModemDriver subclass
+└── __init__.py      # Python package marker (can be empty)
+```
+
+The `manifest.json` for a driver looks like:
+
+```json
+{
+  "id": "community.mymodem",
+  "name": "My Modem Driver",
+  "description": "DOCSIS driver for My Modem brand",
+  "version": "1.0.0",
+  "author": "your-github-username",
+  "minAppVersion": "2026.3",
+  "type": "driver",
+  "contributes": {
+    "driver": "driver.py:MyModemDriver"
+  }
+}
+```
+
+The driver value uses the format `filename.py:ClassName`. DOCSight loads the class dynamically on startup.
+
+### Priority and Override
+
+Module-contributed drivers take priority over built-in drivers with the same key. This lets community modules override or improve existing drivers without waiting for a DOCSight release.
+
+### Security Restriction
+
+Driver modules **cannot** also contribute `collector` or `publisher`. This prevents a driver module from exfiltrating credentials to external services. If a manifest declares both a driver and a collector/publisher, DOCSight rejects the module on startup and logs the reason.
+
+### Creating a Driver Module
+
+1. Create a Python file with a class that extends `ModemDriver`
+2. Implement the four required methods (see [Adding Modem Support](Adding-Modem-Support) for the return format)
+3. Write a `manifest.json` with `"type": "driver"` and `"contributes": {"driver": "yourfile.py:YourClass"}`
+4. Install as a [community module](#installing-community-modules)
+
+The built-in `GenericDriver` (`app/drivers/generic.py`) is a minimal reference implementation. For a full DOCSIS driver example, study any of the [built-in drivers](Adding-Modem-Support#reference-implementations).
 
 ### Reference Implementations
 
@@ -309,7 +363,8 @@ Startup
         ├── Mount static files at /modules/<id>/static/
         ├── Resolve template paths (settings, tab, card)
         ├── Load Collector class (instantiated later in polling loop)
-        └── Load Publisher class (instantiated later)
+        ├── Load Publisher class (instantiated later)
+        └── Load Driver class (registered in DriverRegistry)
 ```
 
 ### Error Isolation

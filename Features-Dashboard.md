@@ -71,6 +71,16 @@ The dashboard adapts to your screen size:
 
 On mobile, the sticky header keeps the health status visible while scrolling, and a bottom tab bar provides quick navigation between Dashboard, Trends, Events, and Settings.
 
+## Generic Router Mode
+
+When DOCSight is configured with the **Generic Router** driver (for fiber, DSL, or satellite connections), the dashboard adapts automatically:
+
+- The DOCSIS-specific sections (metric cards for DS Power, US Power, SNR, Errors, health rings, and channel tables) are replaced with a "Generic Router Mode" placeholder explaining that DOCSIS channel data is not available.
+- Non-DOCSIS cards still render below the placeholder: **Speedtest** (if configured), **BNetzA** (if enabled), and any module-contributed dashboard cards.
+- The hero card still shows your ISP name, modem model ("Generic Router"), and a refresh button.
+
+This lets users on non-cable connections benefit from DOCSight's speedtest tracking, incident journal, BNetzA integration, and other features without needing a DOCSIS modem.
+
 ## PWA Support
 
 DOCSight is installable as a Progressive Web App. Add it to your home screen for a native app experience with offline access to your most recent dashboard snapshot.
