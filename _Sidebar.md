@@ -36,6 +36,7 @@
 - [ThinkBroadband BQM](Features-BQM)
 - [Smokeping](Features-Smokeping)
 - [Home Assistant (MQTT)](Home-Assistant)
+- [Prometheus Metrics](Prometheus-Metrics)
 
 ## System
 
@@ -56,6 +57,7 @@
 ## Development
 
 - [Contributing](Contributing)
+- [Translating](Translating)
 - [Building Modules](https://github.com/itsDNNS/docsight-modules)
 - [Adding Modem Support](Adding-Modem-Support)
 - [Roadmap](Roadmap)

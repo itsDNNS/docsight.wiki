@@ -38,6 +38,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[ThinkBroadband BQM](Features-BQM)** -- Daily quality graphs with calendar view
 - **[Smokeping](Features-Smokeping)** -- Live latency graphs from your Smokeping instance
 - **[Home Assistant](Home-Assistant)** -- MQTT sensors with auto-discovery
+- **[Prometheus Metrics](Prometheus-Metrics)** -- Native `/metrics` endpoint for Prometheus and Grafana
 
 ### System
 - **[Module System](Modules)** -- Modular architecture with enable/disable, theme modules, community modules via volume mount, [build your own](https://github.com/itsDNNS/docsight-modules)
@@ -61,6 +62,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[API Reference](API-Reference)** -- REST endpoints for automation
 - **[Building Modules](https://github.com/itsDNNS/docsight-modules)** -- Build and share your own DOCSight modules
 - **[Adding Modem Support](Adding-Modem-Support)** -- Contribute a driver for your modem
+- **[Translating](Translating)** -- Add or improve language translations
 - **[Contributing](Contributing)** -- Development setup and guidelines
 - **[Roadmap](Roadmap)** -- What's done, what's planned
 

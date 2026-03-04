@@ -29,6 +29,7 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | GET | `/health` | No | Health check. Returns `{"status": "ok", "docsis_health": "good/marginal/poor/waiting", "version": "v..."}` |
+| GET | `/metrics` | No | Prometheus text exposition format. See [Prometheus Metrics](Prometheus-Metrics) for full reference |
 | GET | `/api/device` | Yes | Modem device information (model, manufacturer, firmware, uptime) |
 | GET | `/api/collectors/status` | Yes | Status of all data collectors (last poll, next poll, failure count) |
 
