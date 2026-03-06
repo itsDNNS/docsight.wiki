@@ -25,7 +25,7 @@ DOCSIOS visualizes metrics produced by DOCSight. It does not collect modem data 
 
 ## Homepage Widget
 
-A widget for [Homepage](https://github.com/gethomepage/homepage) that displays DOCSight's connection status using the `/health` API endpoint. Created by [@Jerenaux](https://github.com/Jerenaux).
+A widget for [Homepage](https://github.com/gethomepage/homepage) that displays DOCSight's connection status using the `/health` API endpoint. Created by [@belzebub40k](https://github.com/belzebub40k).
 
 The widget is currently proposed as a contribution to Homepage and needs community upvotes to be considered for inclusion -- if you use Homepage, consider leaving an upvote on the [Homepage discussion](https://github.com/gethomepage/homepage/discussions/6384).
 
