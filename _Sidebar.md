@@ -61,5 +61,6 @@
 - [Contributing](Contributing)
 - [Translating](Translating)
 - [Building Modules](https://github.com/itsDNNS/docsight-modules)
+- [Requesting Modem Support](Requesting-Modem-Support)
 - [Adding Modem Support](Adding-Modem-Support)
 - [Roadmap](Roadmap)
