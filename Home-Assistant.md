@@ -117,11 +117,11 @@ automation:
     trigger:
       - platform: state
         entity_id: sensor.docsight_health
-        to: "poor"
+        to: "critical"
     action:
       - service: notify.mobile_app
         data:
-          title: "Internet Health: Poor"
+          title: "Internet Health: Critical"
           message: "{{ states('sensor.docsight_health_details') }}"
 ```
 

@@ -197,8 +197,8 @@ Now includes a `summary` object with aggregated signal metrics and health assess
   "ds_channels": [...],
   "us_channels": [...],
   "summary": {
-    "health": "marginal",
-    "health_issues": ["ds_power_warn", "snr_warn"],
+    "health": "tolerated",
+    "health_issues": ["snr_tolerated"],
     "ds_total": 33, "us_total": 4,
     "ds_power_avg": 5.2, "ds_power_min": 2.1, "ds_power_max": 8.3,
     "us_power_avg": 43.1, "us_power_min": 41.0, "us_power_max": 45.2,
