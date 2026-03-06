@@ -55,6 +55,10 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 
 **"I game and want to know if my connection is stable"** -- Check the [Gaming Quality Index](Features-Gaming-Quality) and [Signal Trends](Features-Signal-Trends) for jitter and latency patterns.
 
+## Community
+
+- **[Community Apps](Community-Apps)** -- Third-party apps built on DOCSight (DOCSIOS for iOS/iPadOS)
+
 ## Reference & Development
 
 - **[DOCSIS Glossary](DOCSIS-Glossary)** -- All terms explained in plain language

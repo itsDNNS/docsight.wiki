@@ -47,6 +47,10 @@
 - [Backup & Restore](Backup-and-Restore)
 - [Demo Mode](Features-Demo-Mode)
 
+## Community
+
+- [Community Apps](Community-Apps)
+
 ---
 
 ## Reference
