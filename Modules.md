@@ -31,6 +31,7 @@ These ship with every DOCSight installation:
 | **Reports** | Generate complaint letters and technical PDF reports | Analysis |
 | **Smokeping** | Live latency graphs from your Smokeping instance | Integration |
 | **Speedtest** | Speed test history from Speedtest Tracker | Integration |
+| **Modulation Performance** | Per-protocol-group modulation health index with intraday channel drill-down ([details](Features-Modulation-Performance)) | Analysis |
 | **Classic** | Default DOCSight theme (charcoal + purple) | Theme |
 | **Ocean** | Blue-toned dark theme | Theme |
 | **Tribu** | Warm, modern theme inspired by the Tribu design system | Theme |

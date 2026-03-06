@@ -60,6 +60,14 @@ Login uses rate limiting: 5 attempts per 15-minute window with exponential backo
 | GET | `/api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Yes | Multi-channel time series for overlay comparison (max 6 channels) |
 | GET | `/api/correlation?hours=24` | Yes | Cross-source correlation timeline (modem + speedtest + events) |
 
+### Modulation Performance
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/modulation/distribution?direction=us\|ds&days=7` | Yes | Per-protocol-group modulation distribution with daily breakdown and health trend |
+| GET | `/api/modulation/intraday?direction=us\|ds&date=YYYY-MM-DD` | Yes | Per-channel modulation timeline for a single day with degradation summaries |
+| GET | `/api/modulation/trend?direction=us\|ds&days=7` | Yes | Legacy: per-day trend data (health index + low-QAM %) |
+
 ### Events
 
 | Method | Path | Auth | Description |

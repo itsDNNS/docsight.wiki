@@ -21,6 +21,7 @@
 - [Channel Timeline & Compare](Features-Channel-Timeline)
 - [Event Log](Features-Event-Log)
 - [Gaming Quality Index](Features-Gaming-Quality)
+- [Modulation Performance](Features-Modulation-Performance)
 
 ## Documentation & Evidence
 

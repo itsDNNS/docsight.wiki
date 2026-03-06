@@ -70,6 +70,18 @@ Complete UI overhaul with mobile-first design, theme engine, and PWA support.
 - ✅ **Design System** -- Modular CSS architecture: tokens.css, components.css, views.css, modals.css, fonts.css. Per-module CSS isolation.
 - ✅ **Smokeping Module Extraction** -- Smokeping extracted to full module with own routes, i18n, templates, and JS.
 
+## Modulation Performance ✅
+
+Released in v2026-03-06
+
+Per-protocol-group modulation health tracking with correct scaling per DOCSIS version and direction.
+
+- ✅ **Per-Protocol-Group Health Index** -- Correct scaling per (direction, DOCSIS version): US 3.0 max 64QAM, DS 3.0 max 256QAM, DS 3.1 max 4096QAM, US 3.1 max 1024QAM ([#92](https://github.com/itsDNNS/docsight/issues/92))
+- ✅ **Multi-Day Overview** -- Stacked distribution bars and dual-axis health/low-QAM trend per protocol group (7d/30d)
+- ✅ **Intraday Channel Drill-Down** -- Click any day bar to see per-channel modulation timelines with degradation summaries
+- ✅ **Low-QAM Exposure KPI** -- Percentage of time at or below configurable threshold (default ≤16QAM)
+- ✅ **Sample Density Indicator** -- Actual vs expected sample count with quality percentage
+
 ## Planned
 
 ### Signal Intelligence
