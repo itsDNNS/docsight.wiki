@@ -20,3 +20,13 @@ A native iOS and iPadOS companion app that connects to your DOCSight instance an
 **Discussion:** [#100](https://github.com/itsDNNS/docsight/discussions/100)
 
 DOCSIOS visualizes metrics produced by DOCSight. It does not collect modem data directly and does not modify DOCSight. Please report DOCSIOS-specific bugs in the [DOCSIOS repository](https://github.com/neofabrics/DOCSIOS), not in DOCSight.
+
+---
+
+## Homepage Widget
+
+A widget for [Homepage](https://github.com/gethomepage/homepage) that displays DOCSight's connection status using the `/health` API endpoint. Created by [@Jerenaux](https://github.com/Jerenaux).
+
+The widget is currently proposed as a contribution to Homepage and needs community upvotes to be considered for inclusion -- if you use Homepage, consider leaving an upvote on the [Homepage discussion](https://github.com/gethomepage/homepage/discussions/6384).
+
+**Discussion:** [#153](https://github.com/itsDNNS/docsight/discussions/153)
