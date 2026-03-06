@@ -27,7 +27,7 @@ The endpoint works without authentication even when an admin password is configu
 
 | Metric | Type | Description |
 |---|---|---|
-| `docsight_health_status` | gauge | Overall signal health: `0`=good, `1`=marginal, `2`=poor, `3`=unknown |
+| `docsight_health_status` | gauge | Overall signal health: `0`=good, `1`=tolerated, `2`=marginal, `3`=critical |
 | `docsight_downstream_channels_total` | gauge | Number of active downstream channels |
 | `docsight_upstream_channels_total` | gauge | Number of active upstream channels |
 
@@ -75,7 +75,7 @@ All upstream metrics use a `channel_id` label.
 ## Example Output
 
 ```
-# HELP docsight_health_status DOCSIS signal health status: 0=good 1=marginal 2=poor 3=unknown
+# HELP docsight_health_status DOCSIS signal health status: 0=good 1=tolerated 2=marginal 3=critical
 # TYPE docsight_health_status gauge
 docsight_health_status 0
 

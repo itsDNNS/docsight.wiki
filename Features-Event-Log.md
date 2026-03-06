@@ -6,7 +6,7 @@ The Event Log automatically detects and records significant changes in your conn
 
 | Event | Trigger | Severity |
 |---|---|---|
-| **Health Change** | Overall status transitions (good/marginal/poor) | Warning (good to marginal), Critical (to poor), Info (recovery) |
+| **Health Change** | Overall status transitions (good/tolerated/marginal/critical) | Warning (degradation), Critical (to critical), Info (recovery) |
 | **Power Shift** | DS or US power changes by more than 2.0 dBmV between polls | Warning |
 | **SNR Drop** | SNR crosses the warning threshold for its modulation (e.g., 33 dB for 256QAM) | Warning (below warning), Critical (below critical) |
 | **Error Spike** | Uncorrectable errors increase by more than 1,000 between polls | Warning |
@@ -22,9 +22,9 @@ QPSK/4QAM < 8QAM < 16QAM < 64QAM < 256QAM < 1024QAM < 4096QAM
 
 A drop from 256QAM to 64QAM (2 levels) is a warning. A drop from 256QAM to 16QAM (3+ levels) is critical. Upgrades are always informational.
 
-### What Triggers "Poor" Health
+### What Triggers "Critical" Health
 
-The health assessment combines multiple factors. Any of these alone can push health to "poor":
+The health assessment combines multiple factors. Any of these alone can push health to "critical":
 
 - DS power outside critical range for the channel's modulation
 - SNR below critical threshold

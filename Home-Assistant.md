@@ -57,7 +57,7 @@ DOCSight publishes many entities but only enables the most important ones by def
 
 | Sensor | Unit | Description |
 |---|---|---|
-| `docsight_health` | | Overall health (good/marginal/poor) |
+| `docsight_health` | | Overall health (good/tolerated/marginal/critical) |
 | `docsight_status` | | DOCSight online/offline (binary_sensor, device_class: running) |
 | `docsight_health_details` | | Detail text (human-readable issue summary) |
 | `docsight_ds_power_avg` | dBmV | Average downstream power |

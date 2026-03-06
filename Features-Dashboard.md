@@ -6,8 +6,8 @@ The Dashboard is your primary view into your cable connection's health. It uses 
 
 The hero card at the top combines the most important information in a single glance:
 
-- **Status dot** -- Color-coded health indicator (green/yellow/red)
-- **Health summary** -- Plain-language assessment: "Good", "Marginal", or "Poor" with a list of detected issues (e.g., "Upstream power elevated," "High uncorrectable error count")
+- **Status dot** -- Color-coded health indicator (green/lime/yellow/red)
+- **Health summary** -- Plain-language assessment using a 4-tier system: "Good", "Tolerated", "Marginal", or "Critical" with a list of detected issues for marginal and critical states
 - **Provider info** -- Your ISP name, modem model, and connection type
 - **Gaming badge** -- When enabled, an A-F grade badge shows gaming readiness inline. See [Gaming Quality Index](Features-Gaming-Quality) for details.
 - **Refresh button** -- Trigger an immediate modem poll without waiting for the next scheduled cycle
@@ -26,8 +26,9 @@ Five metric cards form a responsive grid below the hero card:
 
 Each card shows a health badge indicating the metric's status:
 - **Good** -- Within ideal DOCSIS parameters
-- **Marginal** -- Outside ideal range but within tolerance
-- **Poor** -- Critical values that likely affect your connection
+- **Tolerated** -- Outside ideal range but ISP considers acceptable; no action needed
+- **Marginal** -- Approaching problematic levels, worth monitoring
+- **Critical** -- Outside spec, likely affecting your connection
 
 Click any card to expand per-channel details.
 

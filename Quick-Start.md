@@ -25,7 +25,7 @@ DOCSight monitors your connection around the clock. When something goes wrong, y
 
 ## What You'll See
 
-- **Health Assessment** at the top: green (good), yellow (marginal), or red (poor)
+- **Health Assessment** at the top: green (good), lime (tolerated), yellow (marginal), or red (critical)
 - **Metric Cards** for downstream power, upstream power, errors, and speed
 - **Signal Trends** showing your connection quality over time
 - **Event Log** tracking automatic anomaly detection

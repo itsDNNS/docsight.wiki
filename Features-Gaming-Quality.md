@@ -11,7 +11,7 @@ The index combines DOCSIS signal health with Speedtest Tracker latency data into
 | **Latency** (ping) | 25% | <20ms = 100, 20-50 = 80, 50-80 = 60, 80-120 = 30, >120 = 0 |
 | **Jitter** | 20% | <5ms = 100, 5-15 = 80, 15-30 = 60, 30-50 = 30, >50 = 0 |
 | **Packet Loss** | 15% | 0% = 100, <0.5% = 80, <1% = 60, <2% = 30, >2% = 0 |
-| **DOCSIS Health** | 25% | good = 100, marginal = 50, poor = 0 |
+| **DOCSIS Health** | 25% | good = 100, tolerated = 75, marginal = 50, critical = 0 |
 | **SNR Headroom** | 15% | >6dB above threshold = 100, 3-6 = 70, 1-3 = 40, <1 = 0 |
 
 ### Grades
