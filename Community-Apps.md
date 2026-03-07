@@ -23,6 +23,19 @@ DOCSIOS visualizes metrics produced by DOCSight. It does not collect modem data 
 
 ---
 
+## Breitbandmessung Sidecar (Serph91P)
+
+An alternative BNetzA sidecar container that automates official breitbandmessung.de speed tests and exports results as CSV for DOCSight's file watcher. Built by [@Serph91P](https://github.com/Serph91P).
+
+Compared to the [fabianbees/breitbandmessung-docker](https://github.com/fabianbees/breitbandmessung-docker) container referenced in [Example Compose Stacks](Example-Compose-Stacks), this one runs fully headless (no browser GUI needed for setup), supports ARM64 (Raspberry Pi), and uses a simple cron schedule via environment variable.
+
+**Repository:** https://github.com/Serph91P/breitbandmessung
+**Discussion:** [#142](https://github.com/itsDNNS/docsight/discussions/142)
+
+The built-in BNetzA file watcher works with any container that writes CSV files to a shared volume. See [BNetzA Breitbandmessung](Features-BNetzA) for configuration.
+
+---
+
 ## Homepage Widget
 
 A widget for [Homepage](https://github.com/gethomepage/homepage) that displays DOCSight's connection status using the `/health` API endpoint. Created by [@belzebub40k](https://github.com/belzebub40k).
