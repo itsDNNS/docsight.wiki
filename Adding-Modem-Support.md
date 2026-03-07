@@ -13,6 +13,7 @@ DOCSight supports multiple cable modems through a class-based driver architectur
 | Unitymedia Connect Box (CH7465) | `ch7465` | Session-based |
 | Vodafone Ultra Hub 7 | `ultrahub7` | AES-CCM + PBKDF2 |
 | Vodafone Station (CGA/TG) | `vodafone_station` | Double PBKDF2 / AES-CCM (auto-detected) |
+| Arris SURFboard (S33/S34/SB8200) | `surfboard` | HNAP1 HMAC-SHA256 (HTTPS required) |
 | Generic Router (No DOCSIS) | `generic` | None (no credentials needed) |
 
 ## Architecture (v2)
@@ -202,6 +203,7 @@ docker build -t docsight:test .
 | `app/drivers/tc4400.py` | Medium | HTML scraping, Basic Auth |
 | `app/drivers/ch7465.py` | Medium | Session-based auth |
 | `app/drivers/ultrahub7.py` | Complex | Encrypted auth, JSON API |
+| `app/drivers/surfboard.py` | Medium | HNAP JSON API, HMAC-SHA256 auth, HTTPS enforcement |
 | `app/drivers/vodafone_station.py` | Complex | Multi-variant auto-detection |
 
 ## Contributing a Driver via Module
@@ -223,6 +225,5 @@ See [Driver Modules](Modules#driver-modules) for full documentation.
 |---|---|
 | Sagemcom F@st series | Common ISP router in several EU countries |
 | SNMP generic driver | For modems exposing DOCSIS MIBs via SNMP |
-| Arris SB8200 / S33 | Popular standalone modems (US market) |
 
 Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!
