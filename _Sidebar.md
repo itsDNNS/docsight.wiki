@@ -55,10 +55,10 @@
 
 ## Reference
 
+- [Supported Modems](Supported-Modems)
 - [DOCSIS Glossary](DOCSIS-Glossary)
 - [Reference Values](Reference-Values)
 - [Bridge Mode Compatibility](Bridge-Mode-Compatibility)
-- [Sagemcom F@st 3896](Sagemcom-F@st-3896)
 - [API Reference](API-Reference)
 
 ## Development
