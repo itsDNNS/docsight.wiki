@@ -2,6 +2,8 @@
 
 Connect DOCSight to a self-hosted [Speedtest Tracker](https://github.com/alexjustesen/speedtest-tracker) instance to track your actual internet speed alongside DOCSIS signal data.
 
+![Speedtest Tracker](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/speedtest.png)
+
 ## What You Get
 
 ### Dashboard Card

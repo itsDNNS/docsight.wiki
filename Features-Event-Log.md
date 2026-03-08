@@ -2,6 +2,8 @@
 
 The Event Log automatically detects and records significant changes in your connection. No configuration needed. Events are stored permanently in the SQLite database and persist across restarts.
 
+![Event Log](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/events.png)
+
 ## Event Types and Thresholds
 
 | Event | Trigger | Severity |

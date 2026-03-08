@@ -2,6 +2,8 @@
 
 The Correlation Analysis view combines modem signal data, speedtest results, BNetzA measurements, and detected events on a single unified timeline. This is your primary tool for proving that speed problems are caused by signal degradation.
 
+![Correlation Analysis](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/correlation.png)
+
 ## How It Works
 
 DOCSight pulls data from up to four sources and aligns them by timestamp:

@@ -2,6 +2,8 @@
 
 The Channels view has two modes: **Timeline** (single channel history) and **Compare** (multi-channel overlay). Switch between them using the tabs at the top.
 
+![Channel Timeline](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/channel-timeline.png)
+
 ---
 
 ## Timeline Mode

@@ -2,6 +2,8 @@
 
 The Dashboard is your primary view into your cable connection's health. It uses a mobile-first responsive layout that adapts from phone screens to ultrawide monitors.
 
+![Dashboard](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/dashboard-dark.png)
+
 ## Hero Card
 
 The hero card at the top combines the most important information in a single glance:

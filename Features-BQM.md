@@ -2,6 +2,8 @@
 
 DOCSight can fetch and archive daily broadband quality graphs from [ThinkBroadband BQM](https://www.thinkbroadband.com/broadband/monitoring/quality).
 
+![BQM Graphs](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/bqm.png)
+
 ## What is BQM?
 
 ThinkBroadband's Broadband Quality Monitor is an external service that measures your connection's latency, packet loss, and jitter from outside your network. This complements DOCSight's internal DOCSIS monitoring by showing what your connection looks like from the internet's perspective.

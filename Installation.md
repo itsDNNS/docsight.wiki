@@ -361,7 +361,7 @@ volumes:
 
 When you open DOCSight for the first time, a setup wizard guides you through the configuration.
 
-![Setup Wizard](docs/screenshots/setup.png)
+![Setup Wizard](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/setup.png)
 
 ### Connect Your Router
 

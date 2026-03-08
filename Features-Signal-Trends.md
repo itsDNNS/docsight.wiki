@@ -2,6 +2,8 @@
 
 Interactive charts showing your connection quality over time. Each chart includes colored reference zones based on VFKD (Vodafone Kabel Deutschland) guidelines so you can immediately see when values leave the safe range.
 
+![Signal Trends](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/trends.png)
+
 ## Time Ranges
 
 Three views available as tabs:
