@@ -47,6 +47,23 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[Backup & Restore](Backup-and-Restore)** -- Scheduled backups, one-click download, restore from setup wizard
 - **[Demo Mode](Features-Demo-Mode)** -- 9 months of realistic synthetic data for evaluation
 
+## Supported Modems
+
+DOCSight supports 14 modem types across multiple manufacturers. Select your modem in the setup wizard or set `MODEM_TYPE` in your environment. See [Configuration](Configuration) for details.
+
+| Manufacturer | Models | DOCSIS |
+|---|---|---|
+| **AVM** | FRITZ!Box Cable | 3.0 / 3.1 |
+| **Arris/CommScope** | SURFboard S33, S34, SB8200, CM8200A, CM3500B, SB6141 | 3.0 / 3.1 |
+| **Technicolor** | TC4400 | 3.1 |
+| **Compal** | CH7465 Connect Box, CH7465 Play/UPC | 3.0 |
+| **Sagemcom** | F@st 3896 (Tele2, DNA, Ziggo) | 3.0 / 3.1 |
+| **Vodafone** | Station CGA/TG, Ultra Hub 7 | 3.0 / 3.1 |
+| **Hitron** | CODA-56 | 3.1 |
+| **Netgear** | CM3000 | 3.1 |
+
+Your modem not listed? See [Requesting Modem Support](Requesting-Modem-Support).
+
 ## Common Goals
 
 **"My internet is slow and I want proof"** -- Start with [Correlation Analysis](Features-Correlation-Analysis), upload your [BNetzA measurement](Features-BNetzA), then [file a complaint](Filing-a-Complaint).

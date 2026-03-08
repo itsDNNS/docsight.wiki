@@ -13,7 +13,7 @@ docker run -d --name docsight -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnn
 ## 2. Connect Your Modem
 
 Open `http://localhost:8765` in your browser. The setup wizard asks for:
-- Your modem type (AVM FRITZ!Box, Vodafone Station CGA/TG, Technicolor TC4400, Vodafone Ultra Hub 7, or Generic Router for fiber/DSL/satellite)
+- Your modem type (FRITZ!Box, Vodafone Station, Technicolor TC4400, Arris SURFboard/CM8200/SB6141, Sagemcom, Hitron, Compal, Netgear, or Generic Router for fiber/DSL/satellite). See [Configuration](Configuration#modem) for the full list.
 - Your modem's IP address (defaults are set automatically per modem type)
 - Your modem login credentials (not needed for Generic Router)
 

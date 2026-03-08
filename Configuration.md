@@ -20,7 +20,28 @@ Copy `.env.example` to `.env` and edit:
 
 | Variable | Default | Description |
 |---|---|---|
-| `MODEM_TYPE` | `fritzbox` | Modem driver (`fritzbox`, `tc4400`, `ultrahub7`, `vodafone_station`, `ch7465`, `cm3500`, `generic`). The `generic` driver requires no credentials and works with any router (fiber, DSL, satellite) but collects no DOCSIS channel data. |
+| `MODEM_TYPE` | `fritzbox` | Modem driver (see table below). The `generic` driver requires no credentials and works with any router (fiber, DSL, satellite) but collects no DOCSIS channel data. |
+
+
+**Supported modem types:**
+
+| Type | Modem | Default URL | Auth |
+|---|---|---|---|
+| `fritzbox` | AVM FRITZ!Box | `http://192.168.178.1` | Username + password |
+| `tc4400` | Technicolor TC4400 | `http://192.168.100.1` | HTTP Basic Auth |
+| `ultrahub7` | Vodafone Ultra Hub 7 | -- | Password only |
+| `vodafone_station` | Vodafone Station (CGA/TG) | `http://192.168.0.1` | Username + password |
+| `ch7465` | Compal CH7465 (Connect Box) | `http://192.168.100.1` | Username + password |
+| `ch7465_play` | Compal CH7465 (Play/UPC) | `http://192.168.0.1` | Password only |
+| `cm3000` | Netgear CM3000 | `http://192.168.100.1` | Username + password |
+| `cm3500` | Arris CM3500B | `https://192.168.100.1` | Username + password |
+| `surfboard` | Arris SURFboard (S33/S34/SB8200) | `https://192.168.100.1` | Username + password |
+| `cm8200` | Arris Touchstone CM8200A | `https://192.168.100.1` | Username + password |
+| `hitron` | Hitron CODA-56 | `http://192.168.100.1` | No auth required |
+| `sagemcom` | Sagemcom F@st 3896 | `http://192.168.100.1` | Username + password |
+| `sb6141` | Arris/Motorola SB6141 | `http://192.168.100.1` | No auth required |
+| `generic` | Generic Router (no DOCSIS) | -- | No auth required |
+
 | `MODEM_URL` | `http://192.168.178.1` | Modem URL |
 | `MODEM_USER` | | Modem username |
 | `MODEM_PASSWORD` | | Modem password |

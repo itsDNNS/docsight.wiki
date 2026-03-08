@@ -107,6 +107,13 @@ If your router uses a different subnet (e.g., `10.0.0.0/24`) than the modem's ma
 | **Vodafone Station CGA4233** | ⚠️ Untested | Should work (same driver) |
 | **Technicolor TC4400** | ⚠️ Untested | Likely compatible |
 | **Vodafone Ultra Hub 7** | ⚠️ Untested | Likely compatible |
+| **Arris SURFboard (S33/S34/SB8200)** | ⚠️ Untested | HTTPS, usually at 192.168.100.1 |
+| **Arris CM8200A** | ⚠️ Untested | HTTPS, usually at 192.168.100.1 |
+| **Arris SB6141** | ⚠️ Untested | No auth, usually at 192.168.100.1 |
+| **Sagemcom F@st 3896** | ⚠️ Untested | Usually at 192.168.100.1 |
+| **Hitron CODA-56** | ⚠️ Untested | No auth, usually at 192.168.100.1 |
+| **Compal CH7465 (Connect Box)** | ⚠️ Untested | Usually at 192.168.100.1 |
+| **Netgear CM3000** | ⚠️ Untested | Usually at 192.168.100.1 |
 
 **Legend:**
 - ✅ Tested and confirmed working
