@@ -44,6 +44,26 @@ The complete Event Log is accessible from the sidebar under **Monitoring**:
 - **Badge**: Unacknowledged event count appears as a red badge in the sidebar
 - **Pagination** for browsing large event histories
 
+## Health Hysteresis
+
+If your connection hovers near a threshold boundary (e.g., SNR fluctuating around 38 dB between "tolerated" and "marginal"), the event log can fill up with repeated state toggles even though the connection is perfectly stable. Health hysteresis prevents this flapping.
+
+**How it works:** When enabled, a health state change only triggers after N consecutive polls confirm the new state. If the value bounces back before reaching the threshold count, no event is emitted. This applies to both degradations and recoveries.
+
+**Configuration:** Settings > Notifications > Health Hysteresis, or via `HEALTH_HYSTERESIS` env var. Set to the number of consecutive polls required (recommended: 3). Default is 0 (instant, no hysteresis).
+
+**Example with hysteresis=3 at 15-minute polling:**
+
+| Poll | Health | Result |
+|---|---|---|
+| 1 | marginal | Pending (1/3) |
+| 2 | tolerated | Reset (bounced back) |
+| 3 | marginal | Pending (1/3) |
+| 4 | marginal | Pending (2/3) |
+| 5 | marginal | Confirmed, event emitted |
+
+Without hysteresis, this sequence would produce 4 health_change events. With hysteresis=3, it produces 1.
+
 ## Notifications
 
 Events can trigger webhook notifications to external services (Discord, ntfy, Gotify, or custom endpoints). See [Configuration](Configuration) for notification setup. Events are filtered by severity before sending, so you can choose to only be notified about warnings and critical events.

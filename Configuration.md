@@ -77,6 +77,7 @@ Copy `.env.example` to `.env` and edit:
 | `NOTIFY_WEBHOOK_TOKEN` | | Webhook auth token (optional) |
 | `NOTIFY_MIN_SEVERITY` | `warning` | Minimum severity to trigger alerts (`info`, `warning`, `critical`) |
 | `NOTIFY_COOLDOWN` | `3600` | Cooldown between repeated alerts in seconds |
+| `HEALTH_HYSTERESIS` | `0` | Consecutive polls required before confirming a health state change (0 = instant) |
 
 ### BNetzA File Watcher
 
