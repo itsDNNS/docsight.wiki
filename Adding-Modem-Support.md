@@ -15,6 +15,7 @@ DOCSight supports multiple cable modems through a class-based driver architectur
 | Vodafone Station (CGA/TG) | `vodafone_station` | Double PBKDF2 / AES-CCM (auto-detected) |
 | Arris SURFboard (S33/S34/SB8200) | `surfboard` | HNAP1 HMAC-SHA256 (HTTPS required) |
 | Arris Touchstone CM8200A | `cm8200` | Base64 query string (IP-based session, HTTPS required) |
+| Sagemcom F@st 3896 | `sagemcom` | SHA-512 session (XMO JSON-RPC) |
 | Generic Router (No DOCSIS) | `generic` | None (no credentials needed) |
 
 ## Architecture (v2)
