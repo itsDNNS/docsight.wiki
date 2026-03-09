@@ -22,6 +22,8 @@
 - [Event Log](Features-Event-Log)
 - [Gaming Quality Index](Features-Gaming-Quality)
 - [Modulation Performance](Features-Modulation-Performance)
+- [Cable Segment Utilization](Features-Segment-Utilization)
+- [In-App Glossary](Features-Glossary)
 
 ## Documentation & Evidence
 

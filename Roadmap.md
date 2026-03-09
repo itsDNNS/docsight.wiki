@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-03-01.1**
+> Documentation current as of **v2026-03-09.1**
 
 This is the development roadmap for DOCSight. Items marked with ✅ are complete and released.
 
@@ -41,12 +41,25 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - ✅ **CM3500 Provisioned Speeds** -- Parse speeds from service flow configuration ([#84](https://github.com/itsDNNS/docsight/issues/84))
 - ✅ **Journal Export** -- CSV, JSON, and Markdown export for journal entries ([#68](https://github.com/itsDNNS/docsight/issues/68))
 - ✅ **API Token Authentication** -- Bearer tokens for programmatic access by external clients like Home Assistant or companion apps
+- ✅ **In-App Glossary** -- Contextual help popovers explaining DOCSIS terminology on the dashboard ([#158](https://github.com/itsDNNS/docsight/issues/158))
+- ✅ **Health Hysteresis** -- Prevents status flapping between severity levels ([#169](https://github.com/itsDNNS/docsight/issues/169))
+- ✅ **Compact Dashboard** -- Collapsible channel details for a streamlined overview
+- ✅ **Diagnostic Notes in PDF** -- Complaint PDF export flags out-of-spec DOCSIS values with explanations
+- ✅ **Security Hardening** -- Rate limiting, session protection, dependency audit ([#160](https://github.com/itsDNNS/docsight/issues/160))
+- ✅ **Sagemcom F@st 3896 Driver** -- JSON-RPC API with SHA-512 auth ([#163](https://github.com/itsDNNS/docsight/issues/163))
+- ✅ **Hitron CODA-56 Driver** -- Clean JSON API, DOCSIS 3.1 ([#172](https://github.com/itsDNNS/docsight/issues/172))
+- ✅ **Arris SB6141 Driver** -- DOCSIS 3.0 standalone with HNAP1 ([#174](https://github.com/itsDNNS/docsight/issues/174))
+- ✅ **Arris CM8200A Driver** -- ISP-branded DOCSIS 3.1 with IP-based session reuse ([#168](https://github.com/itsDNNS/docsight/issues/168))
+- ✅ **Netgear CM3000 Driver** -- DOCSIS 3.1 standalone, JS variable parsing ([#164](https://github.com/itsDNNS/docsight/issues/164))
+- ✅ **Cable Segment Utilization** -- FRITZ!Box cable segment load monitoring with correlation integration ([#188](https://github.com/itsDNNS/docsight/issues/188))
+- ✅ **Non-DOCSIS Router Support** -- Generic Router mode for fiber, DSL, and satellite connections ([#129](https://github.com/itsDNNS/docsight/issues/129))
+- ✅ **Community Modem Drivers** -- Pluggable driver architecture for community contributions ([#131](https://github.com/itsDNNS/docsight/issues/131))
 
 ## Module System ✅
 
 **[Epic #128](https://github.com/itsDNNS/docsight/issues/128)** | Released in v2026-02-28.x
 
-DOCSight is now modular. Every major feature is a self-contained module that can be enabled, disabled, or replaced. Community developers can build and share their own modules.
+DOCSight is now modular. Every major feature is a self-contained module that can be enabled, disabled, or replaced.
 
 - ✅ **Core Loader Framework** -- Manifest-first auto-discovery, dynamic loading, error isolation ([#122](https://github.com/itsDNNS/docsight/issues/122))
 - ✅ **Frontend Integration** -- Dynamic sidebar, settings panels, CSS/JS auto-loading from modules ([#123](https://github.com/itsDNNS/docsight/issues/123))
@@ -61,25 +74,21 @@ See the **[Module System wiki page](Modules)** for how to install, manage, and b
 
 Released in v2026-03-01.1
 
-Complete UI overhaul with mobile-first design, theme engine, and PWA support.
-
-- ✅ **Dashboard Redesign** -- Mobile-first PWA dashboard: hero card with status dot, health summary, provider info, gaming badge, inline refresh. Metric cards (DS Power, US Power, SNR, Errors, Speed) with health badges and range bars. Health rings, clean grouped channel tables, responsive breakpoints with sticky header and bottom tab bar on mobile.
-- ✅ **Settings Redesign** -- Rebuilt with modular design system: core settings (Modem, System, Notifications, Security, Appearance, Modules) plus module settings sidebar. Glass cards, toggle rows, consistent layout.
-- ✅ **Theme Engine** -- Themes as modules (`contributes: theme` in manifest.json + `theme.json`). 3 built-in themes (Classic, Ocean, Tribu), live preview, instant switch, mutual exclusion. Community theme support via module registry.
-- ✅ **PWA & Offline** -- Service worker for offline access, self-hosted dependencies (Chart.js, Lucide, date-fns), self-hosted fonts (Inter, Outfit, JetBrains Mono), installable as PWA.
-- ✅ **Design System** -- Modular CSS architecture: tokens.css, components.css, views.css, modals.css, fonts.css. Per-module CSS isolation.
+- ✅ **Dashboard Redesign** -- Mobile-first PWA dashboard with hero card, metric cards, health rings, grouped channel tables, responsive breakpoints with bottom tab bar on mobile.
+- ✅ **Settings Redesign** -- Modular design system with glass cards, toggle rows, consistent layout.
+- ✅ **Theme Engine** -- Themes as modules with 3 built-in themes (Classic, Ocean, Tribu), live preview, instant switch. Community themes via module registry.
+- ✅ **PWA & Offline** -- Service worker, self-hosted dependencies and fonts, installable as PWA.
+- ✅ **Design System** -- Modular CSS architecture: tokens, components, views, modals, fonts. Per-module CSS isolation.
 - ✅ **Smokeping Module Extraction** -- Smokeping extracted to full module with own routes, i18n, templates, and JS.
 
 ## Modulation Performance ✅
 
 Released in v2026-03-06
 
-Per-protocol-group modulation health tracking with correct scaling per DOCSIS version and direction.
-
-- ✅ **Per-Protocol-Group Health Index** -- Correct scaling per (direction, DOCSIS version): US 3.0 max 64QAM, DS 3.0 max 256QAM, DS 3.1 max 4096QAM, US 3.1 max 1024QAM ([#92](https://github.com/itsDNNS/docsight/issues/92))
-- ✅ **Multi-Day Overview** -- Stacked distribution bars and dual-axis health/low-QAM trend per protocol group (7d/30d)
-- ✅ **Intraday Channel Drill-Down** -- Click any day bar to see per-channel modulation timelines with degradation summaries
-- ✅ **Low-QAM Exposure KPI** -- Percentage of time at or below configurable threshold (default ≤16QAM)
+- ✅ **Per-Protocol-Group Health Index** -- Correct scaling per (direction, DOCSIS version) ([#92](https://github.com/itsDNNS/docsight/issues/92))
+- ✅ **Multi-Day Overview** -- Stacked distribution bars and dual-axis health/low-QAM trend (7d/30d)
+- ✅ **Intraday Channel Drill-Down** -- Per-channel modulation timelines with degradation summaries
+- ✅ **Low-QAM Exposure KPI** -- Percentage of time at or below configurable threshold
 - ✅ **Sample Density Indicator** -- Actual vs expected sample count with quality percentage
 
 ## Planned
@@ -91,14 +100,10 @@ Per-protocol-group modulation health tracking with correct scaling per DOCSIS ve
 - ⬜ **Ingress/Return Path Scoring** -- Composite score for return path interference detection
 
 ### Dashboard
-- ⬜ **Segment Load Indicator** -- Visualize peak-hour degradation patterns
 - ⬜ **Network Uptime Calendar** -- Month-view heatmap of daily quality
 
 ### Modem Drivers
-- ⬜ **Sagemcom F@st series**
 - ⬜ **SNMP-based generic driver**
-- ⬜ **Community Modem Drivers** -- Pluggable modem driver architecture for community contributions ([#131](https://github.com/itsDNNS/docsight/issues/131))
-- ⬜ **Non-DOCSIS Router Support** -- Extend monitoring to non-DOCSIS routers and gateways ([#129](https://github.com/itsDNNS/docsight/issues/129))
 
 ---
 

@@ -51,3 +51,9 @@ After container restarts or network interruptions, the first connection attempt 
 - [Adding Modem Support](Adding-Modem-Support)
 - [Reference Values](Reference-Values)
 - [Bridge Mode Compatibility](Bridge-Mode-Compatibility)
+
+### First Poll Cache Bug (Fixed in v2026-03-09.1)
+
+Earlier versions had a bug where the first poll after setup returned 0 channels. The status page HTML was cached during login but consumed by device info extraction before channel parsing ran. This caused the dashboard to show "Generic Router Mode" until the second poll cycle (15 minutes later). Fixed by keeping the cache for the entire collect cycle.
+
+If you experience this issue, update to the latest image.

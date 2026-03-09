@@ -1,6 +1,6 @@
 # Supported Modems
 
-DOCSight supports 12 cable modem models through dedicated drivers. Each driver handles the modem's specific authentication protocol and data format.
+DOCSight supports 14 cable modem models through dedicated drivers. Each driver handles the modem's specific authentication protocol and data format.
 
 ## Driver Overview
 
