@@ -1,355 +1,289 @@
 # API Reference
 
-DOCSight exposes a REST API for all dashboard functionality. All `/api/*` endpoints return JSON unless noted otherwise.
+DOCSight exposes a REST-style API for the web UI, external clients, and automation.
 
-**Timestamps:** All timestamp fields in API responses use UTC with Z-suffix (`YYYY-MM-DDTHH:MM:SSZ`). Date-only fields (`date`, `start_date`, `end_date`) use `YYYY-MM-DD` without timezone. Clients should convert UTC timestamps to the user's local timezone for display.
+Most endpoints live under `/api/*` and return JSON. A few endpoints return binary data such as PNG images, PDF reports, or backup archives.
 
 ## Authentication
 
-When an admin password is set, all API endpoints (except `/health` and `/login`) require authentication. There are two methods:
+When an admin password is set, almost all API endpoints require authentication.
 
-**Session (browser):** Log in at `/login` with the admin password. The session cookie authenticates subsequent requests.
+Two auth modes are supported:
 
-**API Token (programmatic):** Create a Bearer token in Settings > General. Pass it via the `Authorization` header:
+- **Session auth** via `/login` for browser clients
+- **Bearer token auth** via `Authorization: Bearer dsk_...` for programmatic access
 
-```
-Authorization: Bearer dsk_...
-```
+Token management endpoints are **session-only** and cannot be called with a bearer token:
 
-API tokens can be individually revoked without changing the admin password. Token creation and revocation require a session login (tokens cannot manage other tokens).
+- `POST /api/tokens`
+- `DELETE /api/tokens/<id>`
 
-Unauthenticated requests to `/api/*` endpoints return `401 JSON` instead of a redirect. Non-API paths still redirect to `/login`.
+### Exceptions
 
-Login uses rate limiting: 5 attempts per 15-minute window with exponential backoff.
+- `GET /health` does not require auth
+- `/api/restore/validate` and `/api/restore` can be used without auth during initial setup before the instance is configured
 
-## Endpoints
+## Timestamps
 
-### Health & Status
+- Timestamp fields use UTC ISO format with `Z` suffix, for example `2026-03-10T14:30:00Z`
+- Date-only fields use `YYYY-MM-DD`
+- Some endpoints localize timestamps for browser consumption, so clients should not assume every response is raw UTC storage output
+
+## Response Format
+
+There is **no single universal envelope** for all endpoints.
+
+Current patterns include:
+
+- raw objects, for example `/api/device`
+- raw arrays, for example `/api/trends`
+- success/error JSON objects, for example `/api/config`
+- binary responses, for example `/api/report`, `/api/bqm/image/<date>`, `/api/backup`
+
+Always inspect the endpoint-specific response shape below.
+
+## Health and Status
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/health` | No | Health check. Returns `{"status": "ok", "docsis_health": "good/tolerated/marginal/critical/waiting", "version": "v..."}` |
-| GET | `/metrics` | No | Prometheus text exposition format. See [Prometheus Metrics](Prometheus-Metrics) for full reference |
-| GET | `/api/device` | Yes | Modem device information (model, manufacturer, firmware, uptime) |
-| GET | `/api/collectors/status` | Yes | Status of all data collectors (last poll, next poll, failure count) |
+| GET | `/health` | No | Basic health check with app status, DOCSIS health, and version |
+| GET | `/metrics` | No | Prometheus metrics |
+| GET | `/api/device` | Yes | Detected modem/router information |
+| GET | `/api/connection` | Yes | ISP name, connection type, and detected provisioned speeds |
+| GET | `/api/collectors/status` | Yes | Collector health, failure counts, and next poll timing |
 
-### Configuration
+## Configuration and Admin
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| POST | `/api/config` | Yes | Save configuration. Body: JSON with config keys |
-| POST | `/api/test-modem` | Yes | Test modem connection with given credentials |
+| POST | `/api/config` | Yes | Save configuration values |
+| POST | `/api/test-modem` | Yes | Test modem connection with submitted credentials |
+| POST | `/api/test-fritz` | Yes | Deprecated alias for `/api/test-modem` |
 | POST | `/api/test-mqtt` | Yes | Test MQTT broker connection |
-| GET | `/api/thresholds` | Yes | Active analysis thresholds (read-only). Internal keys stripped |
+| POST | `/api/notifications/test` | Yes | Send a test notification to configured channels |
+| POST | `/api/demo/migrate` | Yes | Convert a demo instance to live mode while keeping user data |
 
-### Data Collection
+## Core Data and Analysis
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| POST | `/api/poll` | Yes | Trigger immediate modem poll (rate limited to 10s intervals) |
+| POST | `/api/poll` | Yes | Trigger an immediate modem poll |
 | GET | `/api/snapshots` | Yes | List available snapshot timestamps |
-| GET | `/api/snapshots/<timestamp>` | Yes | Full analysis at a specific point in time |
+| GET | `/api/snapshots/<timestamp>` | Yes | Full stored snapshot payload |
+| GET | `/api/trends?range=day\|week\|month&date=YYYY-MM-DD` | Yes | Trend data for rolling or anchored day/week/month views |
+| GET | `/api/channels` | Yes | Current downstream/upstream channels plus aggregated summary |
+| GET | `/api/thresholds` | Yes | Active threshold profile used for analysis |
+| GET | `/api/gaming-score` | Yes | Gaming Quality Index score, grade, components, and genre suitability |
+| GET | `/api/channel-history?channel_id=<id>&direction=ds\|us&days=7` | Yes | Time series for a single channel |
+| GET | `/api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Yes | Overlay history for up to 6 channels |
+| GET | `/api/correlation?hours=24&sources=modem,speedtest,events,bnetz` | Yes | Unified cross-source correlation timeline |
+| GET | `/api/export?mode=full\|update` | Yes | LLM-oriented markdown export of current state and context |
 
-### Trends & Analysis
-
-| Method | Path | Auth | Description |
-|---|---|---|---|
-| GET | `/api/trends?range=day\|week\|month` | Yes | Aggregated trend data for signal metrics |
-| GET | `/api/channels` | Yes | Current DS and US channels with overall health summary |
-| GET | `/api/channel-history?channel=ID&days=7` | Yes | Per-channel time series (power, SNR, errors, modulation) |
-| GET | `/api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Yes | Multi-channel time series for overlay comparison (max 6 channels) |
-| GET | `/api/correlation?hours=24` | Yes | Cross-source correlation timeline (modem + speedtest + events) |
-
-### Modulation Performance
+## Before/After Comparison
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/modulation/distribution?direction=us\|ds&days=7` | Yes | Per-protocol-group modulation distribution with daily breakdown and health trend |
-| GET | `/api/modulation/intraday?direction=us\|ds&date=YYYY-MM-DD` | Yes | Per-channel modulation timeline for a single day with degradation summaries |
-| GET | `/api/modulation/trend?direction=us\|ds&days=7` | Yes | Legacy: per-day trend data (health index + low-QAM %) |
+| GET | `/api/comparison?from_a=...&to_a=...&from_b=...&to_b=...` | Yes | Compare two explicit time windows with period summaries, deltas, health distribution, and time series |
 
-### Events
+### Comparison Response
+
+Returns an object with:
+
+- `period_a`
+- `period_b`
+- `delta`
+
+Each period includes:
+
+- `from`
+- `to`
+- `snapshots`
+- `avg`
+- `total`
+- `health_distribution`
+- `timeseries`
+
+## Modulation Performance
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/events?page=1&per_page=50` | Yes | List detected events with filtering and pagination |
-| GET | `/api/events/count` | Yes | Count of unacknowledged events (for badge display) |
+| GET | `/api/modulation/distribution?direction=us\|ds&days=7` | Yes | Distribution and health trend by modulation/protocol group |
+| GET | `/api/modulation/intraday?direction=us\|ds&date=YYYY-MM-DD` | Yes | Intraday per-channel modulation timeline |
+| GET | `/api/modulation/trend?direction=us\|ds&days=7` | Yes | Legacy modulation trend endpoint |
+
+## Events
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/events?page=1&per_page=50` | Yes | Paginated event list |
+| GET | `/api/events/count` | Yes | Count of unacknowledged events |
 | POST | `/api/events/<id>/acknowledge` | Yes | Acknowledge a single event |
-| POST | `/api/events/acknowledge-all` | Yes | Acknowledge all unacknowledged events |
+| POST | `/api/events/acknowledge-all` | Yes | Acknowledge all events |
 
-### Speedtest
+## Speedtest
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/speedtest` | Yes | Speedtest results with speed quality classification |
-| GET | `/api/speedtest/<id>` | Yes | Full speedtest result by ID with speed quality classification |
-| GET | `/api/speedtest/<id>/signal` | Yes | Closest modem snapshot for a specific speedtest result |
+| GET | `/api/speedtest` | Yes | List speedtest results with quality classification |
+| GET | `/api/speedtest/<id>` | Yes | Detail view for one result |
+| GET | `/api/speedtest/<id>/signal` | Yes | Closest modem snapshot for a result |
+
+## Journal and Incidents
 
 ### Journal Entries
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/journal?limit=1000&search=...&incident_id=N` | Yes | List entries (incident_id: omit=all, 0=unassigned, N=specific) |
-| POST | `/api/journal` | Yes | Create new journal entry (supports `icon` and `incident_id` fields) |
-| GET | `/api/journal/<id>` | Yes | Get single entry with attachments |
-| PUT | `/api/journal/<id>` | Yes | Update entry (title, date, description, icon, incident_id) |
-| DELETE | `/api/journal/<id>` | Yes | Delete entry (cascades to attachments) |
-| POST | `/api/journal/<id>/attachments` | Yes | Upload file attachment (multipart/form-data) |
-| POST | `/api/journal/import/preview` | Yes | Upload Excel/CSV file, returns parsed preview with column auto-detection |
-| POST | `/api/journal/import/confirm` | Yes | Bulk-import selected rows from preview |
-| DELETE | `/api/journal/batch` | Yes | Batch delete entries (body: `{all: true, confirm: "DELETE_ALL"}`) |
-| POST | `/api/journal/unassign` | Yes | Remove incident assignment (body: `{entry_ids: [...]}`) |
-| GET | `/api/attachments/<id>` | Yes | Download attachment file |
-| DELETE | `/api/attachments/<id>` | Yes | Delete single attachment |
+| GET | `/api/journal?limit=1000&search=...&incident_id=N` | Yes | List journal entries |
+| POST | `/api/journal` | Yes | Create a journal entry |
+| GET | `/api/journal/<id>` | Yes | Get a single entry with attachments |
+| PUT | `/api/journal/<id>` | Yes | Update an entry |
+| DELETE | `/api/journal/<id>` | Yes | Delete an entry |
+| POST | `/api/journal/<id>/attachments` | Yes | Upload an attachment |
+| GET | `/api/attachments/<id>` | Yes | Download an attachment |
+| DELETE | `/api/attachments/<id>` | Yes | Delete an attachment |
+| GET | `/api/journal/export?format=csv\|json\|markdown` | Yes | Export journal entries |
 
-### Incident Groups
+### Journal Import and Bulk Actions
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/incidents?status=open` | Yes | List incident containers (optional status filter) with entry counts |
-| POST | `/api/incidents` | Yes | Create incident (name, description, status, start_date, end_date, icon) |
-| GET | `/api/incidents/<id>` | Yes | Get single incident with entry count |
-| PUT | `/api/incidents/<id>` | Yes | Update incident |
-| DELETE | `/api/incidents/<id>` | Yes | Delete incident (entries become unassigned, not deleted) |
-| POST | `/api/incidents/<id>/assign` | Yes | Assign entries to incident (body: `{entry_ids: [...]}`) |
+| POST | `/api/journal/import/preview` | Yes | Upload Excel/CSV and preview parsed rows |
+| POST | `/api/journal/import/confirm` | Yes | Confirm import of selected rows |
+| DELETE | `/api/journal/batch` | Yes | Batch delete journal entries |
+| POST | `/api/journal/unassign` | Yes | Remove incident assignments from entries |
 
-### BNetzA / Broadband Measurement
+### Incident Containers
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| POST | `/api/bnetz/upload` | Yes | Upload BNetzA measurement PDF (multipart/form-data, field: `file`) |
-| GET | `/api/bnetz/measurements` | Yes | List all uploaded measurement campaigns with individual results |
-| GET | `/api/bnetz/pdf/<id>` | Yes | Download original uploaded PDF |
-| DELETE | `/api/bnetz/<id>` | Yes | Delete a measurement campaign and its data |
+| GET | `/api/incidents?status=open` | Yes | List incidents |
+| POST | `/api/incidents` | Yes | Create an incident |
+| GET | `/api/incidents/<id>` | Yes | Get a single incident |
+| PUT | `/api/incidents/<id>` | Yes | Update an incident |
+| DELETE | `/api/incidents/<id>` | Yes | Delete an incident |
+| POST | `/api/incidents/<id>/assign` | Yes | Assign journal entries to an incident |
+| GET | `/api/incidents/<id>/timeline` | Yes | Combined incident timeline including journal, correlation, and BNetzA data |
+| GET | `/api/incidents/<id>/report` | Yes | Generate an incident-specific PDF report |
 
-### External Integrations
-
-| Method | Path | Auth | Description |
-|---|---|---|---|
-| GET | `/api/smokeping/targets` | Yes | List configured Smokeping monitoring targets |
-| GET | `/api/smokeping/graph/<target>/<timespan>` | Yes | Proxy Smokeping graph image (returns PNG) |
-| GET | `/api/bqm/dates` | Yes | List dates with archived BQM graphs |
-| GET | `/api/bqm/image/<date>` | Yes | Get BQM graph for specific date (returns PNG) |
-| GET | `/api/bqm/live` | Yes | Fetch live BQM graph from ThinkBroadband (falls back to today's cached image). Returns `X-BQM-Source: live\|cached` and `X-BQM-Timestamp` headers |
-
-### API Tokens
+## Reports and Complaint Generation
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/tokens` | Yes | List all API tokens (name, prefix, created, last used; no hashes) |
-| POST | `/api/tokens` | Session only | Create a new token. Body: `{"name": "Home Assistant"}`. Returns the plaintext token once |
-| DELETE | `/api/tokens/<id>` | Session only | Revoke a token (soft delete) |
+| GET | `/api/report?days=7` | Yes | Generate a PDF report for the selected rolling period |
+| GET | `/api/complaint?days=7` | Yes | Generate ISP complaint letter text |
 
-Token creation and revocation are restricted to session-authenticated users. Bearer tokens cannot manage other tokens.
+### Comparison-Aware Report Parameters
 
-### Reports & Export
+Both `/api/report` and `/api/complaint` can include active before/after comparison data with:
 
-| Method | Path | Auth | Description |
-|---|---|---|---|
-| GET | `/api/journal/export?format=csv\|json\|markdown` | Yes | Export journal entries in the specified format |
-| GET | `/api/export` | Yes | Generate LLM-ready markdown report of current connection status |
-| GET | `/api/report?days=7` | Yes | Generate PDF incident report (returns application/pdf) |
-| GET | `/api/complaint` | Yes | Generate ISP complaint letter as text |
+- `comparison_from_a`
+- `comparison_to_a`
+- `comparison_from_b`
+- `comparison_to_b`
 
-#### `/api/complaint` Query Parameters
+### Complaint Parameters
 
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `days` | int | 7 | Report period in days (1-90) |
-| `lang` | string | UI language | Language code for the letter (en, de, fr, es) |
-| `name` | string | | Customer name for the letter closing |
-| `number` | string | | Customer/contract number |
-| `address` | string | | Customer address |
-| `include_bnetz` | boolean | false | Include the most relevant BNetzA measurement from the report period |
-| `bnetz_id` | int | | Include a specific BNetzA measurement by ID (overrides include_bnetz) |
-
-When `include_bnetz=true`, DOCSight selects the most recent BNetzA campaign within the report period that has a "deviation" verdict. If no deviation exists, the most recent campaign is used as supporting documentation. When `bnetz_id` is specified, that exact campaign is used regardless of the report period.
-
-## New in v2026-02-27.1
-
-### `GET /health`
-
-Returns application health, DOCSIS connection health, and version.
-
-```json
-{
-  "status": "ok",
-  "docsis_health": "good",
-  "version": "v2026-02-27.1"
-}
-```
-
-`docsis_health` is `"waiting"` if no modem data has been collected yet, otherwise `"good"`, `"tolerated"`, `"marginal"`, or `"critical"`.
-
-### `GET /api/device`
-
-Returns modem device information. Returns `{}` if no device info is available yet.
-
-```json
-{
-  "model": "FRITZ!Box 6690 Cable",
-  "manufacturer": "AVM",
-  "sw_version": "7.57",
-  "uptime_seconds": 86400
-}
-```
-
-**Generic Router mode:** Returns `{"model": "Generic Router", "manufacturer": "N/A"}` with no firmware or uptime fields. `/api/channels` returns empty `ds_channels` and `us_channels` arrays with `summary: null`.
-
-### `GET /api/channels` (extended)
-
-Now includes a `summary` object with aggregated signal metrics and health assessment. `summary` is `null` if no analysis has been performed yet.
-
-```json
-{
-  "ds_channels": [...],
-  "us_channels": [...],
-  "summary": {
-    "health": "tolerated",
-    "health_issues": ["snr_tolerated"],
-    "ds_total": 33, "us_total": 4,
-    "ds_power_avg": 5.2, "ds_power_min": 2.1, "ds_power_max": 8.3,
-    "us_power_avg": 43.1, "us_power_min": 41.0, "us_power_max": 45.2,
-    "ds_snr_avg": 38.5, "ds_snr_min": 35.0, "ds_snr_max": 42.0,
-    "ds_correctable_errors": 1234, "ds_uncorrectable_errors": 0,
-    "us_capacity_mbps": 50.0
-  }
-}
-```
-
-### `GET /api/thresholds`
-
-Returns the active analysis thresholds (read-only). Internal keys (prefixed with `_`) are stripped. Thresholds are organized by modulation type per category.
-
-```json
-{
-  "downstream_power": {
-    "256QAM": {"good_min": -3.9, "good_max": 13.0, "tolerated_min": -5.9, "tolerated_max": 18.0, ...},
-    "64QAM": {...},
-    "1024QAM": {...},
-    "4096QAM": {...}
-  },
-  "upstream_power": {
-    "EuroDOCSIS 3.0": {"good_min": 41.1, "good_max": 47.0, ...},
-    "DOCSIS 3.1": {...}
-  },
-  "snr": {...},
-  "errors": {...}
-}
-```
-
-### `GET /api/snapshots/<timestamp>`
-
-Returns the full analysis at a specific point in time. Returns `404` if the timestamp is not found.
-
-```json
-{
-  "summary": {"health": "good", ...},
-  "ds_channels": [...],
-  "us_channels": [...]
-}
-```
-
-### `GET /api/speedtest` and `GET /api/speedtest/<id>`
-
-Both endpoints now include speed quality classification fields. The list endpoint returns an array, the detail endpoint a single object. Returns `404` if the ID is not found.
-
-```json
-{
-  "id": 42,
-  "timestamp": "2026-02-27T12:00:00Z",
-  "download_mbps": 500.0,
-  "upload_mbps": 50.0,
-  "ping_ms": 12.0,
-  "jitter_ms": 2.0,
-  "packet_loss_pct": 0.0,
-  "server_name": "Frankfurt",
-  "speed_health": "good",
-  "download_class": "good",
-  "upload_class": "good"
-}
-```
-
-**Classification fields:**
-
-| Field | Values | Description |
+| Parameter | Type | Description |
 |---|---|---|
-| `download_class` | `good` / `warn` / `poor` / `null` | Download speed vs. booked speed |
-| `upload_class` | `good` / `warn` / `poor` / `null` | Upload speed vs. booked speed |
-| `speed_health` | `good` / `warn` / `poor` / `null` | Worst of download/upload class |
+| `days` | int | Report period, clamped to 1-90 |
+| `lang` | string | Language code |
+| `name` | string | Customer name |
+| `number` | string | Customer or contract number |
+| `address` | string | Customer address |
+| `include_bnetz` | boolean | Include the most relevant BNetzA campaign from the period |
+| `bnetz_id` | int | Force a specific BNetzA campaign |
 
-**Thresholds:** `good` = ≥80% of booked speed, `warn` = ≥50%, `poor` = <50%. All three fields are `null` when no booked speeds are configured.
+`/api/complaint` returns JSON with at least:
 
----
+- `text`
+- `lang`
 
-## Response Format
+## BNetzA Measurements
 
-Success responses:
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| POST | `/api/bnetz/upload` | Yes | Upload a BNetzA PDF |
+| GET | `/api/bnetz/measurements` | Yes | List uploaded campaigns and parsed results |
+| GET | `/api/bnetz/pdf/<id>` | Yes | Download the original uploaded PDF |
+| DELETE | `/api/bnetz/<id>` | Yes | Delete a measurement campaign |
 
-```json
-{"ok": true, "data": {...}}
-```
+## BQM Integration
 
-Error responses:
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/bqm/dates` | Yes | List dates with archived BQM graphs |
+| GET | `/api/bqm/image/<date>` | Yes | Return archived BQM image as PNG |
+| GET | `/api/bqm/live` | Yes | Return live or cached BQM PNG with source headers |
+| POST | `/api/bqm/import` | Yes | Bulk-import BQM images |
+| DELETE | `/api/bqm/images` | Yes | Delete one, many, or all BQM images |
 
-```json
-{"ok": false, "error": "Description of what went wrong"}
-```
+### BQM Delete Modes
 
-Image endpoints (`/api/smokeping/graph`, `/api/bqm/image`, `/api/bqm/live`) return raw PNG data with `Content-Type: image/png`.
+`DELETE /api/bqm/images` accepts one of:
 
-The `/api/report` endpoint returns a PDF file with `Content-Type: application/pdf`.
+- `{"date": "YYYY-MM-DD"}`
+- `{"start": "YYYY-MM-DD", "end": "YYYY-MM-DD"}`
+- `{"all": true, "confirm": "DELETE_ALL"}`
 
-### Import Endpoints
+## Smokeping
 
-#### `POST /api/incidents/import/preview`
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/smokeping/targets` | Yes | List configured Smokeping targets |
+| GET | `/api/smokeping/graph/<target>/<timespan>` | Yes | Proxy Smokeping graph as PNG |
 
-Upload an Excel or CSV file for parsing. Returns auto-detected column mapping and parsed rows.
+## Weather
 
-- Content-Type: `multipart/form-data`
-- Field: `file` (`.xlsx` or `.csv`, max 5 MB)
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/weather?count=2000` | Yes | Weather history, newest first |
+| GET | `/api/weather/current` | Yes | Latest weather reading |
+| GET | `/api/weather/range?start=...&end=...` | Yes | Weather data for a time range |
 
-Response:
+## FRITZ!Box Segment Utilization
 
-```json
-{
-  "columns": ["A", "B", "C"],
-  "mapping": {"date": 1, "title": 2, "description": 3},
-  "rows": [
-    {"idx": 0, "date": "2024-01-15", "title": "Outage", "description": "...", "duplicate": false}
-  ],
-  "total": 50,
-  "skipped": 3,
-  "duplicates": 2
-}
-```
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/fritzbox/segment-utilization?range=24h\|7d\|30d\|all` | Yes | Stored FRITZ!Box cable segment utilization samples, latest value, and stats |
+| GET | `/api/fritzbox/segment-utilization/range?start=...&end=...` | Yes | Segment utilization data for a custom time window |
 
-#### `POST /api/incidents/import/confirm`
+These endpoints are only meaningful for FRITZ!Box cable devices.
 
-Bulk-import rows from the preview. Checks for duplicates (same date + title) before inserting.
+## Modules and Themes
 
-```json
-{
-  "rows": [
-    {"date": "2024-01-15", "title": "Outage", "description": "Full outage for 2 hours"}
-  ]
-}
-```
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/modules` | Yes | List discovered modules and status |
+| POST | `/api/modules/<module_id>/enable` | Yes | Enable a module, restart required |
+| POST | `/api/modules/<module_id>/disable` | Yes | Disable a module, restart required |
+| GET | `/api/themes` | Yes | List installed theme modules including theme data |
+| GET | `/api/themes/registry` | Yes | List available remote themes not yet installed |
+| POST | `/api/themes/install` | Yes | Install a theme from the registry |
 
-Response: `{"imported": 48, "duplicates": 2}`
+## Backup and Restore
 
-#### `DELETE /api/incidents/batch`
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| POST | `/api/backup` | Yes | Create and download a `.tar.gz` backup |
+| POST | `/api/backup/scheduled` | Yes | Create a backup in the configured backup directory |
+| GET | `/api/backup/list` | Yes | List stored backups |
+| DELETE | `/api/backup/<filename>` | Yes | Delete a backup file |
+| POST | `/api/restore/validate` | Setup exception | Validate a backup archive before restore |
+| POST | `/api/restore` | Setup exception | Restore a backup archive |
+| GET | `/api/browse?path=/backup` | Yes | Browse server-side directories for backup path selection |
 
-Delete multiple incidents at once.
+## API Tokens
 
-By IDs:
-```json
-{"ids": [1, 2, 3]}
-```
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/tokens` | Yes | List API tokens |
+| POST | `/api/tokens` | Session only | Create a new token |
+| DELETE | `/api/tokens/<id>` | Session only | Revoke a token |
 
-Delete all (requires confirmation string):
-```json
-{"all": true, "confirm": "DELETE_ALL"}
-```
+## Notes for Client Authors
 
-Response: `{"deleted": 50}`
+- Some endpoints return localized timestamps for UI convenience
+- Some endpoints return empty arrays instead of errors when a module is disabled or has no data yet
+- Binary endpoints should be handled by `Content-Type`, not by assuming JSON
+- Feature modules may add more `/api/*` endpoints over time, so clients should tolerate additive changes
