@@ -18,6 +18,7 @@
 
 - [Dashboard](Features-Dashboard)
 - [Signal Trends](Features-Signal-Trends)
+- [Before/After Comparison](Features-Before-After-Comparison)
 - [Channel Timeline & Compare](Features-Channel-Timeline)
 - [Event Log](Features-Event-Log)
 - [Gaming Quality Index](Features-Gaming-Quality)

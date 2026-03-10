@@ -11,6 +11,8 @@ Three views available as tabs:
 - **Week**: Last 7 days
 - **Month**: Last 30 days
 
+If you need to compare two distinct periods instead of one rolling range, use [Before/After Comparison](Features-Before-After-Comparison). That view adds presets, side-by-side summaries, and complaint-ready evidence export.
+
 ## Charts
 
 ### Downstream Power (dBmV)

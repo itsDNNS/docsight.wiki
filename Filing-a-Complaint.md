@@ -10,8 +10,11 @@ Use DOCSight's **File Complaint** feature:
 
 1. Navigate to **Documentation** → **File Complaint**
 2. Review the pre-filled letter with your data
-3. Download the **Technical Report PDF** (contains all evidence)
-4. Optionally attach screenshots from DOCSight
+3. If you already ran a **Before/After Comparison**, enable it in the complaint dialog to attach the active comparison period, deltas, and health distribution
+4. Download the **Technical Report PDF** (contains all evidence)
+5. Optionally attach screenshots from DOCSight
+
+You can also open the complaint flow directly from the **Before/After Comparison** view via **Use in Complaint Letter** when you want to highlight degradation between two periods.
 
 ## Step 2: Where to Send
 

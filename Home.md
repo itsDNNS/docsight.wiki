@@ -22,6 +22,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 ### Monitoring
 - **[Dashboard](Features-Dashboard)** -- Mobile-first PWA with hero card, health rings, metric cards, and responsive channel tables
 - **[Signal Trends](Features-Signal-Trends)** -- Historical charts with DOCSIS reference zones
+- **[Before/After Comparison](Features-Before-After-Comparison)** -- Side-by-side period comparison with presets, deltas, and health distribution
 - **[Channel Timeline & Compare](Features-Channel-Timeline)** -- Per-channel history and multi-channel overlay
 - **[Event Log](Features-Event-Log)** -- Automatic anomaly detection (power drift, SNR drops, error spikes)
 - **[Gaming Quality Index](Features-Gaming-Quality)** -- A-F grade for gaming readiness
@@ -30,7 +31,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 ### Documentation & Evidence
 - **[Incident Journal](Features-Incident-Journal)** -- Track ISP issues with attachments and Excel/CSV import
 - **[Correlation Analysis](Features-Correlation-Analysis)** -- Signal, speed, and events on one timeline
-- **[Filing a Complaint](Filing-a-Complaint)** -- Generate ISP complaint letters with your data as evidence
+- **[Filing a Complaint](Filing-a-Complaint)** -- Generate ISP complaint letters with your data as evidence, including active comparison results
 - **[LLM Export](Features-LLM-Export)** -- Structured report for AI-assisted analysis
 
 ### Integrations
@@ -66,7 +67,7 @@ Your modem not listed? See [Requesting Modem Support](Requesting-Modem-Support).
 
 ## Common Goals
 
-**"My internet is slow and I want proof"** -- Start with [Correlation Analysis](Features-Correlation-Analysis), upload your [BNetzA measurement](Features-BNetzA), then [file a complaint](Filing-a-Complaint).
+**"My internet is slow and I want proof"** -- Start with [Before/After Comparison](Features-Before-After-Comparison) or [Correlation Analysis](Features-Correlation-Analysis), upload your [BNetzA measurement](Features-BNetzA), then [file a complaint](Filing-a-Complaint).
 
 **"I want my Home Assistant to know about my connection"** -- See [Home Assistant Integration](Home-Assistant) for MQTT setup and sensor list.
 
