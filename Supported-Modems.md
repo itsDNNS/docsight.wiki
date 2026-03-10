@@ -12,7 +12,7 @@ DOCSight supports 14 cable modem models through dedicated drivers. Each driver h
 | [Vodafone Station](Modem-Vodafone-Station) | `vodafone_station` | 3.0 + 3.1 | Auto-detect (CGA/TG) | No | [Two hardware platforms](Modem-Vodafone-Station#two-completely-different-hardware-platforms) |
 | [Compal CH7465](Modem-Compal-CH7465) | `ch7465` | 3.0 | XML + SHA-256 session | No | [Token refresh per request](Modem-Compal-CH7465#session-token-refresh-per-request) |
 | [Compal CH7465 (Play)](Modem-Compal-CH7465) | `ch7465_play` | 3.0 | XML + plaintext session | No | [Separate firmware variant](Modem-Compal-CH7465#two-firmware-variants) |
-| [Netgear CM3000](Modem-Netgear-CM3000) | `cm3000` | 3.1 | HTTP Basic | No | [JS variable parsing](Modem-Netgear-CM3000#javascript-variable-parsing) |
+| [Netgear CM3000](Modem-Netgear-CM3000) | `cm3000` | 3.1 | Direct status page + form fallback | No | [JS variable parsing](Modem-Netgear-CM3000#javascript-variable-parsing) |
 | [Arris CM3500B](Modem-Arris-CM3500B) | `cm3500` | 3.1 | Form POST | Yes | [Auto HTTPS upgrade](Modem-Arris-CM3500B#https-with-self-signed-certificate) |
 | [Arris SURFboard](Modem-Arris-SURFboard) | `surfboard` | 3.1 | HNAP1 HMAC-SHA256 | Yes | [Single session per IP](Modem-Arris-SURFboard#single-session-per-ip) |
 | [Arris CM8200A](Modem-Arris-CM8200A) | `cm8200` | 3.1 | Base64 query string | Yes | [Malformed cookies](Modem-Arris-CM8200A#unusual-cookie-authentication) |

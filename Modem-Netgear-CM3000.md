@@ -7,7 +7,7 @@ The Netgear CM3000 is a DOCSIS 3.1 cable modem from the Nighthawk series, common
 | Property | Value |
 |---|---|
 | **Driver Key** | `cm3000` |
-| **Auth Method** | HTTP Basic Auth |
+| **Auth Method** | Direct status page access, with `Login.htm` form fallback on newer firmware |
 | **DOCSIS Version** | 3.1 |
 | **Default IP** | `192.168.100.1` |
 | **Channels** | SC-QAM + OFDM (downstream), ATDMA + OFDMA (upstream) |
@@ -17,6 +17,8 @@ The Netgear CM3000 is a DOCSIS 3.1 cable modem from the Nighthawk series, common
 1. Set **Modem Type** to `Netgear CM3000` in DOCSight settings
 2. Enter the modem's admin password (default username: `admin`)
 3. Default modem IP: `192.168.100.1`
+
+DOCSight will try to load `/DocsisStatus.htm` directly first. On newer CM3000 firmware that returns a small login-wrapper page instead, the driver automatically falls back to `Login.htm` and submits the web login form before retrying the status page.
 
 ## Known Observations
 
@@ -41,6 +43,12 @@ The driver extracts these strings using regex and parses the pipe-separated fiel
 ### Stale TCP Connection Recovery
 
 After container restarts or network interruptions, the first connection attempt may fail due to stale TCP state. The driver automatically retries with a fresh session.
+
+### Login Wrapper Fallback
+
+Some CM3000 firmware variants do not allow direct access to `/DocsisStatus.htm` even with configured credentials. Instead they first return a small page that redirects to `Login.htm`.
+
+Since `v2026-03-10.679`, DOCSight handles this automatically by detecting the wrapper, loading `Login.htm`, submitting the parsed login form, and then retrying `/DocsisStatus.htm`.
 
 ## Bridge Mode
 
