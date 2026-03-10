@@ -8,13 +8,13 @@ A DOCSight backup is a `.tar.gz` archive containing:
 
 | File | Content |
 |---|---|
-| `docsis_history.db` | All signal snapshots, events, speedtest results, journal entries, incident groups, BQM graphs, BNetzA measurements |
+| `docsis_history.db` | The full DOCSight SQLite database, including signal history, events, speedtest data, journal entries, attachments metadata, incidents, BQM data, BNetzA measurements, weather history, API tokens, segment utilization, and internal app metadata |
 | `config.json` | All settings (modem type, URLs, credentials, integrations) |
 | `.config_key` | Fernet encryption key for credential decryption |
 | `.session_key` | Flask session signing key |
 | `backup_meta.json` | Backup metadata (timestamp, version, table row counts) |
 
-Demo data (`is_demo=1`) is automatically excluded from backups.
+Demo-seeded rows are filtered out for the main demo-populated monitoring tables before the archive is created. User-created data remains in the backup. The exact filtered table list is implementation-defined, so this should be treated as "demo content is reduced where supported", not as a blanket guarantee that every future `is_demo=1` row in every table is removed.
 
 ## Manual Backup (Download)
 
@@ -98,16 +98,18 @@ Restoring on an existing instance overwrites all data. To do this:
 3. Start DOCSight (it will show the setup wizard)
 4. Choose **Restore from Backup** and upload your file
 
-## Environment Variables
+## Backup Settings
 
-| Variable | Default | Description |
+The backup module uses these configuration keys in Settings:
+
+| Key | Default | Description |
 |---|---|---|
 | `backup_enabled` | `false` | Enable scheduled automatic backups |
 | `backup_path` | `/backup` | Directory for scheduled backups |
 | `backup_interval_hours` | `24` | Backup interval in hours (24 = daily, 168 = weekly) |
 | `backup_retention` | `5` | Number of backup files to keep |
 
-These can also be set via the Settings UI.
+These are exposed through the Settings UI in the Backup section.
 
 ## How It Works
 
@@ -117,7 +119,7 @@ DOCSight uses SQLite's `VACUUM INTO` command to create the database copy. This p
 
 ### Demo Data Exclusion
 
-All rows marked with `is_demo=1` are deleted from the database copy before archiving. This means backups from demo mode only contain user-created entries (if any), keeping the archive small.
+DOCSight removes demo-seeded rows from the current set of known demo-populated monitoring tables before the database copy is archived. This keeps demo backups smaller and avoids shipping large amounts of generated example data. User-created entries are preserved.
 
 ### Forward Compatibility
 
