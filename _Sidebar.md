@@ -17,6 +17,7 @@
 ## Monitoring
 
 - [Dashboard](Features-Dashboard)
+- [Connection Monitor](Features-Connection-Monitor)
 - [Signal Trends](Features-Signal-Trends)
 - [Before/After Comparison](Features-Before-After-Comparison)
 - [Channel Timeline & Compare](Features-Channel-Timeline)

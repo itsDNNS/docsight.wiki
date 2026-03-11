@@ -21,6 +21,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 
 ### Monitoring
 - **[Dashboard](Features-Dashboard)** -- Mobile-first PWA with hero card, health rings, metric cards, and responsive channel tables
+- **[Connection Monitor](Features-Connection-Monitor)** -- Always-on latency, packet loss, and outage tracking with ICMP or TCP probes
 - **[Signal Trends](Features-Signal-Trends)** -- Historical charts with DOCSIS reference zones
 - **[Before/After Comparison](Features-Before-After-Comparison)** -- Side-by-side period comparison with presets, deltas, and health distribution
 - **[Channel Timeline & Compare](Features-Channel-Timeline)** -- Per-channel history and multi-channel overlay

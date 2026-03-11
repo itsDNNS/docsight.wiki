@@ -118,6 +118,10 @@ services:
       - NET_RAW
 ```
 
+Without `cap_add: [NET_RAW]`, DOCSight will usually show `TCP only` or fall back to TCP in `Auto` mode.
+
+DOCSight now scopes raw-socket access to a small dedicated ICMP helper instead of giving that capability to the whole Python process. `cap_add: NET_RAW` is still required at the container level, but only the helper uses it and the main DOCSight application process remains unprivileged.
+
 ### TCP
 
 TCP connect probe to port 443. Works everywhere without special permissions. Slightly higher latency than ICMP due to TCP handshake overhead.
@@ -159,6 +163,24 @@ Connection Monitor data (`connection_monitor.db`) is automatically included in D
 | GET | `/api/connection-monitor/capability` | Current probe method and reason |
 
 All endpoints require authentication when an admin password is set. See [API Reference](API-Reference).
+
+## Troubleshooting
+
+### DOCSight shows `TCP only`
+
+Check these points:
+
+1. Your container has `cap_add: NET_RAW`
+2. You redeployed after updating the image
+3. The probe method is not explicitly set to `TCP only`
+
+### TCP works but ICMP still does not
+
+That usually means the container was started without the required capability, or the running container still uses an older image. Recreate the container after pulling the latest image.
+
+### Running without Docker
+
+Native Linux installs generally do not need Docker-specific capability settings. If ICMP is unavailable there, use `TCP only` temporarily and verify the runtime permissions of the DOCSight process.
 
 ## Related
 
