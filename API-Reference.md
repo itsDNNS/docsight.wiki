@@ -273,7 +273,48 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 | POST | `/api/restore` | Setup exception | Restore a backup archive |
 | GET | `/api/browse?path=/backup` | Yes | Browse server-side directories for backup path selection |
 
-## Connection Monitor| Method | Path | Auth | Description ||---|---|---|---|| GET | `/api/connection-monitor/targets` | Yes | List all configured targets || POST | `/api/connection-monitor/targets` | Yes | Create a target (`label` required, `host` optional) || PUT | `/api/connection-monitor/targets/<id>` | Yes | Update target fields (auto-enables when host is set) || DELETE | `/api/connection-monitor/targets/<id>` | Yes | Delete a target and its samples || GET | `/api/connection-monitor/samples/<id>` | Yes | Get samples (`start`, `end`, `limit` params; `limit=0` for all) || GET | `/api/connection-monitor/summary` | Yes | Summary stats (avg latency, packet loss) for all targets || GET | `/api/connection-monitor/outages/<id>` | Yes | Derived outages from consecutive timeouts (`start`, `end`, `threshold` params) || GET | `/api/connection-monitor/export/<id>` | Yes | CSV export of samples (`start`, `end` params) || GET | `/api/connection-monitor/capability` | Yes | Current probe method (`icmp` or `tcp`) and reason |
+## Connection Monitor
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/connection-monitor/targets` | Yes | List all configured targets |
+| POST | `/api/connection-monitor/targets` | Yes | Create a target (`label` required, `host` optional) |
+| PUT | `/api/connection-monitor/targets/<id>` | Yes | Update target fields (auto-enables when host is set) |
+| DELETE | `/api/connection-monitor/targets/<id>` | Yes | Delete a target and its samples |
+| GET | `/api/connection-monitor/samples/<id>` | Yes | Get samples with envelope format (`start`, `end`, `limit`, `resolution` params) |
+| GET | `/api/connection-monitor/summary` | Yes | Summary stats (avg latency, packet loss) for all targets |
+| GET | `/api/connection-monitor/outages/<id>` | Yes | Derived outages from consecutive timeouts (`start`, `end`, `threshold` params) |
+| GET | `/api/connection-monitor/export/<id>` | Yes | CSV export (`start`, `end`, `resolution` params) |
+| GET | `/api/connection-monitor/capability` | Yes | Current probe method (`icmp` or `tcp`) and reason |
+
+### Samples Response
+
+`GET /api/connection-monitor/samples/<id>` returns an envelope:
+
+```json
+{
+  "meta": {
+    "resolution": "raw",
+    "bucket_seconds": null,
+    "blended": false
+  },
+  "samples": [...]
+}
+```
+
+The `resolution` parameter accepts `auto` (default), `raw`, `1min`, `5min`, or `1hr`. With `auto`, the backend selects the best resolution for the requested time range. When `limit=0`, all matching samples are returned.
+
+Raw samples include `latency_ms`, `timeout`, and `probe_method`. Aggregated samples include `avg_latency_ms`, `min_latency_ms`, `max_latency_ms`, `p95_latency_ms`, `packet_loss_pct`, and `sample_count`.
+
+### Export Columns
+
+CSV columns depend on the resolution:
+
+| Resolution | Columns |
+|---|---|
+| `raw` | datetime, latency_ms, timeout, probe_method |
+| `1min`, `5min`, `1hr` | datetime, avg_latency_ms, min_latency_ms, max_latency_ms, p95_latency_ms, packet_loss_pct, sample_count |
+
 ## API Tokens
 
 | Method | Path | Auth | Description |
