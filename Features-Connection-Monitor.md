@@ -62,14 +62,31 @@ A table of detected outages with start time, end time, duration, and affected ta
 
 ### Time Ranges
 
-| Range | Description |
-|---|---|
-| **1h** | Last hour (default) |
-| **6h** | Last 6 hours |
-| **24h** | Last 24 hours |
-| **7d** | Last 7 days |
+| Range | Resolution | Description |
+|---|---|---|
+| **1h** | Raw samples | Last hour (default) |
+| **6h** | Raw samples | Last 6 hours |
+| **24h** | Raw samples | Last 24 hours |
+| **7d** | Raw samples | Last 7 days |
+| **30d** | 1-minute averages | Last 30 days |
+| **90d** | 5-minute averages | Last 90 days |
 
-Data refreshes automatically every 10 seconds.
+Short ranges (up to 24h) refresh every 10 seconds; longer ranges refresh every 60 seconds. A resolution indicator below the chart shows which data granularity is active.
+
+### Sample Aggregation
+
+To keep long-term storage efficient, DOCSight automatically aggregates older samples into time-bucketed averages:
+
+| Age | Stored as | Granularity |
+|---|---|---|
+| 0 - 7 days | Raw samples | Per-probe (e.g. every 5s) |
+| 7 - 30 days | 1-minute buckets | avg/min/max/P95 latency, packet loss |
+| 30 - 90 days | 5-minute buckets | Re-aggregated from 1-minute data |
+| > 90 days | 1-hour buckets | Re-aggregated from 5-minute data |
+
+Aggregation runs automatically every 15 minutes alongside the regular cleanup cycle. Each bucket stores average, minimum, maximum, and P95 latency plus packet loss percentage, so charts still show meaningful detail at any zoom level.
+
+For aggregated time ranges, the latency chart renders a shaded min/max band behind each target's average line to visualize the range of values within each bucket.
 
 ## Configuration
 
@@ -142,7 +159,12 @@ The Connection Monitor generates events that appear in the Event Log:
 
 ## CSV Export
 
-Each target can be exported as CSV from the detail view. The export contains all samples in the selected time range with columns: datetime, latency_ms, timeout, probe_method.
+Each target can be exported as CSV from the detail view. The export automatically uses the same resolution as the current chart view -- raw samples for short ranges, aggregated data for 30d/90d. Columns depend on resolution:
+
+| Resolution | Columns |
+|---|---|
+| Raw | datetime, latency_ms, timeout, probe_method |
+| Aggregated | datetime, avg_latency_ms, min_latency_ms, max_latency_ms, p95_latency_ms, packet_loss_pct, sample_count |
 
 ## Backup
 
@@ -156,10 +178,10 @@ Connection Monitor data (`connection_monitor.db`) is automatically included in D
 | POST | `/api/connection-monitor/targets` | Create a target |
 | PUT | `/api/connection-monitor/targets/<id>` | Update a target |
 | DELETE | `/api/connection-monitor/targets/<id>` | Delete a target |
-| GET | `/api/connection-monitor/samples/<id>` | Get samples (supports `start`, `end`, `limit`) |
+| GET | `/api/connection-monitor/samples/<id>` | Get samples (supports `start`, `end`, `limit`, `resolution`) |
 | GET | `/api/connection-monitor/summary` | Summary stats for all targets |
 | GET | `/api/connection-monitor/outages/<id>` | Derived outages (supports `start`, `end`, `threshold`) |
-| GET | `/api/connection-monitor/export/<id>` | CSV export (supports `start`, `end`) |
+| GET | `/api/connection-monitor/export/<id>` | CSV export (supports `start`, `end`, `resolution`) |
 | GET | `/api/connection-monitor/capability` | Current probe method and reason |
 
 All endpoints require authentication when an admin password is set. See [API Reference](API-Reference).
