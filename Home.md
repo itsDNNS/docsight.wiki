@@ -27,6 +27,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[Event Log](Features-Event-Log)** -- Automatic anomaly detection (power drift, SNR drops, error spikes)
 - **[Gaming Quality Index](Features-Gaming-Quality)** -- A-F grade for gaming readiness
 - **[Modulation Performance](Features-Modulation-Performance)** -- Per-protocol-group health index with intraday channel drill-down
+- **[Connection Monitor](Features-Connection-Monitor)** -- Always-on latency monitoring with outage detection, packet loss tracking, and CSV evidence export
 
 ### Documentation & Evidence
 - **[Incident Journal](Features-Incident-Journal)** -- Track ISP issues with attachments and Excel/CSV import

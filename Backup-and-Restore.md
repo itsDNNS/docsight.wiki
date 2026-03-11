@@ -12,6 +12,7 @@ A DOCSight backup is a `.tar.gz` archive containing:
 | `config.json` | All settings (modem type, URLs, credentials, integrations) |
 | `.config_key` | Fernet encryption key for credential decryption |
 | `.session_key` | Flask session signing key |
+| `connection_monitor.db` | Connection Monitor targets, latency samples, and outage history |
 | `backup_meta.json` | Backup metadata (timestamp, version, table row counts) |
 
 Demo-seeded rows are filtered out for the main demo-populated monitoring tables before the archive is created. User-created data remains in the backup. The exact filtered table list is implementation-defined, so this should be treated as "demo content is reduced where supported", not as a blanket guarantee that every future `is_demo=1` row in every table is removed.

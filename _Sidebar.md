@@ -24,6 +24,7 @@
 - [Gaming Quality Index](Features-Gaming-Quality)
 - [Modulation Performance](Features-Modulation-Performance)
 - [Cable Segment Utilization](Features-Segment-Utilization)
+- [Connection Monitor](Features-Connection-Monitor)
 - [In-App Glossary](Features-Glossary)
 
 ## Documentation & Evidence

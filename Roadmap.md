@@ -116,3 +116,12 @@ Released in v2026-03-10.1
 ---
 
 Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!
+
+## Connection Monitor
+
+Released in v2026-03-11.1
+
+- ✅ **Phase 1: Continuous target monitoring** -- Always-on latency probing with ICMP/TCP, per-target stats, PingPlotter-style charts, outage log, CSV export ([#194](https://github.com/itsDNNS/docsight/issues/194))
+- ⬜ **Phase 2: Traceroute burst capture** -- On-demand and event-triggered traceroute with hop-level evidence ([#196](https://github.com/itsDNNS/docsight/issues/196))
+- ⬜ **Phase 3: Remote probe / lightweight agent** -- Optional measurement from LAN hosts via sidecar container or agent ([#197](https://github.com/itsDNNS/docsight/issues/197))
+- ⬜ **Sample aggregation** -- Tiered retention with minute/hour averages for long-term trends ([#198](https://github.com/itsDNNS/docsight/issues/198))
