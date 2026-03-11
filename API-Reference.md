@@ -273,6 +273,7 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 | POST | `/api/restore` | Setup exception | Restore a backup archive |
 | GET | `/api/browse?path=/backup` | Yes | Browse server-side directories for backup path selection |
 
+## Connection Monitor| Method | Path | Auth | Description ||---|---|---|---|| GET | `/api/connection-monitor/targets` | Yes | List all configured targets || POST | `/api/connection-monitor/targets` | Yes | Create a target (`label` required, `host` optional) || PUT | `/api/connection-monitor/targets/<id>` | Yes | Update target fields (auto-enables when host is set) || DELETE | `/api/connection-monitor/targets/<id>` | Yes | Delete a target and its samples || GET | `/api/connection-monitor/samples/<id>` | Yes | Get samples (`start`, `end`, `limit` params; `limit=0` for all) || GET | `/api/connection-monitor/summary` | Yes | Summary stats (avg latency, packet loss) for all targets || GET | `/api/connection-monitor/outages/<id>` | Yes | Derived outages from consecutive timeouts (`start`, `end`, `threshold` params) || GET | `/api/connection-monitor/export/<id>` | Yes | CSV export of samples (`start`, `end` params) || GET | `/api/connection-monitor/capability` | Yes | Current probe method (`icmp` or `tcp`) and reason |
 ## API Tokens
 
 | Method | Path | Auth | Description |
