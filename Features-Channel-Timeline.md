@@ -41,14 +41,23 @@ This makes it easy to spot when your ISP's CMTS is struggling with your return p
 
 ## Compare Mode
 
-Compare up to **6 channels** side by side with color-coded overlay charts. Useful for spotting patterns across channels (e.g. all channels dropping power at the same time) or identifying a single problematic channel.
+Compare channels side by side with color-coded overlay charts. Useful for spotting patterns across channels (e.g. all channels dropping power at the same time) or identifying a single problematic channel.
 
 ### How to Use
 
 1. **Select direction** -- Choose Downstream or Upstream using the toggle. Only channels of the selected direction are available.
-2. **Add channels** -- Use the dropdown to select a channel, then click **Add**. Each channel gets a unique color.
-3. **Selected channels** appear as colored chips below the controls. Click the X on a chip to remove it.
-4. **Choose time range** -- 1d, 3d, 7d (default), or 30d.
+2. **Add channels** -- Either:
+   - Use the dropdown to select individual channels (up to 6), then click **Add**
+   - Click **All Downstream** / **All Upstream** to load every channel at once
+3. **Selected channels** appear as colored chips below the controls. When using the all-channel preset, a single summary chip is shown (e.g. "All Downstream (32)"). Click the X to clear.
+4. **Clear** -- Reset the selection and charts.
+5. **Choose time range** -- 1d, 3d, 7d (default), or 30d.
+
+### All-Channel Presets
+
+The **All Downstream** and **All Upstream** buttons load every channel of the selected direction in one click. This is useful for getting a full picture of your modem's signal health across all bonded channels.
+
+When many channels are shown, per-point markers are automatically hidden to keep the charts readable. Colors are generated using golden-angle spacing to maximize visual separation between channels.
 
 ### Charts
 
@@ -64,7 +73,8 @@ Compare up to **6 channels** side by side with color-coded overlay charts. Usefu
 
 ### Limits
 
-- Maximum **6 channels** can be compared at once
+- Manual selection: up to **6 channels** via the dropdown
+- All-channel presets: up to **64 channels** (API limit)
 - Direction (DS/US) must be selected first; changing direction clears the selection
 - Error charts use lines (not bars) in Compare mode for readability
 
@@ -84,6 +94,6 @@ Both modes share the same time range options:
 |----------|-------------|
 | `GET /api/channels` | List all current DS and US channels |
 | `GET /api/channel-history?channel_id=X&direction=ds\|us&days=7` | Per-channel time series data |
-| `GET /api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Multi-channel time series for overlay comparison (max 6) |
+| `GET /api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Multi-channel time series for overlay comparison (max 64) |
 
-*Timeline added in v2026-02-13.2. Compare added in v2026-02-19.1*
+*Timeline added in v2026-02-13.2. Compare added in v2026-02-19.1. All-channel presets added in v2026-03-12.*

@@ -52,12 +52,12 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 
 ## Supported Modems
 
-DOCSight supports 14 modem types across multiple manufacturers. Select your modem in the setup wizard or set `MODEM_TYPE` in your environment. See [Configuration](Configuration) for details.
+DOCSight supports 15 modem types across multiple manufacturers. Select your modem in the setup wizard or set `MODEM_TYPE` in your environment. See [Configuration](Configuration) for details.
 
 | Manufacturer | Models | DOCSIS |
 |---|---|---|
 | **AVM** | FRITZ!Box Cable | 3.0 / 3.1 |
-| **Arris/CommScope** | SURFboard S33, S34, SB8200, CM8200A, CM3500B, SB6141 | 3.0 / 3.1 |
+| **Arris/CommScope** | SURFboard S33, S34, SB8200, CM8200A, CM3500B, SB6141, SB6190 | 3.0 / 3.1 |
 | **Technicolor** | TC4400 | 3.1 |
 | **Compal** | CH7465 Connect Box, CH7465 Play/UPC | 3.0 |
 | **Sagemcom** | F@st 3896 (Tele2, DNA, Ziggo) | 3.0 / 3.1 |

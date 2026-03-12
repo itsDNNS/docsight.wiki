@@ -1,6 +1,6 @@
 # Supported Modems
 
-DOCSight supports 14 cable modem models through dedicated drivers. Each driver handles the modem's specific authentication protocol and data format.
+DOCSight supports 15 cable modem models through dedicated drivers. Each driver handles the modem's specific authentication protocol and data format.
 
 ## Driver Overview
 
@@ -17,6 +17,7 @@ DOCSight supports 14 cable modem models through dedicated drivers. Each driver h
 | [Arris SURFboard](Modem-Arris-SURFboard) | `surfboard` | 3.1 | HNAP1 HMAC-SHA256 | Yes | [Single session per IP](Modem-Arris-SURFboard#single-session-per-ip) |
 | [Arris CM8200A](Modem-Arris-CM8200A) | `cm8200` | 3.1 | Base64 query string | Yes | [Malformed cookies](Modem-Arris-CM8200A#unusual-cookie-authentication) |
 | [Arris SB6141](Modem-Arris-SB6141) | `sb6141` | 3.0 | None | No | [Transposed tables](Modem-Arris-SB6141#transposed-html-tables) |
+| [Arris SB6190](Modem-Arris-SB6190) | `sb6190` | 3.0 | Base64 CGI + CSRF nonce | Yes | [Legacy TLS cert](Modem-Arris-SB6190#https-with-legacy-tls-certificate) |
 | [Hitron CODA-56](Modem-Hitron-CODA-56) | `hitron` | 3.1 | None | No | [Clean JSON API](Modem-Hitron-CODA-56#clean-json-api) |
 | [Sagemcom F@st 3896](Sagemcom-F@st-3896) | `sagemcom` | 3.1 | SHA-512 (XMO JSON-RPC) | No | [OFDMA power reporting](Sagemcom-F@st-3896#ofdma-upstream-power-reporting) |
 | Generic (No DOCSIS) | `generic` | - | None | No | Placeholder for standalone features |
@@ -28,7 +29,7 @@ Modems expose DOCSIS data in various formats. The driver handles all parsing.
 | Method | Modems |
 |---|---|
 | JSON APIs | Ultra Hub 7, Vodafone Station (CGA), SURFboard, Hitron, Sagemcom |
-| HTML table scraping | TC4400, CM3500B, CM8200A, SB6141 |
+| HTML table scraping | TC4400, CM3500B, CM8200A, SB6141, SB6190 |
 | XML APIs | CH7465 (both variants) |
 | JavaScript variable extraction | CM3000 |
 | HTML + embedded JS arrays | Vodafone Station (TG) |
@@ -43,7 +44,7 @@ Modems expose DOCSIS data in various formats. The driver handles all parsing.
 | OFDM Downstream | - | All 3.1 modems |
 | OFDMA Upstream | - | All 3.1 modems |
 
-DOCSIS 3.0 only: CH7465 (both variants), SB6141
+DOCSIS 3.0 only: CH7465 (both variants), SB6141, SB6190
 
 ## Don't See Your Modem?
 

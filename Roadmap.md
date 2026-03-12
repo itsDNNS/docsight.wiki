@@ -52,6 +52,8 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - Arris CM8200A Driver -- ISP-branded DOCSIS 3.1 with IP-based session reuse ([#168](https://github.com/itsDNNS/docsight/issues/168))
 - Netgear CM3000 Driver -- DOCSIS 3.1 standalone, JS variable parsing ([#164](https://github.com/itsDNNS/docsight/issues/164))
 - Cable Segment Utilization -- FRITZ!Box cable segment load monitoring with correlation integration ([#188](https://github.com/itsDNNS/docsight/issues/188))
+- Arris SB6190 Driver -- DOCSIS 3.0, HTTPS with CGI auth, community-contributed ([#192](https://github.com/itsDNNS/docsight/issues/192))
+- All-Channel Compare Presets -- One-click "All Downstream" / "All Upstream" overlay with auto-scaling colors ([#206](https://github.com/itsDNNS/docsight/issues/206))
 - Non-DOCSIS Router Support -- Generic Router mode for fiber, DSL, and satellite connections ([#129](https://github.com/itsDNNS/docsight/issues/129))
 - Community Modem Drivers -- Pluggable driver architecture for community contributions ([#131](https://github.com/itsDNNS/docsight/issues/131))
 

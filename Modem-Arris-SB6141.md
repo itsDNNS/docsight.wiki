@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Arris (Motorola) SB6141 is a legacy DOCSIS 3.0 cable modem. DOCSight supports it via the `sb6141` driver. This driver may also work with similar models (SB6121, SB6183, SB6190) that use the same web interface format.
+The Arris (Motorola) SB6141 is a legacy DOCSIS 3.0 cable modem. DOCSight supports it via the `sb6141` driver. This driver may also work with similar models (SB6121, SB6183) that use the same web interface format. The SB6190 has its own dedicated driver -- see [Arris SB6190](Modem-Arris-SB6190).
 
 | Property | Value |
 |---|---|
