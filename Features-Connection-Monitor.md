@@ -157,6 +157,37 @@ The Connection Monitor generates events that appear in the Event Log:
 | **Target recovered** | Info | First successful probe after an outage |
 | **Packet loss warning** | Warning | Windowed packet loss exceeds the configured percentage (5-minute cooldown) |
 
+## Pin This Day
+
+The Connection Monitor automatically aggregates older samples to save storage (see Sample Aggregation below). When you need to preserve the full raw-resolution data for a specific day, for example to document an ISP outage, you can pin that day. Pinned days are excluded from all cleanup and aggregation, so their raw samples are kept indefinitely.
+
+### How to Pin
+
+1. Open the Connection Monitor detail view
+2. Select the **24h** time range (the pin button only appears in this view)
+3. Click **Pin this day** next to the time range buttons
+4. The day is now preserved and appears as a chip below the time range buttons
+
+### Viewing Pinned Days
+
+Pinned days appear as clickable chips below the time range buttons. Clicking a chip loads the full 24-hour period at raw resolution, regardless of how old the data is. Auto-refresh is disabled while viewing a pinned day.
+
+Each chip shows the date and an optional label. Click the x on a chip to unpin the day and allow normal cleanup to reclaim the samples.
+
+### When to Use
+
+- **ISP outages** -- Pin the day of a major outage before the 7-day raw retention window expires
+- **Before/after evidence** -- Pin a "bad day" to compare against current performance
+- **Complaint preparation** -- Preserve raw evidence for ISP complaints or BNetzA filings
+
+### API Endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/connection-monitor/pinned-days` | List all pinned days with UTC epoch ranges |
+| POST | `/api/connection-monitor/pinned-days` | Pin a day (accepts `date` or `timestamp`, optional `label`) |
+| DELETE | `/api/connection-monitor/pinned-days/<date>` | Unpin a day |
+
 ## CSV Export
 
 Each target can be exported as CSV from the detail view. The export automatically uses the same resolution as the current chart view -- raw samples for short ranges, aggregated data for 30d/90d. Columns depend on resolution:
@@ -183,6 +214,9 @@ Connection Monitor data (`connection_monitor.db`) is automatically included in D
 | GET | `/api/connection-monitor/outages/<id>` | Derived outages (supports `start`, `end`, `threshold`) |
 | GET | `/api/connection-monitor/export/<id>` | CSV export (supports `start`, `end`, `resolution`) |
 | GET | `/api/connection-monitor/capability` | Current probe method and reason |
+| GET | `/api/connection-monitor/pinned-days` | List all pinned days with UTC epoch ranges |
+| POST | `/api/connection-monitor/pinned-days` | Pin a day (`date` or `timestamp`, optional `label`) |
+| DELETE | `/api/connection-monitor/pinned-days/<date>` | Unpin a day |
 
 All endpoints require authentication when an admin password is set. See [API Reference](API-Reference).
 

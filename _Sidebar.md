@@ -25,7 +25,6 @@
 - [Gaming Quality Index](Features-Gaming-Quality)
 - [Modulation Performance](Features-Modulation-Performance)
 - [Cable Segment Utilization](Features-Segment-Utilization)
-- [Connection Monitor](Features-Connection-Monitor)
 - [In-App Glossary](Features-Glossary)
 
 ## Documentation & Evidence
@@ -42,6 +41,7 @@
 - [BNetzA Breitbandmessung](Features-BNetzA)
 - [ThinkBroadband BQM](Features-BQM)
 - [Smokeping](Features-Smokeping)
+- [Weather](Features-Weather)
 - [Home Assistant (MQTT)](Home-Assistant)
 - [Prometheus Metrics](Prometheus-Metrics)
 

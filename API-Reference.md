@@ -286,6 +286,9 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 | GET | `/api/connection-monitor/outages/<id>` | Yes | Derived outages from consecutive timeouts (`start`, `end`, `threshold` params) |
 | GET | `/api/connection-monitor/export/<id>` | Yes | CSV export (`start`, `end`, `resolution` params) |
 | GET | `/api/connection-monitor/capability` | Yes | Current probe method (`icmp` or `tcp`) and reason |
+| GET | `/api/connection-monitor/pinned-days` | Yes | List all pinned days with UTC epoch ranges |
+| POST | `/api/connection-monitor/pinned-days` | Yes | Pin a day (`date` or `timestamp`, optional `label`) |
+| DELETE | `/api/connection-monitor/pinned-days/<date>` | Yes | Unpin a day by date |
 
 ### Samples Response
 
