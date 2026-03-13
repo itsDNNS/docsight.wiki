@@ -21,14 +21,15 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 
 ### Monitoring
 - **[Dashboard](Features-Dashboard)** -- Mobile-first PWA with hero card, health rings, metric cards, and responsive channel tables
-- **[Connection Monitor](Features-Connection-Monitor)** -- Always-on latency, packet loss, and outage tracking with ICMP or TCP probes
+- **[Connection Monitor](Features-Connection-Monitor)** -- Always-on latency, packet loss, and outage tracking with ICMP or TCP probes, sample aggregation, and pinned days
 - **[Signal Trends](Features-Signal-Trends)** -- Historical charts with DOCSIS reference zones
 - **[Before/After Comparison](Features-Before-After-Comparison)** -- Side-by-side period comparison with presets, deltas, and health distribution
-- **[Channel Timeline & Compare](Features-Channel-Timeline)** -- Per-channel history and multi-channel overlay
+- **[Channel Timeline & Compare](Features-Channel-Timeline)** -- Per-channel history and multi-channel overlay with URL-persistent state
 - **[Event Log](Features-Event-Log)** -- Automatic anomaly detection (power drift, SNR drops, error spikes)
 - **[Gaming Quality Index](Features-Gaming-Quality)** -- A-F grade for gaming readiness
 - **[Modulation Performance](Features-Modulation-Performance)** -- Per-protocol-group health index with intraday channel drill-down
-- **[Connection Monitor](Features-Connection-Monitor)** -- Always-on latency monitoring with outage detection, packet loss tracking, and CSV evidence export
+- **[Cable Segment Utilization](Features-Segment-Utilization)** -- FRITZ!Box cable segment load monitoring with correlation integration
+- **[In-App Glossary](Features-Glossary)** -- Contextual DOCSIS terminology help
 
 ### Documentation & Evidence
 - **[Incident Journal](Features-Incident-Journal)** -- Track ISP issues with attachments and Excel/CSV import
@@ -41,6 +42,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[BNetzA Breitbandmessung](Features-BNetzA)** -- Official German measurement protocols with legal weight
 - **[ThinkBroadband BQM](Features-BQM)** -- Daily quality graphs with calendar view
 - **[Smokeping](Features-Smokeping)** -- Live latency graphs from your Smokeping instance
+- **[Weather](Features-Weather)** -- Weather data overlay for signal correlation
 - **[Home Assistant](Home-Assistant)** -- MQTT sensors with auto-discovery
 - **[Prometheus Metrics](Prometheus-Metrics)** -- Native `/metrics` endpoint for Prometheus and Grafana
 

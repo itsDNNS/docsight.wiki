@@ -71,12 +71,62 @@ When many channels are shown, per-point markers are automatically hidden to keep
 - **Power** -- One line per channel with reference zones
 - **Modulation** -- Stepped lines showing QAM level changes
 
+### Direction Memory
+
+When switching between Downstream and Upstream, your channel selections are preserved per direction. Selecting three DS channels, switching to US, adding two US channels, then switching back to DS restores your original three DS channels. This avoids having to re-select channels every time you toggle direction.
+
 ### Limits
 
 - Manual selection: up to **6 channels** via the dropdown
 - All-channel presets: up to **64 channels** (API limit)
-- Direction (DS/US) must be selected first; changing direction clears the selection
 - Error charts use lines (not bars) in Compare mode for readability
+
+---
+
+## URL Persistence
+
+Both Timeline and Compare views store their state in the URL hash, so you can bookmark or share a specific view. The URL updates automatically as you interact with the controls.
+
+### Timeline URLs
+
+```
+#channels?mode=timeline&dir=ds&channel=42&days=7
+```
+
+| Parameter | Values | Default |
+|-----------|--------|---------|
+| `mode` | `timeline`, `compare` | `timeline` |
+| `dir` | `ds`, `us` | - |
+| `channel` | Channel number | - |
+| `days` | `1`, `3`, `7`, `30` | `7` |
+
+### Compare URLs
+
+```
+#channels?mode=compare&dir=ds&days=7&channels=1,2,3
+#channels?mode=compare&dir=ds&days=7&preset=all
+```
+
+| Parameter | Values | Default |
+|-----------|--------|---------|
+| `channels` | Comma-separated IDs | - |
+| `preset` | `all` | - |
+| `days` | `1`, `3`, `7`, `30` | `7` |
+
+Opening `#channels` without parameters resets all selections to defaults.
+
+---
+
+## Empty States
+
+The view shows context-specific messages instead of blank areas:
+
+| Situation | Message |
+|-----------|---------|
+| **Timeline, no channel selected** | "Select a channel above to view its signal history." |
+| **Timeline, no data for range** | "No channel history available for the selected period." |
+| **Compare, no channels added** | "Select channels to compare" |
+| **Compare, no data for selection** | "No data for the selected channels in this time range." |
 
 ---
 
@@ -96,4 +146,4 @@ Both modes share the same time range options:
 | `GET /api/channel-history?channel_id=X&direction=ds\|us&days=7` | Per-channel time series data |
 | `GET /api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Multi-channel time series for overlay comparison (max 64) |
 
-*Timeline added in v2026-02-13.2. Compare added in v2026-02-19.1. All-channel presets added in v2026-03-12.*
+*Timeline added in v2026-02-13.2. Compare added in v2026-02-19.1. All-channel presets added in v2026-03-12. URL persistence, empty states, and direction memory added in v2026-03-13.*

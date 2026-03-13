@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-03-10.1**
+> Documentation current as of **v2026-03-13.1**
 
 This is the development roadmap for DOCSight. Items marked as complete are already released.
 
@@ -54,6 +54,12 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - Cable Segment Utilization -- FRITZ!Box cable segment load monitoring with correlation integration ([#188](https://github.com/itsDNNS/docsight/issues/188))
 - Arris SB6190 Driver -- DOCSIS 3.0, HTTPS with CGI auth, community-contributed ([#192](https://github.com/itsDNNS/docsight/issues/192))
 - All-Channel Compare Presets -- One-click "All Downstream" / "All Upstream" overlay with auto-scaling colors ([#206](https://github.com/itsDNNS/docsight/issues/206))
+- Pin This Day -- Preserve raw-resolution Connection Monitor samples for specific days to protect evidence from automatic aggregation ([#204](https://github.com/itsDNNS/docsight/issues/204))
+- Modulation Health Baseline -- DS health index normalized per-channel against observed baseline instead of theoretical max QAM
+- Channel History Fix -- Fixed empty channel history for Vodafone Station and UltraHub7 caused by float-string channel IDs ([#210](https://github.com/itsDNNS/docsight/issues/210))
+- Navigation Simplification -- Mobile-first sidebar with collapsible Analysis group, unified Extensions panel, tablet breakpoint fix ([#217](https://github.com/itsDNNS/docsight/issues/217))
+- Settings UX Guard -- Warns before module toggles and theme apply when form has unsaved changes ([#215](https://github.com/itsDNNS/docsight/issues/215))
+- Channel Timeline UX -- URL-persistent state via hash fragment, distinct empty states, per-direction state memory for compare mode ([#218](https://github.com/itsDNNS/docsight/issues/218))
 - Non-DOCSIS Router Support -- Generic Router mode for fiber, DSL, and satellite connections ([#129](https://github.com/itsDNNS/docsight/issues/129))
 - Community Modem Drivers -- Pluggable driver architecture for community contributions ([#131](https://github.com/itsDNNS/docsight/issues/131))
 
@@ -126,4 +132,4 @@ Released in v2026-03-11.1
 - ✅ **Phase 1: Continuous target monitoring** -- Always-on latency probing with ICMP/TCP, per-target stats, PingPlotter-style charts, outage log, CSV export ([#194](https://github.com/itsDNNS/docsight/issues/194))
 - ⬜ **Phase 2: Traceroute burst capture** -- On-demand and event-triggered traceroute with hop-level evidence ([#196](https://github.com/itsDNNS/docsight/issues/196))
 - ⬜ **Phase 3: Remote probe / lightweight agent** -- Optional measurement from LAN hosts via sidecar container or agent ([#197](https://github.com/itsDNNS/docsight/issues/197))
-- ⬜ **Sample aggregation** -- Tiered retention with minute/hour averages for long-term trends ([#198](https://github.com/itsDNNS/docsight/issues/198))
+- ✅ **Sample aggregation** -- Tiered retention with minute/hour averages for long-term trends, 30d/90d views ([#198](https://github.com/itsDNNS/docsight/issues/198))
