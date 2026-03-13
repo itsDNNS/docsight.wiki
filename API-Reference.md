@@ -282,6 +282,7 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 | PUT | `/api/connection-monitor/targets/<id>` | Yes | Update target fields (auto-enables when host is set) |
 | DELETE | `/api/connection-monitor/targets/<id>` | Yes | Delete a target and its samples |
 | GET | `/api/connection-monitor/samples/<id>` | Yes | Get samples with envelope format (`start`, `end`, `limit`, `resolution` params) |
+| GET | `/api/connection-monitor/stats` | Yes | Per-target range statistics (`start`, `end` params) with avg/min/max/P95 latency, packet loss, and sample count |
 | GET | `/api/connection-monitor/summary` | Yes | Summary stats (avg latency, packet loss) for all targets |
 | GET | `/api/connection-monitor/outages/<id>` | Yes | Derived outages from consecutive timeouts (`start`, `end`, `threshold` params) |
 | GET | `/api/connection-monitor/export/<id>` | Yes | CSV export (`start`, `end`, `resolution` params) |
