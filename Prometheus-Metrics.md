@@ -33,7 +33,7 @@ The endpoint works without authentication even when an admin password is configu
 
 ### Downstream Channels
 
-All downstream metrics use a `channel_id` label.
+All downstream metrics use `channel_id` and `frequency` labels. The `frequency` label is normalized to MHz (e.g. `474000000` → `474`, `44 MHz` → `44`). It is omitted when the modem does not report a frequency.
 
 | Metric | Type | Description |
 |---|---|---|
@@ -45,7 +45,7 @@ All downstream metrics use a `channel_id` label.
 
 ### Upstream Channels
 
-All upstream metrics use a `channel_id` label.
+All upstream metrics use `channel_id` and `frequency` labels (same normalization as downstream).
 
 | Metric | Type | Description |
 |---|---|---|
@@ -89,13 +89,13 @@ docsight_upstream_channels_total 4
 
 # HELP docsight_downstream_power_dbmv Downstream channel receive power level in dBmV
 # TYPE docsight_downstream_power_dbmv gauge
-docsight_downstream_power_dbmv{channel_id="1"} 3.2
-docsight_downstream_power_dbmv{channel_id="2"} 4.5
+docsight_downstream_power_dbmv{channel_id="1",frequency="474"} 3.2
+docsight_downstream_power_dbmv{channel_id="2",frequency="482"} 4.5
 
 # HELP docsight_downstream_snr_db Downstream channel signal-to-noise ratio in dB
 # TYPE docsight_downstream_snr_db gauge
-docsight_downstream_snr_db{channel_id="1"} 38.5
-docsight_downstream_snr_db{channel_id="2"} 39.0
+docsight_downstream_snr_db{channel_id="1",frequency="474"} 38.5
+docsight_downstream_snr_db{channel_id="2",frequency="482"} 39.0
 
 # HELP docsight_device_info Device information (model, firmware version)
 # TYPE docsight_device_info gauge
