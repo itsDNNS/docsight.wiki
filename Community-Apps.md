@@ -43,3 +43,22 @@ A widget for [Homepage](https://github.com/gethomepage/homepage) that displays D
 The widget is currently proposed as a contribution to Homepage and needs community upvotes to be considered for inclusion -- if you use Homepage, consider leaving an upvote on the [Homepage discussion](https://github.com/gethomepage/homepage/discussions/6384).
 
 **Discussion:** [#153](https://github.com/itsDNNS/docsight/discussions/153)
+
+---
+
+## Dr.Docsis -- Active Line Diagnostics
+
+An iPerf3-based diagnostic tool that detects physical line degradation (ingress, bad amplifiers) through fragmentation testing. Built by [@ELRabito](https://github.com/ELRabito).
+
+The core insight: sending UDP packets at 1473 bytes (one byte over MTU, forcing fragmentation) reveals reassembly failures that standard ping and TCP tests completely miss. If 1472-byte packets show 0% loss but 1473-byte packets show 50%+ loss, that is a clear hardware or line fault.
+
+- TCP single-stream and multi-stream throughput tests
+- UDP fragmentation probe (1473B vs 1472B reference comparison)
+- Multi-server rotation to eliminate peering bias
+- Breakpoint analyzer to find the exact bandwidth ceiling
+- Docker container with REST API available ([PR #1](https://github.com/ELRabito/Dr.Docsis/pull/1))
+
+Particularly useful for Vodafone Station users where the modem hides FEC errors and upstream SNR. Can be used as a sidecar alongside DOCSight, with Smart Capture triggering probes on signal degradation.
+
+**Repository:** https://github.com/ELRabito/Dr.Docsis
+**Discussion:** [#248](https://github.com/itsDNNS/docsight/discussions/248)
