@@ -35,7 +35,7 @@ These ship with every DOCSight installation:
 | **Classic** | Default DOCSight theme (charcoal + purple) | Theme |
 | **Ocean** | Blue-toned dark theme | Theme |
 | **Tribu** | Warm, modern theme inspired by the Tribu design system | Theme |
-| **VFKD Thresholds** | Signal thresholds based on Vodafone Kabel Deutschland community guidelines ([details](Reference-Values)) | Driver |
+| **VFKD Thresholds** | Signal thresholds based on the official [Vodafone pNTP Interface Specification v1.06](https://www.vodafone.de/media/downloads/pdf/VF-DOCSIS-Interface-Specification-v1.06.pdf) ([details](Reference-Values)) | Driver |
 | **Weather** | Correlate signal quality with outdoor temperature via Open-Meteo | Integration |
 
 **Core features** like the Dashboard, Signal Trends, Channel Timeline, Event Log, Correlation Analysis, and DOCSIS signal analysis are part of the core and always available — they cannot be disabled.
@@ -143,9 +143,24 @@ Not all modules have settings — for example, Journal and Reports work out of t
 
 Community modules extend DOCSight with features built by other users. They are **not** reviewed or maintained by the DOCSight team unless marked as verified.
 
-### Step 1: Mount the Modules Directory
+### From Settings (recommended)
 
-Add a volume mount to your `docker-compose.yml`:
+> Since v2026-03-16.3
+
+1. Go to **Settings > Extensions**
+2. Scroll down to **Community Modules** and click **Browse**
+3. Find the module you want and click **Install**
+4. Restart the container when prompted
+
+Installed modules are disabled by default. After restart, enable them via the toggle in Settings > Extensions.
+
+Available modules are fetched from the [docsight-modules registry](https://github.com/itsDNNS/docsight-modules).
+
+### Manual Installation
+
+If you prefer to install modules manually or want to use modules not in the registry:
+
+**Step 1:** Add a volume mount to your `docker-compose.yml`:
 
 ```yaml
 services:
@@ -158,19 +173,7 @@ services:
       - "8765:8765"
 ```
 
-Or if you use `docker run`:
-
-```bash
-docker run -d --name docsight \
-  -p 8765:8765 \
-  -v docsight_data:/data \
-  -v ./modules:/modules \
-  ghcr.io/itsdnns/docsight:latest
-```
-
-### Step 2: Download a Module
-
-Clone or download a community module into the `modules/` directory:
+**Step 2:** Clone or download a community module into the `modules/` directory:
 
 ```bash
 mkdir -p modules
@@ -178,17 +181,15 @@ cd modules
 git clone https://github.com/author/docsight-mymodule mymodule
 ```
 
-The directory name doesn't matter — DOCSight reads the `manifest.json` inside it.
+The directory name doesn't matter -- DOCSight reads the `manifest.json` inside it.
 
-### Step 3: Restart DOCSight
+**Step 3:** Restart DOCSight:
 
 ```bash
 docker compose restart docsight
 ```
 
-### Step 4: Verify
-
-Go to **Settings > Modules**. Your new module should appear with a "Community" badge.
+**Step 4:** Go to **Settings > Extensions**. Your new module should appear with a "Community" badge.
 
 If something went wrong, check the container logs:
 
