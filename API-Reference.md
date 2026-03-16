@@ -319,6 +319,30 @@ CSV columns depend on the resolution:
 | `raw` | datetime, latency_ms, timeout, probe_method |
 | `1min`, `5min`, `1hr` | datetime, avg_latency_ms, min_latency_ms, max_latency_ms, p95_latency_ms, packet_loss_pct, sample_count |
 
+## Smart Capture
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/smart-capture/executions?limit=50` | Yes | List recent execution records, newest first |
+
+### Execution Record
+
+Each record includes:
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | int | Execution record ID |
+| `trigger_type` | string | Event type that triggered (e.g. `modulation_change`, `snr_change`) |
+| `action_type` | string | Action adapter (e.g. `capture`) |
+| `status` | string | One of `pending`, `fired`, `completed`, `suppressed`, `expired` |
+| `fired_at` | string | ISO-8601 UTC timestamp when action was dispatched |
+| `completed_at` | string | ISO-8601 UTC timestamp when result was linked |
+| `suppression_reason` | string | Why execution was blocked (only for `suppressed` status) |
+| `linked_result_id` | int | Speedtest result ID (only for `completed` status) |
+| `last_error` | string | Error message (only for `expired` status) |
+| `details` | string | JSON-serialized event details from the triggering event |
+| `created_at` | string | ISO-8601 UTC timestamp when the record was created |
+
 ## API Tokens
 
 | Method | Path | Auth | Description |
