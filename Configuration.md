@@ -100,6 +100,21 @@ Copy `.env.example` to `.env` and edit:
 | `NOTIFY_COOLDOWN` | `3600` | Cooldown between repeated alerts in seconds |
 | `HEALTH_HYSTERESIS` | `0` | Consecutive polls required before confirming a health state change (0 = instant) |
 
+### Smart Capture
+
+| Variable | Default | Description |
+|---|---|---|
+| `SC_ENABLED` | `false` | Enable [Smart Capture](Features-Smart-Capture) (requires Speedtest Tracker) |
+| `SC_TRIGGER_MODULATION` | `true` | Trigger on QAM modulation downgrades |
+| `SC_TRIGGER_SNR` | `false` | Trigger on SNR degradation |
+| `SC_TRIGGER_ERROR_SPIKE` | `false` | Trigger on uncorrectable error spikes |
+| `SC_TRIGGER_HEALTH` | `false` | Trigger on health state changes |
+| `SC_GLOBAL_COOLDOWN` | `300` | Minimum seconds between any two captures |
+| `SC_TRIGGER_COOLDOWN` | `900` | Minimum seconds between same-trigger captures |
+| `SC_MAX_ACTIONS_PER_HOUR` | `4` | Maximum speedtest triggers per hour |
+| `SC_FLAPPING_WINDOW` | `3600` | Time window in seconds for flapping detection |
+| `SC_FLAPPING_THRESHOLD` | `3` | Trigger matches within flapping window before blocking |
+
 ### BNetzA File Watcher
 
 | Variable | Default | Description |
@@ -113,10 +128,13 @@ The settings page is organized into sections:
 
 1. **Modem** -- Modem type, URL, credentials, ISP name
 2. **General** -- Poll interval, history retention, timezone, language, admin password
-3. **Integrations** -- Speedtest Tracker, BQM, Smokeping, MQTT (collapsible sections)
-4. **Appearance** -- Theme (dark/light), gaming quality index toggle, BNetzA integration toggle
+3. **Notifications** -- Webhook, ntfy, Discord, Gotify, severity filtering
+4. **Smart Capture** -- Trigger events, guardrails, execution history ([details](Features-Smart-Capture))
+5. **Appearance** -- Theme (dark/light), gaming quality index toggle, BNetzA integration toggle
+6. **Security** -- Admin password, session settings
+7. **Extensions** -- Module management
 
-Optional sections (Speedtest, BQM, Smokeping, MQTT) are collapsed by default. Click to expand.
+Integration tabs (Backup & Restore, BNetzA File Watcher, Connection Monitor, MQTT Broker, Speedtest Tracker, BQM Graphs, Weather) appear below the main sections.
 
 ## Security
 

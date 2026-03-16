@@ -26,6 +26,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[Before/After Comparison](Features-Before-After-Comparison)** -- Side-by-side period comparison with presets, deltas, and health distribution
 - **[Channel Timeline & Compare](Features-Channel-Timeline)** -- Per-channel history and multi-channel overlay with URL-persistent state
 - **[Event Log](Features-Event-Log)** -- Automatic anomaly detection (power drift, SNR drops, error spikes)
+- **[Smart Capture](Features-Smart-Capture)** -- Auto-triggers speedtests on signal degradation events
 - **[Gaming Quality Index](Features-Gaming-Quality)** -- A-F grade for gaming readiness
 - **[Modulation Performance](Features-Modulation-Performance)** -- Per-protocol-group health index with intraday channel drill-down
 - **[Cable Segment Utilization](Features-Segment-Utilization)** -- FRITZ!Box cable segment load monitoring with correlation integration

@@ -22,6 +22,7 @@
 - [Before/After Comparison](Features-Before-After-Comparison)
 - [Channel Timeline & Compare](Features-Channel-Timeline)
 - [Event Log](Features-Event-Log)
+- [Smart Capture](Features-Smart-Capture)
 - [Gaming Quality Index](Features-Gaming-Quality)
 - [Modulation Performance](Features-Modulation-Performance)
 - [Cable Segment Utilization](Features-Segment-Utilization)

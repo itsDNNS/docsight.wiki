@@ -43,6 +43,10 @@ This keeps the speedtest view fast even with thousands of results.
 
 Speedtest results appear in the [Correlation Analysis](Features-Correlation-Analysis) timeline. For each speed test, DOCSight finds the closest modem snapshot (within 2 hours) and shows the signal health at the time of the test. This makes it easy to prove that a speed drop coincided with signal degradation.
 
+## Smart Capture
+
+Speedtests can be triggered automatically when DOCSight detects signal degradation. Smart Capture monitors for events like modulation downgrades or SNR drops and fires a speedtest at the exact moment the problem occurs. See [Smart Capture](Features-Smart-Capture) for configuration and details.
+
 ## Setup
 
 See [Speedtest Tracker Setup](Speedtest-Tracker-Setup) for connection instructions (URL and API token).

@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-03-13.1**
+> Documentation current as of **v2026-03-16.1**
 
 This is the development roadmap for DOCSight. Items marked as complete are already released.
 
@@ -124,6 +124,16 @@ Released in v2026-03-10.1
 ---
 
 Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!
+
+## Smart Capture
+
+Released in v2026-03-16.1
+
+- Event-driven speedtest triggers with modulation, SNR, error spike, and health change detection ([#234](https://github.com/itsDNNS/docsight/issues/234))
+- Configurable guardrails: global cooldown, per-trigger cooldown, max actions per hour, flapping detection
+- Execution history with status tracking (pending, fired, completed, suppressed, expired)
+- Correlation timeline integration for Smart Capture entries
+- Follow-up: Per-trigger sub-settings and Connection Monitor packet loss trigger ([#245](https://github.com/itsDNNS/docsight/issues/245))
 
 ## Connection Monitor
 
