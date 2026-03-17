@@ -43,6 +43,7 @@
 - [ThinkBroadband BQM](Features-BQM)
 - [Smokeping](Features-Smokeping)
 - [Weather](Features-Weather)
+- [Netzbremse (Peering)](Netzbremse-Sidecar)
 - [Home Assistant (MQTT)](Home-Assistant)
 - [Prometheus Metrics](Prometheus-Metrics)
 

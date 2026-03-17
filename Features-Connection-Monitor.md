@@ -147,6 +147,60 @@ TCP connect probe to port 443. Works everywhere without special permissions. Sli
 
 Tries ICMP first. If unavailable (no `NET_RAW`), falls back to TCP automatically. The detail view shows a badge indicating which mode is active.
 
+## Traceroute
+
+When problems are detected, DOCSight can capture the full network path (hop-by-hop) to show exactly where packets are being lost or delayed. This turns "my internet is slow" into "the bottleneck is at hop 5, my ISP's peering point."
+
+### How It Works
+
+Traceroute runs automatically when the Connection Monitor detects an outage or significant packet loss. It sends ICMP packets with incrementing TTL values to map every router between you and the target. Each hop reports its IP, hostname (via reverse DNS), latency, and how many of 3 probes responded.
+
+A dedicated setuid helper binary (`docsight-traceroute-helper`) handles the raw socket operations with immediate privilege dropping after socket creation.
+
+### Automatic Triggers
+
+| Event | Traceroute triggered |
+|---|---|
+| **Target unreachable** (outage) | Yes |
+| **Packet loss warning** | Yes |
+| **Stable connection** | No |
+
+A 5-minute cooldown per target prevents excessive traces during flapping connections. If your connection is stable, no automatic traces are generated.
+
+### Manual Traceroute
+
+Click the **Run Traceroute** button in the Connection Monitor detail view to trigger an immediate trace to the selected target. The result appears inline with the full hop list.
+
+### Trace History
+
+Below the Run Traceroute button, a history table shows all past traces for the selected target:
+
+| Column | Description |
+|---|---|
+| **Timestamp** | When the trace was captured |
+| **Hops** | Number of hops to the target |
+| **Fingerprint** | First 12 characters of the route's SHA256 hash |
+| **Reached** | Whether the target was reached |
+| **Trigger** | What caused the trace (manual, outage, packet loss) |
+
+Click any row to expand the full hop list with per-hop details: IP address, hostname, latency, and how many of the 3 probes responded.
+
+### Route Fingerprint
+
+Each trace generates a SHA256 hash of the hop IP sequence. When the fingerprint changes between traces, the network path has changed -- useful for detecting ISP routing changes or failovers.
+
+### Partial Results
+
+If a trace times out (30-second hard cap), DOCSight returns whatever hops were collected up to that point. The trace is marked as "target not reached" with the partial hop list.
+
+### Traceroute API Endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| POST | `/api/connection-monitor/traceroute/<target_id>` | Run manual traceroute (synchronous, returns result) |
+| GET | `/api/connection-monitor/traces/<target_id>` | List traces (supports `start`, `end`, `limit`) |
+| GET | `/api/connection-monitor/trace/<trace_id>` | Single trace with all hops |
+
 ## Events
 
 The Connection Monitor generates events that appear in the Event Log:
@@ -214,6 +268,9 @@ Connection Monitor data (`connection_monitor.db`) is automatically included in D
 | GET | `/api/connection-monitor/outages/<id>` | Derived outages (supports `start`, `end`, `threshold`) |
 | GET | `/api/connection-monitor/export/<id>` | CSV export (supports `start`, `end`, `resolution`) |
 | GET | `/api/connection-monitor/capability` | Current probe method and reason |
+| POST | `/api/connection-monitor/traceroute/<id>` | Run manual traceroute (synchronous) |
+| GET | `/api/connection-monitor/traces/<id>` | List traces for a target |
+| GET | `/api/connection-monitor/trace/<id>` | Single trace with hops |
 | GET | `/api/connection-monitor/pinned-days` | List all pinned days with UTC epoch ranges |
 | POST | `/api/connection-monitor/pinned-days` | Pin a day (`date` or `timestamp`, optional `label`) |
 | DELETE | `/api/connection-monitor/pinned-days/<date>` | Unpin a day |
