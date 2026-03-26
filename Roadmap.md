@@ -112,7 +112,7 @@ Released in v2026-03-10.1
 
 Released in v2026-03-16
 
-- ✅ **CSV data collection** -- Daily automated CSV Yesterday fetch from ThinkBroadband with randomised timing after 00:30 ([#136](https://github.com/itsDNNS/docsight/issues/136))
+- ✅ **CSV data collection** -- Daily automated CSV Yesterday fetch from ThinkBroadband with up to 2 hours of random spread after the configured collect time (min 00:30) ([#136](https://github.com/itsDNNS/docsight/issues/136))
 - ✅ **Native uPlot charts** -- Interactive latency band (min/max) and proportional packet loss markers, replacing static PNG images
 - ✅ **Today/Yesterday/7d/30d quick-range** -- Quick navigation with PNG fallback for historical dates
 - ✅ **Authenticated collector** -- Share URL extraction with encrypted credentials via ConfigManager
@@ -152,23 +152,6 @@ Released in v2026-03-26
 - ✅ **Dependabot** -- Weekly automated updates for pip, GitHub Actions, and Docker
 - ✅ **Python 3.13** -- Runtime upgraded from Python 3.12 to 3.13 ([#296](https://github.com/itsDNNS/docsight/pull/296))
 
-## Planned
-
-### Signal Intelligence
-- Adaptive Polling -- Automatically increase poll frequency when errors spike
-- Upstream Channel Count Monitoring -- Alert when upstream channels drop
-- Ingress/Return Path Scoring -- Composite score for return path interference detection
-
-### Dashboard
-- Network Uptime Calendar -- Month-view heatmap of daily quality
-
-### Modem Drivers
-- SNMP-based generic driver
-
----
-
-Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!
-
 ## Smart Capture
 
 Released in v2026-03-16.1
@@ -187,3 +170,20 @@ Released in v2026-03-11.1
 - ✅ **Phase 2: Traceroute burst capture** -- On-demand and event-triggered traceroute with hop-level evidence via dedicated setuid C helper ([#196](https://github.com/itsDNNS/docsight/issues/196))
 - ~~Phase 3: Remote probe / lightweight agent~~ -- Closed. Not planned. ([#197](https://github.com/itsDNNS/docsight/issues/197))
 - ✅ **Sample aggregation** -- Tiered retention with minute/hour averages for long-term trends, 30d/90d views ([#198](https://github.com/itsDNNS/docsight/issues/198))
+
+## Planned
+
+### Signal Intelligence
+- Adaptive Polling -- Automatically increase poll frequency when errors spike
+- Upstream Channel Count Monitoring -- Alert when upstream channels drop
+- Ingress/Return Path Scoring -- Composite score for return path interference detection
+
+### Dashboard
+- Network Uptime Calendar -- Month-view heatmap of daily quality
+
+### Modem Drivers
+- SNMP-based generic driver
+
+---
+
+Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!
