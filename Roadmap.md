@@ -1,6 +1,6 @@
 # Roadmap
 
-> Documentation current as of **v2026-03-16.1**
+> Documentation current as of **v2026-03-26**
 
 This is the development roadmap for DOCSight. Items marked as complete are already released.
 
@@ -108,6 +108,50 @@ Released in v2026-03-10.1
 - Complaint Evidence Integration -- Send the active comparison directly into the complaint letter and technical PDF export
 - Mobile-Friendly Comparison Layout -- Responsive controls and tables that remain usable on narrow screens
 
+## BQM Native Charts
+
+Released in v2026-03-16
+
+- ✅ **CSV data collection** -- Daily automated CSV Yesterday fetch from ThinkBroadband with randomised timing after 00:30 ([#136](https://github.com/itsDNNS/docsight/issues/136))
+- ✅ **Native uPlot charts** -- Interactive latency band (min/max) and proportional packet loss markers, replacing static PNG images
+- ✅ **Today/Yesterday/7d/30d quick-range** -- Quick navigation with PNG fallback for historical dates
+- ✅ **Authenticated collector** -- Share URL extraction with encrypted credentials via ConfigManager
+
+## Modem Restart Detection
+
+Released in v2026-03-17
+
+- ✅ **Error counter reset detection** -- Detects modem restarts by monitoring error counter resets across collection cycles ([#60](https://github.com/itsDNNS/docsight/issues/60))
+- ✅ **Event log integration** -- Restart events surfaced in the event log with i18n labels
+
+## CGM4981COM Driver
+
+Released in v2026-03-24
+
+- ✅ **Technicolor CGM4981COM** -- Cox Panoramic Gateway PM8/XB8, community-contributed by @coltonfitzgerald ([#254](https://github.com/itsDNNS/docsight/issues/254))
+
+## Quality & Polish Pass
+
+Released in v2026-03-16 through v2026-03-24
+
+- ✅ **Comprehensive frontend quality audit** -- Accessibility (focus-visible, aria-pressed, keyboard handlers), CSS token consistency, contrast fixes for light mode across all views
+- ✅ **Speedtest trigger button** -- Manual speedtest trigger from the Speedtest page ([#255](https://github.com/itsDNNS/docsight/issues/255))
+- ✅ **System font toggle** -- Settings > Appearance toggle to switch from Outfit to OS default font ([#287](https://github.com/itsDNNS/docsight/issues/287))
+- ✅ **Sagemcom session recovery** -- Fixed login crash and session recovery after manual modem login
+- ✅ **Modem URL fix** -- Settings page no longer silently reverts user-configured modem URLs ([#288](https://github.com/itsDNNS/docsight/issues/288))
+- ✅ **Report i18n** -- Recursive template string extraction and restored accents ([#256](https://github.com/itsDNNS/docsight/issues/256))
+
+## Supply Chain Hardening
+
+Released in v2026-03-26
+
+- ✅ **Dependency pinning** -- All Python dependencies pinned to exact versions with cryptographic hashes via pip-compile ([#294](https://github.com/itsDNNS/docsight/pull/294))
+- ✅ **Docker image pinning** -- Base image pinned to SHA256 manifest digest
+- ✅ **GitHub Actions pinning** -- All CI actions pinned to commit SHAs
+- ✅ **Automated vulnerability audit** -- pip-audit runs on every push/PR via pypa/gh-action-pip-audit
+- ✅ **Dependabot** -- Weekly automated updates for pip, GitHub Actions, and Docker
+- ✅ **Python 3.13** -- Runtime upgraded from Python 3.12 to 3.13 ([#296](https://github.com/itsDNNS/docsight/pull/296))
+
 ## Planned
 
 ### Signal Intelligence
@@ -140,6 +184,6 @@ Released in v2026-03-16.1
 Released in v2026-03-11.1
 
 - ✅ **Phase 1: Continuous target monitoring** -- Always-on latency probing with ICMP/TCP, per-target stats, PingPlotter-style charts, outage log, CSV export ([#194](https://github.com/itsDNNS/docsight/issues/194))
-- ⬜ **Phase 2: Traceroute burst capture** -- On-demand and event-triggered traceroute with hop-level evidence ([#196](https://github.com/itsDNNS/docsight/issues/196))
-- ⬜ **Phase 3: Remote probe / lightweight agent** -- Optional measurement from LAN hosts via sidecar container or agent ([#197](https://github.com/itsDNNS/docsight/issues/197))
+- ✅ **Phase 2: Traceroute burst capture** -- On-demand and event-triggered traceroute with hop-level evidence via dedicated setuid C helper ([#196](https://github.com/itsDNNS/docsight/issues/196))
+- ~~Phase 3: Remote probe / lightweight agent~~ -- Closed. Not planned. ([#197](https://github.com/itsDNNS/docsight/issues/197))
 - ✅ **Sample aggregation** -- Tiered retention with minute/hour averages for long-term trends, 30d/90d views ([#198](https://github.com/itsDNNS/docsight/issues/198))

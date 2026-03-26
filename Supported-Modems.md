@@ -1,6 +1,6 @@
 # Supported Modems
 
-DOCSight supports 15 cable modem models through dedicated drivers. Each driver handles the modem's specific authentication protocol and data format.
+DOCSight supports 16 cable modem models through dedicated drivers. Each driver handles the modem's specific authentication protocol and data format.
 
 ## Driver Overview
 
@@ -20,6 +20,7 @@ DOCSight supports 15 cable modem models through dedicated drivers. Each driver h
 | [Arris SB6190](Modem-Arris-SB6190) | `sb6190` | 3.0 | Base64 CGI + CSRF nonce | Yes | [Legacy TLS cert](Modem-Arris-SB6190#https-with-legacy-tls-certificate) |
 | [Hitron CODA-56](Modem-Hitron-CODA-56) | `hitron` | 3.1 | None | No | [Clean JSON API](Modem-Hitron-CODA-56#clean-json-api) |
 | [Sagemcom F@st 3896](Sagemcom-F@st-3896) | `sagemcom` | 3.1 | SHA-512 (XMO JSON-RPC) | No | [OFDMA power reporting](Sagemcom-F@st-3896#ofdma-upstream-power-reporting) |
+| Technicolor CGM4981COM | `cgm4981` | 3.1 | Session cookie | Yes | Cox Panoramic Gateway PM8/XB8 |
 | Generic (No DOCSIS) | `generic` | - | None | No | Placeholder for standalone features |
 
 ## Data Fetch Methods
@@ -28,7 +29,7 @@ Modems expose DOCSIS data in various formats. The driver handles all parsing.
 
 | Method | Modems |
 |---|---|
-| JSON APIs | Ultra Hub 7, Vodafone Station (CGA), SURFboard, Hitron, Sagemcom |
+| JSON APIs | Ultra Hub 7, Vodafone Station (CGA), SURFboard, Hitron, Sagemcom, CGM4981COM |
 | HTML table scraping | TC4400, CM3500B, CM8200A, SB6141, SB6190 |
 | XML APIs | CH7465 (both variants) |
 | JavaScript variable extraction | CM3000 |
