@@ -10,12 +10,17 @@ Third-party applications built by the community that integrate with DOCSight. Th
 
 A native iOS and iPadOS companion app that connects to your DOCSight instance and provides a mobile-optimized view of your DOCSIS metrics. Built by [@neofabrics](https://github.com/neofabrics).
 
-- Covers most DOCSight API features (dashboard, channels, trends, speedtest, BQM, Smokeping, gaming score, events, journal)
-- Native home screen widgets
+- Covers most DOCSight API features (dashboard, channels, trends, speedtest, BQM, Smokeping, gaming score, events, journal, snapshots, connection monitor, traceroute, modulation, segment utilization)
+- Native Apple Watch companion app with signal health, speedtest, and monitor views
+- Dynamic Island and Live Activity support for real-time signal degradation alerts
+- Background notifications with severity filtering
+- Insights tab with on-device statistical analysis (prime-time degradation, temperature correlation, error trends)
+- Channel comparison, ISP complaint generation, and snapshot heatmaps
 - English and German localization
-- Optimized layouts for iPhone and iPad
+- Optimized layouts for iPhone, iPad, and Mac (Catalyst)
 
-**TestFlight:** https://testflight.apple.com/join/5FXpNb6X
+**App Store:** https://apps.apple.com/us/app/docsios/id6759523137
+**TestFlight (beta builds):** https://testflight.apple.com/join/5FXpNb6X
 **Issues & Feature Requests:** https://github.com/neofabrics/DOCSIOS
 **Discussion:** [#100](https://github.com/itsDNNS/docsight/discussions/100)
 
