@@ -36,6 +36,31 @@ pip install -r requirements.txt
 
 ---
 
+## Step 2b: Compile Native Helpers (optional)
+
+DOCSight ships two small C programs for ICMP-based features (traceroute, connection monitoring). In Docker these are compiled and installed automatically. For bare-metal installs you need to build them yourself.
+
+**Prerequisites:** `gcc` (usually already installed on most Linux systems)
+
+```bash
+# Install build dependencies if needed (Debian/Ubuntu)
+sudo apt install gcc
+
+# Compile the helpers
+sudo gcc -O2 -Wall -o /usr/local/bin/docsight-icmp-helper tools/icmp_probe_helper.c
+sudo gcc -O2 -Wall -o /usr/local/bin/docsight-traceroute-helper tools/traceroute_helper.c
+
+# Set ownership and setuid bit (required for raw socket access)
+sudo chown root:root /usr/local/bin/docsight-icmp-helper /usr/local/bin/docsight-traceroute-helper
+sudo chmod 4755 /usr/local/bin/docsight-icmp-helper /usr/local/bin/docsight-traceroute-helper
+```
+
+> **Why setuid?** ICMP raw sockets require elevated privileges. The setuid bit allows DOCSight to run these specific binaries with the necessary permissions while the main process runs as a normal user.
+
+> **Skip this step?** DOCSight works fine without these binaries. Traceroute and ICMP probe features will be unavailable, but everything else (modem polling, speedtest, dashboard, etc.) works normally.
+
+---
+
 ## Step 3: Set Up a Data Directory
 
 DOCSight stores its configuration and database in a data directory. By default it uses `/data`, but you can point it anywhere:
@@ -123,6 +148,7 @@ sudo systemctl restart docsight   # if running as a service
 | Port 8765 already in use | Change the web port in the setup wizard, or set a different port before first start by editing `~/docsight-data/config.json` |
 | Cannot reach modem | Ensure DOCSight runs on the same network as the modem; check firewall rules |
 | `PermissionError` on data dir | Make sure the user running DOCSight has read/write access to `DATA_DIR` |
+| `Traceroute helper not found` | Compile and install the native helpers, see [Step 2b](#step-2b-compile-native-helpers-optional) |
 
 ---
 
