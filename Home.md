@@ -4,7 +4,9 @@
   <img src="https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/docsight-logo-v2.svg" alt="DOCSight" width="128">
 </p>
 
-DOCSight monitors your DOCSIS cable connection around the clock, detects problems before you notice them, and helps you build evidence when your ISP falls short. The mobile-first PWA interface with themeable design works on any device -- install it to your home screen for instant access, even offline.
+DOCSight monitors your DOCSIS cable connection around the clock, detects problems before you notice them, and helps you build evidence when your ISP falls short. It is a self-hosted evidence system first, not just another dashboard, with live diagnostics, long-term trends, incident documentation, and complaint-ready workflows.
+
+**Self-hosted** • **Demo mode** • **Complaint-ready exports** • **16 modem families** • **Home Assistant + MQTT** • **MIT licensed**
 
 ## Getting Started
 
@@ -14,6 +16,7 @@ DOCSight monitors your DOCSIS cable connection around the clock, detects problem
 | **Need step-by-step for your platform** | [Installation](Installation) -- Docker, Synology, Unraid, Podman, Portainer |
 | **No Docker / bare metal** | [Running without Docker](Running-without-Docker) |
 | **Want to try it first** | `docker run -d -p 8765:8765 -e DEMO_MODE=true ghcr.io/itsdnns/docsight:latest` |
+| **Want the latest packaged version** | [Releases](https://github.com/itsDNNS/docsight/releases) |
 
 After setup: [Configuration](Configuration) for fine-tuning, integrations, and admin password.
 
