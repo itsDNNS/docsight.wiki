@@ -81,8 +81,23 @@ Your modem not listed? See [Requesting Modem Support](Requesting-Modem-Support).
 
 **"I game and want to know if my connection is stable"** -- Check the [Gaming Quality Index](Features-Gaming-Quality) and [Signal Trends](Features-Signal-Trends) for jitter and latency patterns.
 
-## Community
+**"I want to see real DOCSight setups before I deploy"** -- Start with [Show and tell](https://github.com/itsDNNS/docsight/discussions/categories/show-and-tell) and the thread [Share your DOCSight setup and what it helped you prove](https://github.com/itsDNNS/docsight/discussions/343).
 
+## Community and Support
+
+| Need | Best place |
+|---|---|
+| Setup help and troubleshooting | [GitHub Discussions: Q&A](https://github.com/itsDNNS/docsight/discussions/categories/q-a) |
+| Feature ideas and roadmap feedback | [GitHub Discussions: Ideas](https://github.com/itsDNNS/docsight/discussions/categories/ideas) |
+| Share your setup, exports, or evidence workflow | [GitHub Discussions: Show and tell](https://github.com/itsDNNS/docsight/discussions/categories/show-and-tell) |
+| Confirmed bugs and regressions | [Bug report issue form](https://github.com/itsDNNS/docsight/issues/new?template=bug_report.yml) |
+| New modem support requests | [Modem support request form](https://github.com/itsDNNS/docsight/issues/new?template=modem_support.yml) |
+| Security vulnerabilities | [Private security advisory](https://github.com/itsDNNS/docsight/security/advisories/new) |
+
+Useful starting points:
+
+- **[Where to ask what in DOCSight](https://github.com/itsDNNS/docsight/discussions/342)** -- Maintainer routing guide for support, ideas, bug reports, and security
+- **[Share your DOCSight setup and what it helped you prove](https://github.com/itsDNNS/docsight/discussions/343)** -- Real-world setups, dashboards, exports, and evidence workflows
 - **[Community Apps](Community-Apps)** -- Third-party apps built on DOCSight (DOCSIOS for iOS/iPadOS)
 
 ## Reference & Development
