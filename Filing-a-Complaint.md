@@ -4,15 +4,18 @@
 
 This guide helps you file an effective complaint with your ISP when experiencing connection issues. DOCSight provides the technical evidence, this page tells you where to send it.
 
-## Step 1: Generate Your Complaint
+## Step 1: Build the Evidence Package
 
 Use DOCSight's **File Complaint** feature:
 
 1. Navigate to **Documentation** → **File Complaint**
-2. Review the pre-filled letter with your data
-3. If you already ran a **Before/After Comparison**, enable it in the complaint dialog to attach the active comparison period, deltas, and health distribution
-4. Download the **Technical Report PDF** (contains all evidence)
-5. Optionally attach screenshots from DOCSight
+2. Choose the evidence period you want to cover
+3. Review the evidence preview before generating anything
+4. Check the quality checklist for the data DOCSight can include, such as signal history, events, speed tests, BQM graphs, BNetzA measurements, journal entries, and incident context
+5. If you already ran a **Before/After Comparison**, enable it in the complaint dialog to attach the active comparison period, deltas, and health distribution
+6. Click **Build evidence package**
+7. Copy the generated letter text for your ISP ticket or download the PDF package
+8. Optionally attach screenshots from DOCSight when your ISP portal accepts extra images
 
 You can also open the complaint flow directly from the **Before/After Comparison** view via **Use in Complaint Letter** when you want to highlight degradation between two periods.
 

@@ -51,6 +51,8 @@ Speedtests can be triggered automatically when DOCSight detects signal degradati
 
 See [Speedtest Tracker Setup](Speedtest-Tracker-Setup) for connection instructions (URL and API token).
 
+DOCSight also includes a guided setup dialog for Speedtest Tracker. It explains the required URL/token, offers a copyable configuration hint, links directly to the Speedtest module settings panel, and points you to the real Settings test path. The setup dialog uses neutral validation guidance; it does not show a success state until the configured connection has been tested in Settings.
+
 ## Booked Speed Configuration
 
 To enable color coding, tell DOCSight your contracted speeds:

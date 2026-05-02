@@ -16,6 +16,8 @@ Smokeping continuously pings configured network targets and visualizes the resul
 
 Target names must match the hierarchy in your Smokeping configuration. For example, a target at `Global > Google` becomes `Global.Google`.
 
+The guided setup dialog links directly to the Smokeping module settings panel and explains the base URL, target naming, and validation path. DOCSight shows the graphs after the settings are saved and refreshed, if the configured Smokeping instance is reachable.
+
 ### Configuration
 
 Smokeping is disabled by default on new installs. Enable the module in Settings, then configure the Smokeping base URL and target list there. The current release stores these as module configuration values in `config.json`; `SMOKEPING_URL` and `SMOKEPING_TARGETS` are not environment variables.

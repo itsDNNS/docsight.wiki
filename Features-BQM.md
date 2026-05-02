@@ -18,6 +18,23 @@ ThinkBroadband's Broadband Quality Monitor is an external service that measures 
 
 With CSV URLs, DOCSight stores parsed latency and packet-loss rows. With PNG URLs, DOCSight fetches the graph daily and stores it for historical browsing.
 
+## Guided Setup in DOCSight
+
+The BQM setup dialog explains what the integration adds, what DOCSight needs, and how to validate the configuration. Use the Settings link in the dialog to jump to the BQM module panel, paste your share URL there, then use the real Settings validation path. The setup dialog itself does not claim success before DOCSight has checked the configured URL.
+
+## Importing Existing BQM Images
+
+If you already have saved BQM graph images, use the BQM import dialog to add them to DOCSight:
+
+1. Open **BQM Graphs**
+2. Click **Import**
+3. Drag in PNG/JPEG images or use **Browse BQM images**
+4. Review the preview table before importing
+5. Fill in any missing dates detected from filenames
+6. Import only when the inline validation state says the images are ready
+
+Unsupported file types and missing dates stay visible inside the modal. The import action remains disabled until every selected image has a usable date.
+
 ## Calendar View
 
 The BQM view shows a **month calendar grid** for navigating archived graphs:

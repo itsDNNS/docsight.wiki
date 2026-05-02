@@ -131,7 +131,7 @@ The settings page is organized into sections:
 6. **Security** -- Admin password, session settings
 7. **Extensions** -- Module management
 
-Integration tabs (Backup & Restore, BNetzA File Watcher, Connection Monitor, MQTT Broker, Speedtest Tracker, BQM Graphs, Weather) appear below the main sections.
+Integration tabs (Backup & Restore, BNetzA File Watcher, Connection Monitor, MQTT Broker, Speedtest Tracker, BQM Graphs, Smokeping, Weather) appear below the main sections. Guided setup dialogs for Speedtest, BQM, and Smokeping link to the matching module panels and use the Settings validation path instead of claiming success inside the setup dialog.
 
 ## Security
 

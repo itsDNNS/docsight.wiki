@@ -77,7 +77,7 @@ Always inspect the endpoint-specific response shape below.
 | GET | `/api/channel-history?channel_id=<id>&direction=ds\|us&days=7` | Yes | Time series for a single channel |
 | GET | `/api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Yes | Overlay history for up to 64 channels |
 | GET | `/api/correlation?hours=24&sources=modem,speedtest,events,bnetz` | Yes | Unified cross-source correlation timeline |
-| GET | `/api/export?mode=full\|update` | Yes | LLM-oriented markdown export of current state and context |
+| GET | `/api/export?mode=full\|update` | Yes | AI/LLM-oriented markdown export of current state and context. Browser UI handles preview, scope notes, and local redaction before copy/download |
 
 ## Before/After Comparison
 
@@ -151,8 +151,8 @@ Each period includes:
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| POST | `/api/journal/import/preview` | Yes | Upload Excel/CSV and preview parsed rows |
-| POST | `/api/journal/import/confirm` | Yes | Confirm import of selected rows |
+| POST | `/api/journal/import/preview` | Yes | Upload Excel/CSV and preview parsed rows, including skipped rows and validation metadata |
+| POST | `/api/journal/import/confirm` | Yes | Confirm import of selected rows that are ready to import |
 | DELETE | `/api/journal/batch` | Yes | Batch delete journal entries |
 | POST | `/api/journal/unassign` | Yes | Remove incident assignments from entries |
 
@@ -173,7 +173,7 @@ Each period includes:
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/report?days=7` | Yes | Generate a PDF report for the selected rolling period |
+| GET | `/api/report?days=7` | Yes | Generate a PDF evidence package for the selected rolling period |
 | GET | `/api/complaint?days=7` | Yes | Generate ISP complaint letter text |
 
 ### Comparison-Aware Report Parameters
@@ -222,7 +222,7 @@ Both `/api/report` and `/api/complaint` can include active before/after comparis
 | GET | `/api/bqm/data/range` | Yes | Parsed BQM CSV data for a date range |
 | GET | `/api/bqm/data/dates` | Yes | Dates with parsed BQM CSV data |
 | POST | `/api/bqm/import-csv` | Yes | Import BQM CSV data |
-| POST | `/api/bqm/import` | Yes | Bulk-import BQM images |
+| POST | `/api/bqm/import` | Yes | Bulk-import dated BQM PNG/JPEG images after UI preview/validation |
 | DELETE | `/api/bqm/images` | Yes | Delete one, many, or all BQM images |
 
 ### BQM Delete Modes

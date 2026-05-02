@@ -8,7 +8,7 @@ A built-in log to document ISP issues over time. Replaces spreadsheet-based trac
 
 - **Incident groups** to organize entries under named containers (e.g., "Upstream Noise 2024")
 - **Export** entries as CSV, JSON, or Markdown
-- **Import** existing documentation from Excel (.xlsx) or CSV files
+- **Import** existing documentation from Excel (.xlsx) or CSV files with a preview and inline validation
 - **Auto-detect icons** based on entry keywords (phone, outage, technician, ...)
 - **Customizable icons** via icon picker in the edit modal
 - **Full-text search** with result highlighting
@@ -23,12 +23,12 @@ A built-in log to document ISP issues over time. Replaces spreadsheet-based trac
 2. Click **New Entry**
 3. Fill in:
    - **Date**: When the issue occurred
-   - **Title**: Brief description (e.g., "Complete outage during prime time")
-   - **Description**: Detailed account of what happened
+   - **Title**: Brief description, for example "Complete outage during prime time"
+   - **Description**: What happened, what you observed, and what evidence belongs with it
    - **Icon**: Auto-detected from title keywords, or pick manually
    - **Incident**: Optionally assign to an incident group (see below)
 4. Save the entry
-5. Optionally attach screenshots or files (up to 10 attachments per entry, max 10 MB each)
+5. Attach screenshots or files after the entry exists. Attachments can include modem screenshots, BQM images, Speedtest results, SmokePing charts, support letters, timestamps, symptoms, and ISP references.
 
 ## Icon Auto-Detection
 
@@ -67,11 +67,14 @@ If you already have incident records in a spreadsheet, you can import them direc
 ### How It Works
 
 1. Click **Import** in the journal header
-2. Drag & drop your file or click to browse (max 5 MB)
+2. Drag and drop your file or use **Browse CSV or Excel file** (max 5 MB)
 3. DOCSight auto-detects which columns contain the date, title, and description
-4. Review the preview table -- deselect any rows you don't want
-5. Duplicates (same date + title) are automatically marked and deselected
-6. Click **Import Selected** to confirm
+4. Review the preview table before importing anything
+5. Check the inline validation state for parsed rows, skipped rows, duplicates, and rows with missing dates
+6. Deselect rows you do not want
+7. Click **Import Selected** to confirm
+
+Rows without a valid date remain visible in the preview, but they are not importable until fixed. If you select only rows that are skipped or missing required data, DOCSight keeps the import button disabled and shows that no valid rows are selected.
 
 ### Auto-Detection Details
 
@@ -95,10 +98,7 @@ When sorted by date (default), entries are grouped under sticky month/year heade
 
 ## Batch Delete
 
-Click **Delete All** to remove all entries at once. This requires double confirmation:
-
-1. A confirmation dialog showing the number of entries
-2. Typing the word `DELETE` in a prompt
+Click **Delete All** to remove all entries at once. DOCSight uses styled confirmation dialogs for destructive actions, including the extra typed confirmation for deleting everything.
 
 This action is irreversible and also removes all attachments.
 
