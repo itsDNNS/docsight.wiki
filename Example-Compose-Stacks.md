@@ -20,6 +20,8 @@ services:
       - "8765:8765"
     volumes:
       - docsight_data:/data
+    cap_add:
+      - NET_RAW
     environment:
       - TZ=Europe/Berlin
 
@@ -43,6 +45,8 @@ services:
       - "8765:8765"
     volumes:
       - docsight_data:/data
+    cap_add:
+      - NET_RAW
     environment:
       - TZ=Europe/Berlin
       - SPEEDTEST_TRACKER_URL=http://speedtest:80
@@ -128,6 +132,8 @@ services:
       - "8765:8765"
     volumes:
       - docsight_data:/data
+    cap_add:
+      - NET_RAW
     environment:
       - TZ=Europe/Berlin
       - MQTT_HOST=mosquitto

@@ -114,6 +114,9 @@ If your router uses a different subnet (e.g., `10.0.0.0/24`) than the modem's ma
 | **Hitron CODA-56** | ⚠️ Untested | No auth, usually at 192.168.100.1 |
 | **Compal CH7465 (Connect Box)** | ⚠️ Untested | Usually at 192.168.100.1 |
 | **Netgear CM3000** | ⚠️ Untested | Usually at 192.168.100.1 |
+| **Arris CM3500B** | ⚠️ Untested | HTTPS with self-signed certificate, usually at 192.168.100.1 |
+| **Arris SB6190** | ⚠️ Untested | Legacy TLS certificate, usually at 192.168.100.1 |
+| **Technicolor CGM4981COM** | ⚠️ Firmware-dependent | Gateway-style device, management address may vary in bridge mode |
 
 **Legend:**
 - ✅ Tested and confirmed working

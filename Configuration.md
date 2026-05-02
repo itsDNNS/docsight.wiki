@@ -40,12 +40,15 @@ Copy `.env.example` to `.env` and edit:
 | `hitron` | Hitron CODA-56 | `http://192.168.100.1` | No auth required |
 | `sagemcom` | Sagemcom F@st 3896 | `http://192.168.100.1` | Username + password |
 | `sb6141` | Arris/Motorola SB6141 | `http://192.168.100.1` | No auth required |
+| `sb6190` | Arris SB6190 | `https://192.168.100.1` | Username + password |
+| `cgm4981` | Technicolor CGM4981COM / Cox Panoramic Gateway PM8 / XB8 | `http://192.168.0.1` | Username + password |
 | `generic` | Generic Router (no DOCSIS) | -- | No auth required |
 
 | `MODEM_URL` | `http://192.168.178.1` | Modem URL |
 | `MODEM_USER` | | Modem username |
 | `MODEM_PASSWORD` | | Modem password |
-| `ISP_NAME` | | Your ISP name (used in complaint letters and reports) |
+
+`ISP_NAME` is stored through the setup wizard or Settings in `config.json`; it is not an environment variable in the current release.
 
 ### General
 
@@ -53,12 +56,8 @@ Copy `.env.example` to `.env` and edit:
 |---|---|---|
 | `POLL_INTERVAL` | `900` | Polling interval in seconds (60--14400) |
 | `HISTORY_DAYS` | `0` | Snapshot retention in days (0 = unlimited) |
-| `SNAPSHOT_TIME` | `06:00` | Daily snapshot time (HH:MM, used for trend aggregation) |
-| `TIMEZONE` | | IANA timezone (e.g. `Europe/Berlin`). Overrides the container `TZ` variable. Configurable via UI. |
-| `WEB_PORT` | `8765` | Web UI port |
+| `WEB_PORT` | `8765` | Internal web UI port. For Docker, usually leave this at `8765` and change the host-side port mapping, for example `9876:8765`. |
 | `ADMIN_PASSWORD` | | Web UI password protection (hashed with scrypt, optional) |
-| `LANGUAGE` | `en` | UI language (`en`, `de`, `fr`, `es`) |
-| `THEME` | `dark` | UI theme (`dark` or `light`) |
 | `LOG_LEVEL` | `INFO` | Logging verbosity (`DEBUG`, `INFO`, `WARNING`, `ERROR`) |
 | `DOCSIGHT_AUDIT_JSON` | | Set to `1` to emit audit log entries as structured JSON instead of plain text |
 | `DEMO_MODE` | `false` | Enable demo mode with synthetic data (no real modem needed) |
@@ -84,9 +83,7 @@ Copy `.env.example` to `.env` and edit:
 | `SPEEDTEST_TRACKER_TOKEN` | | Speedtest Tracker API token (optional) |
 | `BOOKED_DOWNLOAD` | `0` | Your booked download speed in Mbit/s (for speedtest color coding) |
 | `BOOKED_UPLOAD` | `0` | Your booked upload speed in Mbit/s (for speedtest color coding) |
-| `BQM_URL` | | ThinkBroadband BQM share URL (.png, optional) |
-| `SMOKEPING_URL` | | Smokeping base URL (optional) |
-| `SMOKEPING_TARGETS` | | Comma-separated Smokeping targets (optional) |
+| `BQM_URL` | | ThinkBroadband BQM share URL (CSV preferred, PNG legacy fallback, optional) |
 | `GAMING_QUALITY_ENABLED` | `true` | Show [gaming quality badge](Features-Gaming-Quality) in dashboard |
 | `BNETZ_ENABLED` | `true` | Show [BNetzA integration](Features-BNetzA) in sidebar and dashboard |
 
@@ -152,10 +149,10 @@ DOCSight uses IANA timezones (e.g. `Europe/Berlin`, `America/New_York`) which co
 **How timezone is determined (in order of priority):**
 
 1. Timezone selected in the DOCSight UI (stored in `config.json`)
-2. Container `TZ` environment variable (fallback)
-3. System default from `/etc/localtime`
+2. System timezone discovered from `/etc/localtime`
+3. IANA-style container `TZ` environment variable as a fallback
 
-If your container uses a POSIX abbreviation (e.g. `TZ=CET`), DOCSight shows a warning in Settings prompting you to select a proper IANA timezone. This prevents clock drift during summer time.
+The current release does not support a separate `TIMEZONE` environment variable. Use the UI setting for DOCSight itself, or set container `TZ` only as a fallback. If your container uses a POSIX abbreviation (e.g. `TZ=CET`), DOCSight shows a warning in Settings prompting you to select a proper IANA timezone. This prevents clock drift during summer time.
 
 **Migration from older versions:** On first startup after upgrading to v2026-02-22.4+, DOCSight automatically converts existing naive local timestamps to UTC using the configured timezone. A safety backup of the database (`docsis_history.db.pre_utc_migration`) is created before conversion. The migration runs once and is recorded in the `_docsight_meta` table.
 

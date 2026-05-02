@@ -57,7 +57,7 @@ DOCSight publishes many entities but only enables the most important ones by def
 
 | Sensor | Unit | Description |
 |---|---|---|
-| `docsight_health` | | Overall health (good/tolerated/marginal/critical) |
+| `binary_sensor.docsight_health` | | Problem indicator: `off` when health is good, `on` when health is tolerated, marginal, or critical |
 | `docsight_status` | | DOCSight online/offline (binary_sensor, device_class: running) |
 | `docsight_health_details` | | Detail text (human-readable issue summary) |
 | `docsight_ds_power_avg` | dBmV | Average downstream power |
@@ -116,12 +116,12 @@ automation:
   - alias: "DOCSight Health Alert"
     trigger:
       - platform: state
-        entity_id: sensor.docsight_health
-        to: "critical"
+        entity_id: binary_sensor.docsight_health
+        to: "on"
     action:
       - service: notify.mobile_app
         data:
-          title: "Internet Health: Critical"
+          title: "Internet Health: Degraded"
           message: "{{ states('sensor.docsight_health_details') }}"
 ```
 

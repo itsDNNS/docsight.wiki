@@ -73,6 +73,10 @@ services:
       - "8765"
     volumes:
       - docsight_data:/data
+    cap_add:
+      - NET_RAW
+    environment:
+      - REVERSE_PROXY=1
 
 volumes:
   docsight_data:
@@ -123,6 +127,10 @@ services:
       - "8765"
     volumes:
       - docsight_data:/data
+    cap_add:
+      - NET_RAW
+    environment:
+      - REVERSE_PROXY=1
 
 volumes:
   caddy_data:
@@ -187,6 +195,10 @@ services:
       - "8765"
     volumes:
       - docsight_data:/data
+    cap_add:
+      - NET_RAW
+    environment:
+      - REVERSE_PROXY=1
 
 volumes:
   docsight_data:
@@ -228,6 +240,10 @@ services:
       - "8765"
     volumes:
       - docsight_data:/data
+    cap_add:
+      - NET_RAW
+    environment:
+      - REVERSE_PROXY=1
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.docsight.rule=Host(`docsight.example.com`)"

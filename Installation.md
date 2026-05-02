@@ -179,6 +179,8 @@ services:
       - "8765:8765"
     volumes:
       - docsight_data:/data
+    cap_add:
+      - NET_RAW
     environment:
       - TZ=Europe/Berlin  # fallback; timezone is configurable via the web UI
 
@@ -216,6 +218,8 @@ services:
       - "8765:8765"
     volumes:
       - docsight_data:/data
+    cap_add:
+      - NET_RAW
     environment:
       - TZ=Europe/Berlin  # fallback; timezone is configurable via the web UI
 

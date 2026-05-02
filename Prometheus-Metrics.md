@@ -27,7 +27,7 @@ The endpoint works without authentication even when an admin password is configu
 
 | Metric | Type | Description |
 |---|---|---|
-| `docsight_health_status` | gauge | Overall signal health: `0`=good, `1`=tolerated, `2`=marginal, `3`=critical |
+| `docsight_health_status` | gauge | Overall signal health: `0`=good, `1`=tolerated, `2`=marginal, `3`=critical, `4`=unknown |
 | `docsight_downstream_channels_total` | gauge | Number of active downstream channels |
 | `docsight_upstream_channels_total` | gauge | Number of active upstream channels |
 
@@ -75,7 +75,7 @@ All upstream metrics use `channel_id` and `frequency` labels (same normalization
 ## Example Output
 
 ```
-# HELP docsight_health_status DOCSIS signal health status: 0=good 1=tolerated 2=marginal 3=critical
+# HELP docsight_health_status DOCSIS signal health status: 0=good 1=tolerated 2=marginal 3=critical 4=unknown
 # TYPE docsight_health_status gauge
 docsight_health_status 0
 
@@ -173,6 +173,6 @@ groups:
 
 ## Edge Cases
 
-- **No data yet** (modem not polled): `docsight_health_status` returns `3` (unknown), channel metrics are omitted, `docsight_last_poll_timestamp_seconds` returns `0.0`. HTTP status is still `200` with valid Prometheus output.
+- **No data yet** (modem not polled): `docsight_health_status` returns `4` (unknown), channel metrics are omitted, `docsight_last_poll_timestamp_seconds` returns `0.0`. HTTP status is still `200` with valid Prometheus output.
 - **Generic Router mode**: No downstream/upstream channel metrics are emitted. Health, device info, connection info, and poll timestamp are still available.
 - **Null values**: Channel metrics with null power or SNR are silently skipped. Unparseable modulation strings are omitted. The output is always valid Prometheus format.

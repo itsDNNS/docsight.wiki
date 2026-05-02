@@ -1,6 +1,6 @@
 # BQM Integration
 
-DOCSight can fetch and archive daily broadband quality graphs from [ThinkBroadband BQM](https://www.thinkbroadband.com/broadband/monitoring/quality).
+DOCSight can fetch ThinkBroadband BQM data from public CSV share URLs and can still archive legacy PNG graph URLs from [ThinkBroadband BQM](https://www.thinkbroadband.com/broadband/monitoring/quality).
 
 ![BQM Graphs](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/bqm.png)
 
@@ -11,12 +11,12 @@ ThinkBroadband's Broadband Quality Monitor is an external service that measures 
 ## Setup
 
 1. Create a free BQM account at [thinkbroadband.com](https://www.thinkbroadband.com/broadband/monitoring/quality)
-2. Get your BQM share URL (the `.png` graph link)
+2. Get your public BQM share URL. Use the CSV share URL when available; PNG graph URLs remain supported as a legacy fallback.
 3. In DOCSight Settings, expand **ThinkBroadband BQM**
 4. Enter your BQM share URL
 5. Save
 
-DOCSight fetches the graph daily and stores it for historical browsing.
+With CSV URLs, DOCSight stores parsed latency and packet-loss rows. With PNG URLs, DOCSight fetches the graph daily and stores it for historical browsing.
 
 ## Calendar View
 
@@ -44,9 +44,9 @@ When viewing today's date, DOCSight fetches a **live graph** directly from Think
 
 ### Daily Collection Spread
 
-DOCSight collects the daily BQM graph once per day at the configured time (default: `02:00`). To avoid all instances requesting the graph simultaneously, each instance applies a **random spread offset of 0–120 minutes** on startup. This offset is subtracted from the configured collection time and remains constant for the lifetime of the process.
+DOCSight collects the daily BQM data once per day at the configured time (default: `02:00`). To avoid all instances requesting BQM data simultaneously, each instance applies a **random spread offset of 0–120 minutes** on startup. This offset is added to the configured collection time and remains constant for the lifetime of the process.
 
-For example, with the default `02:00` collection time, different instances will collect between `00:00` and `02:00`.
+For example, with the default `02:00` collection time, different instances will collect between `02:00` and `04:00`.
 
 > **Note:** The spread offset only affects _when_ the graph is fetched, not which date the graph is stored as. Graphs collected before 12:00 are always stored as the previous day's date, regardless of the offset.
 

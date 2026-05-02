@@ -75,7 +75,7 @@ Always inspect the endpoint-specific response shape below.
 | GET | `/api/thresholds` | Yes | Active threshold profile used for analysis |
 | GET | `/api/gaming-score` | Yes | Gaming Quality Index score, grade, components, and genre suitability |
 | GET | `/api/channel-history?channel_id=<id>&direction=ds\|us&days=7` | Yes | Time series for a single channel |
-| GET | `/api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Yes | Overlay history for up to 6 channels |
+| GET | `/api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Yes | Overlay history for up to 64 channels |
 | GET | `/api/correlation?hours=24&sources=modem,speedtest,events,bnetz` | Yes | Unified cross-source correlation timeline |
 | GET | `/api/export?mode=full\|update` | Yes | LLM-oriented markdown export of current state and context |
 
@@ -127,6 +127,9 @@ Each period includes:
 | GET | `/api/speedtest` | Yes | List speedtest results with quality classification |
 | GET | `/api/speedtest/<id>` | Yes | Detail view for one result |
 | GET | `/api/speedtest/<id>/signal` | Yes | Closest modem snapshot for a result |
+| POST | `/api/speedtest/run` | Yes | Trigger a Speedtest Tracker run |
+| DELETE | `/api/speedtest/cache` | Yes | Clear cached Speedtest Tracker data |
+| POST | `/api/test-speedtest` | Yes | Test Speedtest Tracker connectivity |
 
 ## Journal and Incidents
 
@@ -203,7 +206,7 @@ Both `/api/report` and `/api/complaint` can include active before/after comparis
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| POST | `/api/bnetz/upload` | Yes | Upload a BNetzA PDF |
+| POST | `/api/bnetz/upload` | Yes | Upload a BNetzA PDF or CSV |
 | GET | `/api/bnetz/measurements` | Yes | List uploaded campaigns and parsed results |
 | GET | `/api/bnetz/pdf/<id>` | Yes | Download the original uploaded PDF |
 | DELETE | `/api/bnetz/<id>` | Yes | Delete a measurement campaign |
@@ -215,6 +218,10 @@ Both `/api/report` and `/api/complaint` can include active before/after comparis
 | GET | `/api/bqm/dates` | Yes | List dates with archived BQM graphs |
 | GET | `/api/bqm/image/<date>` | Yes | Return archived BQM image as PNG |
 | GET | `/api/bqm/live` | Yes | Return live or cached BQM PNG with source headers |
+| GET | `/api/bqm/data/<date>` | Yes | Parsed BQM CSV data for one date |
+| GET | `/api/bqm/data/range` | Yes | Parsed BQM CSV data for a date range |
+| GET | `/api/bqm/data/dates` | Yes | Dates with parsed BQM CSV data |
+| POST | `/api/bqm/import-csv` | Yes | Import BQM CSV data |
 | POST | `/api/bqm/import` | Yes | Bulk-import BQM images |
 | DELETE | `/api/bqm/images` | Yes | Delete one, many, or all BQM images |
 
@@ -260,6 +267,9 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 | GET | `/api/themes` | Yes | List installed theme modules including theme data |
 | GET | `/api/themes/registry` | Yes | List available remote themes not yet installed |
 | POST | `/api/themes/install` | Yes | Install a theme from the registry |
+| GET | `/api/modules/registry` | Yes | List installable community modules |
+| POST | `/api/modules/install` | Yes | Install a module from the registry |
+| POST | `/api/modules/uninstall` | Yes | Uninstall an installed module |
 
 ## Backup and Restore
 
@@ -287,6 +297,9 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 | GET | `/api/connection-monitor/outages/<id>` | Yes | Derived outages from consecutive timeouts (`start`, `end`, `threshold` params) |
 | GET | `/api/connection-monitor/export/<id>` | Yes | CSV export (`start`, `end`, `resolution` params) |
 | GET | `/api/connection-monitor/capability` | Yes | Current probe method (`icmp` or `tcp`) and reason |
+| POST | `/api/connection-monitor/traceroute/<id>` | Yes | Run traceroute for a target |
+| GET | `/api/connection-monitor/traces/<id>` | Yes | List traceroute runs for a target |
+| GET | `/api/connection-monitor/trace/<id>` | Yes | Fetch one traceroute result |
 | GET | `/api/connection-monitor/pinned-days` | Yes | List all pinned days with UTC epoch ranges |
 | POST | `/api/connection-monitor/pinned-days` | Yes | Pin a day (`date` or `timestamp`, optional `label`) |
 | DELETE | `/api/connection-monitor/pinned-days/<date>` | Yes | Unpin a day by date |

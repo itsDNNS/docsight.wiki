@@ -48,7 +48,7 @@ DOCSight v2.0: from single-modem monitoring to a multi-source DOCSIS diagnostics
 - Security Hardening -- Rate limiting, session protection, dependency audit ([#160](https://github.com/itsDNNS/docsight/issues/160))
 - Sagemcom F@st 3896 Driver -- JSON-RPC API with SHA-512 auth ([#163](https://github.com/itsDNNS/docsight/issues/163))
 - Hitron CODA-56 Driver -- Clean JSON API, DOCSIS 3.1 ([#172](https://github.com/itsDNNS/docsight/issues/172))
-- Arris SB6141 Driver -- DOCSIS 3.0 standalone with HNAP1 ([#174](https://github.com/itsDNNS/docsight/issues/174))
+- Arris SB6141 Driver -- DOCSIS 3.0 standalone, no auth, transposed HTML table scraping ([#174](https://github.com/itsDNNS/docsight/issues/174))
 - Arris CM8200A Driver -- ISP-branded DOCSIS 3.1 with IP-based session reuse ([#168](https://github.com/itsDNNS/docsight/issues/168))
 - Netgear CM3000 Driver -- DOCSIS 3.1 standalone, JS variable parsing ([#164](https://github.com/itsDNNS/docsight/issues/164))
 - Cable Segment Utilization -- FRITZ!Box cable segment load monitoring with correlation integration ([#188](https://github.com/itsDNNS/docsight/issues/188))

@@ -147,13 +147,15 @@ Use this only when all channels are the same DOCSIS version (e.g., pure DOCSIS 3
 
 ### 3. Register the Driver
 
-**Built-in drivers:** Add your driver to the `_BUILTINS` dict in `app/drivers/registry.py`:
+**Built-in drivers:** Add your driver in `app/drivers/__init__.py` with `driver_registry.register_builtin(...)`:
 
 ```python
-_BUILTINS = {
-    # ... existing drivers ...
-    "your_modem": "app.drivers.your_modem.YourModemDriver",
-}
+driver_registry.register_builtin(
+    "your_modem",
+    "app.drivers.your_modem.YourModemDriver",
+    "Your Modem",
+    hints={"default_url": "http://YOUR.DEFAULT.IP", "default_user": "admin"},
+)
 ```
 
 **Community drivers:** You don't need to edit any DOCSight source files. Instead, package your driver as a module with `"contributes": {"driver": "driver.py:YourModemDriver"}` in `manifest.json`. See [Driver Modules](Modules#driver-modules) for details.
@@ -225,7 +227,7 @@ See [Driver Modules](Modules#driver-modules) for full documentation.
 
 | Modem | Notes |
 |---|---|
-| Sagemcom F@st series | Common ISP router in several EU countries |
+| Other Sagemcom F@st variants | F@st 3896 is built in; other variants still need samples |
 | SNMP generic driver | For modems exposing DOCSIS MIBs via SNMP |
 
 Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!

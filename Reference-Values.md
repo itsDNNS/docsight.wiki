@@ -10,9 +10,9 @@ Since v2026-02-28.6, thresholds are managed as **[modules](#regional-threshold-p
 
 | Tier | 64QAM | 256QAM | 1024QAM | 4096QAM (OFDM) |
 |---|---|---|---|---|
-| ✅ Good | -9.9 to 7.0 | -3.9 to 13.0 | -1.9 to 15.0 | -1.9 to 15.0 |
-| ⚠️ Warning | -11.9 to -10.0 / 7.1 to 12.0 | -5.9 to -4.0 / 13.1 to 18.0 | -3.9 to -2.0 / 15.1 to 20.0 | -3.9 to -2.0 / 15.1 to 20.0 |
-| 🔴 Critical | < -14.0 / > 14.0 | < -8.0 / > 20.0 | < -6.0 / > 22.0 | < -6.0 / > 22.0 |
+| ✅ Good | -10.0 to 7.0 | -4.0 to 13.0 | -2.0 to 15.0 | -2.0 to 15.0 |
+| ⚠️ Warning band | -12.0 to 12.0 | -6.0 to 15.0 | -4.0 to 16.0 | -4.0 to 16.0 |
+| 🔴 Critical outside | < -14.0 / > 16.0 | < -8.0 / > 16.0 | < -6.0 / > 16.0 | < -6.0 / > 16.0 |
 
 > **SC-QAM vs OFDM:** 64QAM and 256QAM are SC-QAM channels (DOCSIS 3.0, 8 MHz each). 1024QAM and 4096QAM are typically OFDM channels (DOCSIS 3.1, up to 192 MHz). Power thresholds for 4096QAM are the same as 1024QAM since OFDM power measurement follows the same per-subcarrier rules.
 
@@ -30,9 +30,9 @@ Since v2026-02-28.6, thresholds are managed as **[modules](#regional-threshold-p
 
 | Tier | 64QAM | 256QAM | 1024QAM | 4096QAM (OFDM) |
 |---|---|---|---|---|
-| ✅ Good | > 27.0 | > 33.0 | > 39.0 | > 40.0 |
-| ⚠️ Warning | 25.0 to 27.0 | 31.0 to 33.0 | 37.0 to 39.0 | 38.0 to 40.0 |
-| 🔴 Critical | < 24.0 | < 30.0 | < 36.0 | < 36.0 |
+| ✅ Good | ≥ 27.0 | ≥ 33.0 | ≥ 39.0 | ≥ 40.0 |
+| ⚠️ Warning minimum | 25.0 | 31.0 | 37.0 | 38.0 |
+| 🔴 Critical below | < 23.0 | < 29.0 | < 36.0 | < 36.0 |
 
 > **Note:** Fritz!Box shows MSE as negative values. DOCSight uses the absolute value for comparison.
 >

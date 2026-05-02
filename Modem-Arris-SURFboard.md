@@ -7,10 +7,10 @@ The Arris SURFboard series includes popular DOCSIS 3.1 cable modems in North Ame
 | Property | Value |
 |---|---|
 | **Driver Key** | `surfboard` |
-| **Auth Method** | HNAP1 HMAC-SHA256 handshake |
+| **Auth Method** | HNAP1 HMAC with SHA256/MD5 auto-detection handshake |
 | **DOCSIS Version** | 3.1 |
 | **Default IP** | `192.168.100.1` |
-| **HTTPS Required** | Yes |
+| **HTTPS** | HTTPS preferred; HTTP fallback supported |
 | **Channels** | SC-QAM + OFDM (downstream), SC-QAM + OFDMA (upstream) |
 
 ## Setup

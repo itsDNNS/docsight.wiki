@@ -43,7 +43,15 @@ DOCSight monitors your connection around the clock. When something goes wrong, y
 
 ```bash
 docker pull ghcr.io/itsdnns/docsight:latest
-docker restart docsight
+docker stop docsight
+docker rm docsight
+docker run -d \
+  --name docsight \
+  -p 8765:8765 \
+  -v docsight_data:/data \
+  --cap-add NET_RAW \
+  --restart unless-stopped \
+  ghcr.io/itsdnns/docsight:latest
 ```
 
 Your data is stored in the `docsight_data` volume and survives updates.

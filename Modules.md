@@ -36,6 +36,8 @@ These ship with every DOCSight installation:
 | **Ocean** | Blue-toned dark theme | Theme |
 | **Tribu** | Warm, modern theme inspired by the Tribu design system | Theme |
 | **VFKD Thresholds** | Signal thresholds based on the official [Vodafone pNTP Interface Specification v1.06](https://www.vodafone.de/media/downloads/pdf/VF-DOCSIS-Interface-Specification-v1.06.pdf) ([details](Reference-Values)) | Driver |
+| **Before/After Comparison** | Compare connection quality before and after a fix or ISP visit | Analysis |
+| **Connection Monitor** | Latency, packet loss, outage, and traceroute monitoring | Monitoring |
 | **Weather** | Correlate signal quality with outdoor temperature via Open-Meteo | Integration |
 
 **Core features** like the Dashboard, Signal Trends, Channel Timeline, Event Log, Correlation Analysis, and DOCSIS signal analysis are part of the core and always available — they cannot be disabled.
@@ -46,13 +48,7 @@ Themes are a special module type that customize DOCSight's visual appearance. Th
 
 ### Built-in Themes
 
-DOCSight ships with three themes:
-
-| Theme | Description |
-|-------|-------------|
-| **Classic** | The default charcoal + purple design |
-| **Ocean** | A blue-toned dark theme |
-| **Tribu** | A warm, modern theme inspired by the Tribu design system |
+DOCSight ships with multiple built-in themes. Current releases include Classic, Ocean, Tribu, Amber Terminal, Catppuccin Mocha, Doom, Dracula, GameBoy, Gruvbox, Matrix, Nord, One Dark, SynthWave, and Tokyo Night.
 
 Switch themes in **Settings > Appearance**. Changes apply instantly with a live preview -- no restart required.
 
@@ -412,5 +408,8 @@ The module management API (used by the Settings UI):
 | `GET` | `/api/modules` | List all modules with status |
 | `POST` | `/api/modules/<id>/enable` | Enable a disabled module |
 | `POST` | `/api/modules/<id>/disable` | Disable an enabled module |
+| `GET` | `/api/modules/registry` | List installable community modules |
+| `POST` | `/api/modules/install` | Install a module from the registry |
+| `POST` | `/api/modules/uninstall` | Uninstall an installed module |
 
 Both enable/disable return `{"success": true, "restart_required": true}` — the change only takes effect after a container restart.

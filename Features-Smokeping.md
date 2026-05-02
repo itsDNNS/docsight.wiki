@@ -16,12 +16,14 @@ Smokeping continuously pings configured network targets and visualizes the resul
 
 Target names must match the hierarchy in your Smokeping configuration. For example, a target at `Global > Google` becomes `Global.Google`.
 
-### Environment Variables
+### Configuration
 
-| Variable | Description |
+Smokeping is disabled by default on new installs. Enable the module in Settings, then configure the Smokeping base URL and target list there. The current release stores these as module configuration values in `config.json`; `SMOKEPING_URL` and `SMOKEPING_TARGETS` are not environment variables.
+
+| Config key | Description |
 |---|---|
-| `SMOKEPING_URL` | Base URL of your Smokeping instance (without `/cache/`) |
-| `SMOKEPING_TARGETS` | Comma-separated list of targets (e.g., `Global.Google, Vodafone.Hop2`) |
+| `smokeping_url` | Base URL of your Smokeping instance (without `/cache/`) |
+| `smokeping_targets` | Comma-separated list of targets (e.g., `Global.Google, Vodafone.Hop2`) |
 
 ## Live Graph View
 
