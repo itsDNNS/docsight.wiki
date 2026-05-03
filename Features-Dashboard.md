@@ -86,4 +86,6 @@ This lets users on non-cable connections benefit from DOCSight's speedtest track
 
 ## PWA Support
 
-DOCSight is installable as a Progressive Web App. Add it to your home screen for a native app experience with offline access to your most recent dashboard snapshot.
+DOCSight is installable as a Progressive Web App. Add it to your home screen for a standalone app experience on supported browsers.
+
+Offline support is intentionally conservative. DOCSight can keep the dashboard shell available from cache and shows a clear offline banner, but it does not reuse stale live/API data as if it were current modem state. See [PWA and Offline Mode](PWA-and-Offline) for install behavior, service worker strategy, limits, and troubleshooting.

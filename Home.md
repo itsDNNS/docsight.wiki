@@ -23,7 +23,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 ## Features
 
 ### Monitoring
-- **[Dashboard](Features-Dashboard)** -- Mobile-first PWA with hero card, health rings, metric cards, and responsive channel tables
+- **[Dashboard](Features-Dashboard)** -- Mobile-first PWA with hero card, health rings, metric cards, responsive channel tables, and explicit offline shell handling
 - **[Connection Monitor](Features-Connection-Monitor)** -- Always-on latency, packet loss, outage tracking, and traceroute burst capture with ICMP or TCP probes, sample aggregation, and pinned days
 - **[Signal Trends](Features-Signal-Trends)** -- Historical charts with DOCSIS reference zones
 - **[Before/After Comparison](Features-Before-After-Comparison)** -- Side-by-side period comparison with presets, deltas, and health distribution
@@ -114,4 +114,4 @@ Useful starting points:
 
 ---
 
-DOCSight is open source (MIT) and runs entirely on your local network. It works offline as a PWA -- no cloud dependency.
+DOCSight is open source (MIT) and runs entirely on your local network. It works as an installable PWA with cached app-shell support, but live monitoring data still comes from your local DOCSight server and modem.
