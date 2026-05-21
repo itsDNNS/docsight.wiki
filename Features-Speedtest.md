@@ -49,9 +49,11 @@ Speedtests can be triggered automatically when DOCSight detects signal degradati
 
 ## Setup
 
-See [Speedtest Tracker Setup](Speedtest-Tracker-Setup) for connection instructions (URL and API token).
+See [Speedtest Tracker Setup](Speedtest-Tracker-Setup) for connection instructions (URL, API token, and HTTPS/self-signed certificate options).
 
 DOCSight also includes a guided setup dialog for Speedtest Tracker. It explains the required URL/token, offers a copyable configuration hint, links directly to the Speedtest module settings panel, and points you to the real Settings test path. The setup dialog uses neutral validation guidance; it does not show a success state until the configured connection has been tested in Settings.
+
+For local HTTPS Speedtest Tracker instances with self-signed certificates, keep certificate verification enabled by default and enable **Insecure TLS** only for that self-signed endpoint. The same setting is available as `SPEEDTEST_TLS_INSECURE=true` for environment-based deployments.
 
 ## Booked Speed Configuration
 

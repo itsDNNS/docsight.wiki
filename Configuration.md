@@ -81,6 +81,7 @@ Copy `.env.example` to `.env` and edit:
 |---|---|---|
 | `SPEEDTEST_TRACKER_URL` | | Speedtest Tracker URL (optional) |
 | `SPEEDTEST_TRACKER_TOKEN` | | Speedtest Tracker API token (optional) |
+| `SPEEDTEST_TLS_INSECURE` | `false` | Disable TLS certificate verification for self-signed Speedtest Tracker HTTPS (optional) |
 | `BOOKED_DOWNLOAD` | `0` | Your booked download speed in Mbit/s (for speedtest color coding) |
 | `BOOKED_UPLOAD` | `0` | Your booked upload speed in Mbit/s (for speedtest color coding) |
 | `BQM_URL` | | ThinkBroadband BQM share URL (CSV preferred, PNG legacy fallback, optional) |

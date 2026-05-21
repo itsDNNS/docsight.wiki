@@ -16,9 +16,11 @@ You need a running [Speedtest Tracker](https://github.com/alexjustesen/speedtest
 1. Open DOCSight Settings (`/settings`)
 2. Expand the **Speedtest Tracker** section
 3. Enter:
-   - **URL**: Your Speedtest Tracker URL (e.g., `http://192.168.178.15:8999`)
+   - **URL**: Your Speedtest Tracker URL (for example `http://192.168.178.15:8999` or `https://192.168.178.15:8443`)
    - **API Token**: The token you copied
-4. Save
+   - **Insecure TLS**: Leave disabled by default. Enable it only when your HTTPS Speedtest Tracker instance uses a self-signed certificate that DOCSight cannot verify.
+4. Click **Test Connection** to verify the URL, token, and TLS setting.
+5. Save
 
 DOCSight immediately starts pulling results. The speedtest card appears on the dashboard, and the full Speedtest view becomes available in the sidebar.
 
@@ -28,6 +30,11 @@ DOCSight immediately starts pulling results. The speedtest card appears on the d
 - Check that the URL is reachable from the DOCSight container (use the container's network, not `localhost`)
 - Verify the API token is correct
 - Make sure Speedtest Tracker has at least one completed test
+
+**HTTPS with a self-signed certificate fails?**
+- Keep normal certificate verification enabled for public or trusted certificates.
+- If your local Speedtest Tracker HTTPS endpoint uses a self-signed certificate, enable **Insecure TLS** in the Speedtest Tracker settings or set `SPEEDTEST_TLS_INSECURE=true`.
+- The setting applies to connection tests, result sync, manual runs, and Smart Capture triggered runs.
 
 **Stale data?**
 - DOCSight caches results in SQLite. New results are fetched incrementally on each page load.
