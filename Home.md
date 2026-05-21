@@ -47,6 +47,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[ThinkBroadband BQM](Features-BQM)** -- Native interactive charts from daily CSV data with calendar view
 - **[Smokeping](Features-Smokeping)** -- Live latency graphs from your Smokeping instance
 - **[Weather](Features-Weather)** -- Weather data overlay for signal correlation
+- **[Notifications](Notifications)** -- Severity-filtered alerts through direct webhooks, Discord, or an optional Apprise sidecar
 - **[Home Assistant](Home-Assistant)** -- MQTT sensors with auto-discovery
 - **[Prometheus Metrics](Prometheus-Metrics)** -- Native `/metrics` endpoint for Prometheus and Grafana
 
@@ -78,6 +79,8 @@ Your modem not listed? See [Requesting Modem Support](Requesting-Modem-Support).
 **"My internet is slow and I want proof"** -- Start with [Before/After Comparison](Features-Before-After-Comparison) or [Correlation Analysis](Features-Correlation-Analysis), upload your [BNetzA measurement](Features-BNetzA), then [file a complaint](Filing-a-Complaint).
 
 **"I want my Home Assistant to know about my connection"** -- See [Home Assistant Integration](Home-Assistant) for MQTT setup and sensor list.
+
+**"I want alerts in Telegram, Matrix, ntfy, Gotify, or email"** -- See [Notifications](Notifications) for direct webhook and Apprise sidecar setup.
 
 **"I game and want to know if my connection is stable"** -- Check the [Gaming Quality Index](Features-Gaming-Quality) and [Signal Trends](Features-Signal-Trends) for jitter and latency patterns.
 

@@ -44,6 +44,7 @@
 - [Smokeping](Features-Smokeping)
 - [Weather](Features-Weather)
 - [Netzbremse (Peering)](Netzbremse-Sidecar)
+- [Notifications](Notifications)
 - [Home Assistant (MQTT)](Home-Assistant)
 - [Prometheus Metrics](Prometheus-Metrics)
 

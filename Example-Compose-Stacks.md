@@ -162,9 +162,59 @@ See [Home Assistant Integration](Home-Assistant) for sensor details and automati
 
 ---
 
+## With Apprise notification sidecar
+
+DOCSight + [Apprise API](https://github.com/caronc/apprise-api) for optional alert fan-out to providers such as Telegram, Matrix, ntfy, Gotify, Slack, Pushover, and email. DOCSight still decides when to alert; Apprise handles provider-specific delivery.
+
+```yaml
+services:
+  docsight:
+    image: ghcr.io/itsdnns/docsight:latest
+    container_name: docsight
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - docsight_data:/data
+    cap_add:
+      - NET_RAW
+    environment:
+      - TZ=Europe/Berlin
+      - NOTIFY_APPRISE_ENABLED=true
+      - NOTIFY_APPRISE_URL=http://apprise:8000
+      # Prefer entering NOTIFY_APPRISE_KEY and NOTIFY_APPRISE_TOKEN in DOCSight Settings.
+
+  apprise:
+    image: caronc/apprise:latest
+    container_name: docsight-apprise
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - apprise_config:/config
+
+volumes:
+  docsight_data:
+  apprise_config:
+```
+
+Open the Apprise API UI at `http://localhost:8000`, create a persistent configuration, and add targets there. If you publish the Apprise port beyond a trusted host, bind it to localhost behind a reverse proxy or protect it with an API token. Then open DOCSight Settings > Notifications and enter the Apprise API URL, config key, optional API token, and optional tags.
+
+Provider target examples managed in Apprise:
+
+- Telegram: `tgram://BOT_TOKEN/CHAT_ID`
+- Matrix: `matrixs://USER:PASSWORD@matrix.example.org/!room:example.org`
+- ntfy: `ntfy://ntfy.sh/docsight-alerts`
+- Gotify: `gotify://gotify.example.org/TOKEN`
+- Email: `mailtos://USER:PASSWORD@smtp.example.org?to=admin@example.org`
+
+Apprise is only an alert target. It does not replace [Home Assistant MQTT telemetry](Home-Assistant) or [PWA/Web Push behavior](PWA-and-Offline). See [Notifications](Notifications) for the responsibility split and privacy notes.
+
+---
+
 ## Full Stack
 
-Everything together: DOCSight + Speedtest Tracker + BNetzA sidecar + community modules volume.
+Everything together: DOCSight + Speedtest Tracker + BNetzA sidecar + Apprise sidecar + community modules volume.
 
 ```yaml
 services:
@@ -183,6 +233,8 @@ services:
       - BNETZ_WATCH_ENABLED=true
       - BNETZ_WATCH_DIR=/data/bnetz
       - SPEEDTEST_TRACKER_URL=http://speedtest:80
+      - NOTIFY_APPRISE_ENABLED=true
+      - NOTIFY_APPRISE_URL=http://apprise:8000
       # Configure remaining secrets via DOCSight Settings UI or .env file
 
   speedtest:
@@ -211,10 +263,20 @@ services:
       - TIME_START=13:00
       - TIME_END=22:30
 
+  apprise:
+    image: caronc/apprise:latest
+    container_name: docsight-apprise
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - apprise_config:/config
+
 volumes:
   docsight_data:
   speedtest_data:
   bnetz_data:
+  apprise_config:
 ```
 
 ---

@@ -68,4 +68,4 @@ Without hysteresis, this sequence would produce 4 health_change events. With hys
 
 ## Notifications
 
-Events can trigger webhook notifications to external services (Discord, ntfy, Gotify, or custom endpoints). See [Configuration](Configuration) for notification setup. Events are filtered by severity before sending, so you can choose to only be notified about warnings and critical events.
+Events can trigger notifications to external services through a direct webhook, native Discord webhook formatting, or an optional Apprise API sidecar for targets such as Telegram, Matrix, ntfy, Gotify, Slack, Pushover, and email. See [Notifications](Notifications) for setup and [Configuration](Configuration) for environment variables. Events are filtered by severity before sending, so you can choose to only be notified about warnings and critical events.

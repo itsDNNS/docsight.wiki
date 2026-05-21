@@ -93,9 +93,16 @@ Copy `.env.example` to `.env` and edit:
 |---|---|---|
 | `NOTIFY_WEBHOOK_URL` | | Webhook URL for alerts (optional, enables notifications) |
 | `NOTIFY_WEBHOOK_TOKEN` | | Webhook auth token (optional) |
+| `NOTIFY_APPRISE_ENABLED` | `false` | Enable the optional Apprise API delivery channel |
+| `NOTIFY_APPRISE_URL` | | Apprise API base URL, for example `http://apprise:8000` |
+| `NOTIFY_APPRISE_KEY` | | Optional Apprise persistent config key |
+| `NOTIFY_APPRISE_TOKEN` | | Optional Bearer token for protected Apprise API servers |
+| `NOTIFY_APPRISE_TAG` | | Optional comma-separated Apprise tags for route selection |
 | `NOTIFY_MIN_SEVERITY` | `warning` | Minimum severity to trigger alerts (`info`, `warning`, `critical`) |
 | `NOTIFY_COOLDOWN` | `3600` | Cooldown between repeated alerts in seconds |
 | `HEALTH_HYSTERESIS` | `0` | Consecutive polls required before confirming a health state change (0 = instant) |
+
+DOCSight applies severity filters, per-event toggles, and cooldowns before any direct webhook, Discord webhook, or Apprise sidecar delivery. Provider-specific credentials should live in Apprise where possible. See [Notifications](Notifications) for the Apprise sidecar split, target examples, and privacy notes.
 
 ### Smart Capture
 
@@ -125,7 +132,7 @@ The settings page is organized into sections:
 
 1. **Modem** -- Modem type, URL, credentials, ISP name
 2. **General** -- Poll interval, history retention, timezone, language, admin password
-3. **Notifications** -- Webhook, ntfy, Discord, Gotify, severity filtering
+3. **Notifications** -- Webhook, ntfy, Discord, Gotify, Apprise sidecar, severity filtering
 4. **Smart Capture** -- Trigger events, guardrails, execution history ([details](Features-Smart-Capture))
 5. **Appearance** -- Theme (dark/light), gaming quality index toggle, BNetzA integration toggle
 6. **Security** -- Admin password, session settings
