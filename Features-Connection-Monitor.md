@@ -242,7 +242,9 @@ Each chip shows the date and an optional label. Click the x on a chip to unpin t
 | POST | `/api/connection-monitor/pinned-days` | Pin a day (accepts `date` or `timestamp`, optional `label`) |
 | DELETE | `/api/connection-monitor/pinned-days/<date>` | Unpin a day |
 
-## CSV Export
+## Exports
+
+### CSV Export
 
 Each target can be exported as CSV from the detail view. The export automatically uses the same resolution as the current chart view -- raw samples for short ranges, aggregated data for 30d/90d. Columns depend on resolution:
 
@@ -250,6 +252,31 @@ Each target can be exported as CSV from the detail view. The export automaticall
 |---|---|
 | Raw | datetime, latency_ms, timeout, probe_method |
 | Aggregated | datetime, avg_latency_ms, min_latency_ms, max_latency_ms, p95_latency_ms, packet_loss_pct, sample_count |
+
+### Raw Ping Log Export
+
+For ISP support cases, DOCSight can export raw per-probe samples as a plain text ping log. This is separate from the CSV export and is intended to be easy to attach to a support ticket or complaint.
+
+The Raw Ping Log download uses the selected time range or pinned day in the Connection Monitor detail view. It always requests raw samples (`resolution=raw`) and writes one line per probe. The format is:
+
+```text
+YYYY-MM-DD HH:MM:SS.mmm TZ target status latency unit method
+```
+
+Example:
+
+```text
+# DOCSight raw ping log
+# Target: Google DNS (8.8.8.8)
+# Timezone: Europe/Berlin
+# Format: YYYY-MM-DD HH:MM:SS.mmm TZ target status latency unit method
+# Range: 2026-06-04 20:51:53.494 CEST to 2026-06-06 20:51:53.494 CEST
+
+2026-06-04 20:51:56.551 CEST 8.8.8.8 pong 27.390 ms icmp
+2026-06-04 20:52:31.000 CEST 8.8.8.8 timeout - - icmp
+```
+
+`pong` means the target replied to the probe. `timeout` means no reply was received within the timeout window. Use this export when you need complaint-ready evidence for intermittent packet loss, latency spikes, or short outages.
 
 ## Backup
 
@@ -266,7 +293,7 @@ Connection Monitor data (`connection_monitor.db`) is automatically included in D
 | GET | `/api/connection-monitor/samples/<id>` | Get samples (supports `start`, `end`, `limit`, `resolution`) |
 | GET | `/api/connection-monitor/summary` | Summary stats for all targets |
 | GET | `/api/connection-monitor/outages/<id>` | Derived outages (supports `start`, `end`, `threshold`) |
-| GET | `/api/connection-monitor/export/<id>` | CSV export (supports `start`, `end`, `resolution`) |
+| GET | `/api/connection-monitor/export/<id>` | CSV or raw ping log export (supports `start`, `end`, `resolution`, `format=pinglog`) |
 | GET | `/api/connection-monitor/capability` | Current probe method and reason |
 | POST | `/api/connection-monitor/traceroute/<id>` | Run manual traceroute (synchronous) |
 | GET | `/api/connection-monitor/traces/<id>` | List traces for a target |

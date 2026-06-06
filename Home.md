@@ -24,7 +24,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 
 ### Monitoring
 - **[Dashboard](Features-Dashboard)** -- Mobile-first PWA with hero card, health rings, metric cards, responsive channel tables, and explicit offline shell handling
-- **[Connection Monitor](Features-Connection-Monitor)** -- Always-on latency, packet loss, outage tracking, and traceroute burst capture with ICMP or TCP probes, sample aggregation, and pinned days
+- **[Connection Monitor](Features-Connection-Monitor)** -- Always-on latency, packet loss, outage tracking, traceroute burst capture, raw ping logs, sample aggregation, and pinned days
 - **[Signal Trends](Features-Signal-Trends)** -- Historical charts with DOCSIS reference zones
 - **[Before/After Comparison](Features-Before-After-Comparison)** -- Side-by-side period comparison with presets, deltas, and health distribution
 - **[Channel Timeline & Compare](Features-Channel-Timeline)** -- Per-channel history and multi-channel overlay with URL-persistent state

@@ -295,7 +295,7 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 | GET | `/api/connection-monitor/stats` | Yes | Per-target range statistics (`start`, `end` params) with avg/min/max/P95 latency, packet loss, and sample count |
 | GET | `/api/connection-monitor/summary` | Yes | Summary stats (avg latency, packet loss) for all targets |
 | GET | `/api/connection-monitor/outages/<id>` | Yes | Derived outages from consecutive timeouts (`start`, `end`, `threshold` params) |
-| GET | `/api/connection-monitor/export/<id>` | Yes | CSV export (`start`, `end`, `resolution` params) |
+| GET | `/api/connection-monitor/export/<id>` | Yes | CSV or raw ping log export (`start`, `end`, `resolution`, `format` params) |
 | GET | `/api/connection-monitor/capability` | Yes | Current probe method (`icmp` or `tcp`) and reason |
 | POST | `/api/connection-monitor/traceroute/<id>` | Yes | Run traceroute for a target |
 | GET | `/api/connection-monitor/traces/<id>` | Yes | List traceroute runs for a target |
@@ -320,6 +320,29 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 ```
 
 The `resolution` parameter accepts `auto` (default), `raw`, `1min`, `5min`, or `1hr`. With `auto`, the backend selects the best resolution for the requested time range. When `limit=0`, all matching samples are returned.
+
+### Export Formats
+
+`GET /api/connection-monitor/export/<id>` returns CSV by default. Add `format=pinglog&resolution=raw` for the ISP-ready plain text raw ping log:
+
+```text
+/api/connection-monitor/export/1?start=1780599113.494&end=1780771913.494&resolution=raw&format=pinglog
+```
+
+Ping log output starts with comment headers and then writes one raw probe per line:
+
+```text
+# DOCSight raw ping log
+# Target: Google DNS (8.8.8.8)
+# Timezone: Europe/Berlin
+# Format: YYYY-MM-DD HH:MM:SS.mmm TZ target status latency unit method
+# Range: 2026-06-04 20:51:53.494 CEST to 2026-06-06 20:51:53.494 CEST
+
+2026-06-04 20:51:56.551 CEST 8.8.8.8 pong 27.390 ms icmp
+2026-06-04 20:52:31.000 CEST 8.8.8.8 timeout - - icmp
+```
+
+`pong` means the target replied to the probe. `timeout` means no reply was received within the timeout window. The fields are timestamp, timezone, target, status, latency, unit, and probe method.
 
 Raw samples include `latency_ms`, `timeout`, and `probe_method`. Aggregated samples include `avg_latency_ms`, `min_latency_ms`, `max_latency_ms`, `p95_latency_ms`, `packet_loss_pct`, and `sample_count`.
 
