@@ -10,6 +10,7 @@ Get DOCSight running in under 10 minutes. No programming knowledge required.
 - [Step 2: Start DOCSight](#step-2-start-docsight)
 - [Step 3: First-Time Setup](#step-3-first-time-setup)
 - [Updating DOCSight](#updating-docsight)
+- [Doctor diagnostics](#doctor-diagnostics)
 - [Troubleshooting](#troubleshooting)
 - [Uninstalling](#uninstalling)
 
@@ -480,6 +481,24 @@ docker compose up -d
 2. Click **Editor** → **Update the stack**
 3. Enable **Re-pull image and redeploy**
 4. Click **Update**
+
+</details>
+
+---
+
+<details>
+<summary><h2>Doctor diagnostics</h2></summary>
+
+If setup or collection does not behave as expected, run the local doctor inside the same container before collecting manual environment details:
+
+```bash
+docker exec docsight python -m app.doctor
+docker exec docsight python -m app.doctor --json > docsight-doctor.json
+```
+
+The command is passive and redacted by default. It checks local runtime, config, storage, database, secret-file state, and optional integration configuration without contacting your modem, DNS, MQTT broker, webhook targets, Apprise sidecar, or other third-party services.
+
+See [Doctor Diagnostics](Doctor-Diagnostics) for the full checklist and redaction notes.
 
 </details>
 

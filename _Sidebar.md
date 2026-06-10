@@ -53,6 +53,7 @@
 - [Module System](Modules)
 - [Themes](Modules#theme-modules)
 - [Backup & Restore](Backup-and-Restore)
+- [Doctor Diagnostics](Doctor-Diagnostics)
 - [Demo Mode](Features-Demo-Mode)
 - [PWA and Offline Mode](PWA-and-Offline)
 

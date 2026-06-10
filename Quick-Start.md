@@ -39,6 +39,22 @@ DOCSight monitors your connection around the clock. When something goes wrong, y
 | [BQM Integration](Features-BQM) | External latency graphs | Enter BQM URL in Settings |
 | Admin Password | Protect the web UI | Set in Settings under General |
 
+## Troubleshooting
+
+If DOCSight starts but setup or collection does not behave as expected, run the local doctor inside the container:
+
+```bash
+docker exec docsight python -m app.doctor
+```
+
+For shareable support output, use:
+
+```bash
+docker exec docsight python -m app.doctor --json > docsight-doctor.json
+```
+
+The doctor is passive and redacted by default. See [Doctor Diagnostics](Doctor-Diagnostics) for details.
+
 ## Updating
 
 ```bash
