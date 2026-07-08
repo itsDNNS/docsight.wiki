@@ -24,13 +24,17 @@ The driver uses the FRITZ!Box SID-based session authentication and fetches DOCSI
 
 ### DOCSIS 3.1 Upstream Power +6 dB Offset
 
-The FRITZ!Box displays DOCSIS 3.1 (OFDMA) upstream power levels approximately **6 dB lower** than the actual transmitted power.
+The FRITZ!Box displays DOCSIS 3.1 (OFDMA) upstream `Power Level` approximately **6 dB lower** than the scale used by the VFKD signal-value interpretation.
 
-**Impact:** Without correction, the dashboard would show OFDMA upstream power around 35-41 dBmV when the actual value is 41-47 dBmV. This would trigger false warnings about low upstream power.
+This is a FRITZ!Box-specific interpretation quirk documented in the Vodafone Kabel community reference values: for DOCSIS 3.1 upstream, FRITZ!Box readings need to be interpreted against a scale shifted down by 6 dB. In practice, a FRITZ!Box value around `38-41 dBmV` can correspond to the normal VFKD DOCSIS 3.1 upstream range around `44-47 dBmV`.
 
-**DOCSight handling:** The `fritzbox` driver automatically applies a **+6.0 dB correction** to all DOCSIS 3.1 upstream channels. This compensation is applied during data collection so that the VFKD thresholds work correctly.
+**Why this matters:** DOCSight evaluates channels against one shared threshold profile. If the FRITZ!Box value were used unchanged, DOCSight would often mark healthy OFDMA upstream channels as too low, while non-FRITZ!Box modems would need a different threshold profile for the same physical line condition.
 
-**How to verify:** Compare DOCSight's upstream power reading for OFDMA channels with the raw value shown in the FRITZ!Box web interface. DOCSight should show approximately 6 dB higher.
+**DOCSight handling:** The `fritzbox` driver applies a **+6.0 dB correction** to DOCSIS 3.1 upstream channels before analysis. The built-in VFKD thresholds therefore stay on the real interpretation scale and can also be used by other modem drivers without a global FRITZ!Box-only shift.
+
+**What you may see:** DOCSight can show an OFDMA upstream power value about 6 dB higher than the FRITZ!Box web interface, and some ISP/CMTS tools may also expose the lower modem-reported or DOCSIS reference value. That does not automatically mean DOCSight parsed the channel incorrectly; it means the values may be shown on different interpretation scales. If an ISP tool documents whether its value is modem-reported transmit power, CMTS receive/ranging power, or DOCSIS 3.1 OFDMA reference power, use that source definition when comparing values.
+
+**How to verify:** Compare DOCSight's upstream power reading for OFDMA channels with the raw value shown in the FRITZ!Box web interface. With the current FRITZ!Box handling, DOCSight should show approximately 6 dB higher.
 
 ### MSE vs SNR
 
