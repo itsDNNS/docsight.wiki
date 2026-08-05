@@ -9,7 +9,7 @@ Smokeping continuously pings configured network targets and visualizes the resul
 ## Setup
 
 1. Install and configure **Smokeping** on your network (e.g., as a Docker container)
-2. Note the **base URL** of your Smokeping web interface (e.g., `http://192.168.178.15:8067/smokeping`)
+2. Note the **base URL** of your Smokeping web interface (e.g., `http://192.168.1.10:8067/smokeping`)
 3. In DOCSight **Settings**, expand **Smokeping**
 4. Enter the Smokeping **URL** and your **target names** (comma-separated)
 5. Save

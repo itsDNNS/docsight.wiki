@@ -119,7 +119,7 @@ scrape_configs:
     scrape_interval: 30s
 ```
 
-Adjust `targets` to match your DOCSight host (e.g. `192.168.178.15:8765` if running on a NAS).
+Adjust `targets` to match your DOCSight host (e.g. `192.168.1.10:8765` if running on a NAS).
 
 ## Grafana Dashboard
 

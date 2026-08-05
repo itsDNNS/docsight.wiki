@@ -16,7 +16,7 @@ You need a running [Speedtest Tracker](https://github.com/alexjustesen/speedtest
 1. Open DOCSight Settings (`/settings`)
 2. Expand the **Speedtest Tracker** section
 3. Enter:
-   - **URL**: Your Speedtest Tracker URL (for example `http://192.168.178.15:8999` or `https://192.168.178.15:8443`)
+   - **URL**: Your Speedtest Tracker URL (for example `http://192.168.1.10:8999` or `https://192.168.1.10:8443`)
    - **API Token**: The token you copied
    - **Insecure TLS**: Leave disabled by default. Enable it only when your HTTPS Speedtest Tracker instance uses a self-signed certificate that DOCSight cannot verify.
 4. Click **Test Connection** to verify the URL, token, and TLS setting.

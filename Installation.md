@@ -232,7 +232,7 @@ volumes:
 
 The container will download and start automatically.
 
-**Open DOCSight:** Go to **http://YOUR-NAS-IP:8765** in your browser (e.g. `http://192.168.178.15:8765`).
+**Open DOCSight:** Go to **http://YOUR-NAS-IP:8765** in your browser (e.g. `http://192.168.1.10:8765`).
 
 > **Tip:** You can find your NAS IP address in **Control Panel → Network → Network Interface**.
 
@@ -419,7 +419,7 @@ If you use Home Assistant, DOCSight can send per-channel sensor data via MQTT:
 
 | Field | Description |
 |---|---|
-| **MQTT Host** | Your broker address (e.g. `192.168.178.15`) |
+| **MQTT Host** | Your broker address (e.g. `192.168.1.10`) |
 | **MQTT Port** | `1883` (default) |
 | **MQTT User/Password** | If your broker requires authentication |
 
@@ -429,7 +429,7 @@ If you run a self-hosted [Speedtest Tracker](https://github.com/alexjustesen/spe
 
 | Field | Description |
 |---|---|
-| **Speedtest Tracker URL** | Your instance URL (e.g. `http://192.168.178.15:8999`) |
+| **Speedtest Tracker URL** | Your instance URL (e.g. `http://192.168.1.10:8999`) |
 | **API Token** | Generate one in Speedtest Tracker under Settings → API |
 
 ### Done!
@@ -445,7 +445,7 @@ Click **Complete Setup**. DOCSight starts monitoring immediately. Your dashboard
 <details>
 <summary><h2>Updating DOCSight</h2></summary>
 
-Your configuration and history are stored in a Docker volume and **always survive updates**.
+Your configuration and history are stored in the Docker volume mounted at `/data`. Recreating the container keeps this data as long as you retain the same volume or bind mount. For additional safety, create a [backup](Backup-and-Restore) before updating.
 
 ### Terminal (Docker CLI)
 
@@ -463,11 +463,74 @@ docker compose pull
 docker compose up -d
 ```
 
-### Synology Container Manager
+### Synology Container Manager Project (DSM 7.2 and newer)
 
-1. Go to **Project** → select **docsight**
-2. Click **Action** → **Build**
-3. The container restarts with the new image
+The Synology installation described above runs DOCSight as a **Project**. Updating the image and rebuilding the project are separate steps. Synology documents these actions in its [Image](https://kb.synology.com/en-global/DSM/help/ContainerManager/docker_image?version=7) and [Project](https://kb.synology.com/en-global/DSM/help/ContainerManager/docker_project?version=7) guides.
+
+Optional rollback preparation (requires SSH): if the project's `image:` line still uses `ghcr.io/itsdnns/docsight:latest`, create this local tag **before** downloading the update:
+
+```bash
+DOCKER=/var/packages/ContainerManager/target/usr/bin/docker
+sudo "$DOCKER" image tag ghcr.io/itsdnns/docsight:latest docsight:rollback
+```
+
+1. Open **Container Manager** → **Image**.
+2. Select `ghcr.io/itsdnns/docsight:latest`.
+3. In the **Tag** column, choose **Action** → **Update** (or **Update available**) and confirm. This downloads the current image but does not replace the running container yet.
+4. Open **Project** → select **docsight**.
+5. Choose **Action** → **Stop**. In a German DSM interface, this action is labelled **Beenden**.
+6. Choose **Action** → **Build**. In a German DSM interface, this action is labelled **Erstellen**.
+7. When the build finishes, choose **Action** → **Start** (**Starten** in German).
+
+> [!IMPORTANT]
+> Do not use **Clean** or **Delete** for an update. These actions can remove project resources, and their confirmation dialogs may offer to remove volumes. The project from this guide mounts the Compose volume `docsight_data` at `/data`. Docker normally stores it with a project prefix, such as `docsight_docsight_data`. Keeping this volume preserves your configuration and measurement history.
+
+After the update:
+
+1. Confirm that the project and the `docsight` container show **Running**.
+2. Open **Container** → **docsight** → **Log** and check for startup errors.
+3. Open DOCSight and verify that your settings and historical measurements are still present.
+
+If Container Manager does not offer the image update, use SSH from the project directory shown in the project settings. The commands below use the project name `docsight` from this guide; if you chose another name, replace `docsight` after `-p` with that exact project name.
+
+```bash
+cd <PROJECT-DIRECTORY>
+sudo /var/packages/ContainerManager/target/usr/bin/docker compose -p docsight up -d --pull always --force-recreate
+```
+
+This command pulls the current image and recreates the container while retaining the Compose configuration and `docsight_data` volume.
+
+If the installed Compose version does not recognize `--pull`, use:
+
+```bash
+sudo /var/packages/ContainerManager/target/usr/bin/docker compose -p docsight pull
+sudo /var/packages/ContainerManager/target/usr/bin/docker compose -p docsight up -d --force-recreate
+```
+
+#### Rollback
+
+If the new container does not start, restore the `docsight:rollback` image created before the update and recreate the project without pulling:
+
+```bash
+DOCKER=/var/packages/ContainerManager/target/usr/bin/docker
+sudo "$DOCKER" image tag docsight:rollback ghcr.io/itsdnns/docsight:latest
+cd <PROJECT-DIRECTORY>
+sudo "$DOCKER" compose -p docsight up -d --pull never --force-recreate
+```
+
+If the installed Compose version does not recognize `--pull`, omit `--pull never`; Compose uses the locally retagged image by default. If you skipped the optional rollback tag, use a known previous release tag instead. Do not guess a tag.
+
+If the update migrated the database, the previous image may not start against the newer data. In that case, restore `/data` from your [backup](Backup-and-Restore) as well.
+
+After a successful update, remove the optional rollback tag when you no longer need it:
+
+```bash
+sudo /var/packages/ContainerManager/target/usr/bin/docker image rm docsight:rollback
+```
+
+### Older Synology Docker package (DSM before 7.2)
+
+Older installations created through the standalone Container UI do not have the **Project** workflow. Download the current image, then recreate the container with the same `/data` volume or bind mount, port mapping, environment variables, network, restart policy, and any advanced settings you changed. Record these settings before removing the old container. The **Terminal (Docker CLI)** procedure above is the most predictable update path for these systems.
 
 ### Unraid
 
@@ -511,7 +574,7 @@ See [Doctor Diagnostics](Doctor-Diagnostics) for the full checklist and redactio
 <summary><strong>"I can't open http://localhost:8765"</strong></summary>
 
 - **Is the container running?** Open a terminal and run `docker ps`. You should see a container named `docsight` with status "Up".
-- **On a NAS or remote machine?** Use the machine's IP address instead of `localhost` (e.g. `http://192.168.178.15:8765`).
+- **On a NAS or remote machine?** Use the machine's IP address instead of `localhost` (e.g. `http://192.168.1.10:8765`).
 - **Firewall blocking the port?** On Linux, check `sudo ufw status` or `sudo firewall-cmd --list-ports`.
 - **Docker Desktop not running?** On Windows/Mac, make sure Docker Desktop is open and the engine is running (green indicator).
 
