@@ -442,8 +442,7 @@ Click **Complete Setup**. DOCSight starts monitoring immediately. Your dashboard
 
 ---
 
-<details>
-<summary><h2>Updating DOCSight</h2></summary>
+## Updating DOCSight
 
 Your configuration and history are stored in the Docker volume mounted at `/data`. Recreating the container keeps this data as long as you retain the same volume or bind mount. For additional safety, create a [backup](Backup-and-Restore) before updating.
 
@@ -544,8 +543,6 @@ Older installations created through the standalone Container UI do not have the 
 2. Click **Editor** → **Update the stack**
 3. Enable **Re-pull image and redeploy**
 4. Click **Update**
-
-</details>
 
 ---
 
