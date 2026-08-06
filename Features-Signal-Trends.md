@@ -53,10 +53,12 @@ Signal-to-Noise Ratio (or Modulation Error Ratio). Higher is better. Dropping SN
 
 ### Errors
 
-Correctable (FEC) and uncorrectable error counts as stacked bars.
+Correctable (FEC) and uncorrectable error counts as stacked bars. These are raw modem counters and may be cumulative since the modem restarted.
 
 - **Correctable errors** are normal in small numbers. They indicate noise that the modem's Forward Error Correction can handle.
-- **Uncorrectable errors** mean data was lost and had to be retransmitted. More than a few hundred per day is a problem. Spikes of 1,000+ between polls trigger an [Event Log](Features-Event-Log) entry.
+- **Uncorrectable errors** mean data was lost and had to be retransmitted. Growth over time is more informative than a single cumulative total. Spikes of 1,000+ between polls trigger an [Event Log](Features-Event-Log) entry.
+
+Some modems report only one counter type on particular channel families. DOCSight preserves every reported raw counter, but calculates the dashboard's uncorrectable-error share only from channels that report both counter types. Missing counters remain unknown rather than being treated as zero.
 
 **What to do**: If uncorrectable errors consistently appear on the same channel(s), use the [Channel Timeline](Features-Channel-Timeline) to identify the affected frequency. This helps your ISP's technician pinpoint the source of interference.
 

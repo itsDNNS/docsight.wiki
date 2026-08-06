@@ -23,7 +23,7 @@ Five metric cards form a responsive grid below the hero card:
 | **DS Power** | Downstream signal level (dBmV) with health badge and reference range bar |
 | **US Power** | Upstream transmit power (dBmV) with health badge and reference range bar |
 | **SNR** | Signal-to-noise ratio (dB) with health badge and reference range bar |
-| **Errors** | Uncorrectable and correctable error counts with health badge |
+| **Errors** | Uncorrectable-error share for channels with comparable counters, plus raw correctable and uncorrectable totals |
 | **Speed** | Latest speedtest result (download, upload, ping, jitter) with color coding against booked speed |
 
 Each card shows a health badge indicating the metric's status:
@@ -31,6 +31,15 @@ Each card shows a health badge indicating the metric's status:
 - **Tolerated** -- Outside ideal range but ISP considers acceptable; no action needed
 - **Marginal** -- Approaching problematic levels, worth monitoring
 - **Critical** -- Outside spec, likely affecting your connection
+
+### Error Counter Coverage
+
+Modems do not always report both correctable (FEC) and uncorrectable (CRC) counters for every downstream channel. DOCSight therefore keeps two views separate:
+
+- **Raw totals** include every channel that reports the respective counter.
+- **Uncorrectable error share** is calculated only from channels that report both counter types, so its numerator and denominator describe the same channel set.
+
+The Errors card shows how many downstream channels contribute to the share. A missing counter is treated as unknown, not as zero. If no channel reports both counter types, the share is unavailable while any reported raw totals remain visible.
 
 Click any card to expand per-channel details.
 
