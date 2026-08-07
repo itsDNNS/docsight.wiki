@@ -113,6 +113,7 @@ If your router uses a different subnet (e.g., `10.0.0.0/24`) than the modem's ma
 | **Sagemcom F@st 3896** | ⚠️ Untested | Usually at 192.168.100.1 |
 | **Hitron CODA-56** | ⚠️ Untested | No auth, usually at 192.168.100.1 |
 | **Compal CH7465 (Connect Box)** | ⚠️ Untested | Usually at 192.168.100.1 |
+| **Netgear CM1000** | ⚠️ Untested | Usually at 192.168.100.1 |
 | **Netgear CM3000** | ⚠️ Untested | Usually at 192.168.100.1 |
 | **Arris CM3500B** | ⚠️ Untested | HTTPS with self-signed certificate, usually at 192.168.100.1 |
 | **Arris SB6190** | ⚠️ Untested | Legacy TLS certificate, usually at 192.168.100.1 |

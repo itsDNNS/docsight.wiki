@@ -33,6 +33,7 @@ Copy `.env.example` to `.env` and edit:
 | `vodafone_station` | Vodafone Station (CGA/TG) | `http://192.168.0.1` | Username + password |
 | `ch7465` | Compal CH7465 (Connect Box) | `http://192.168.100.1` | Username + password |
 | `ch7465_play` | Compal CH7465 (Play/UPC) | `http://192.168.0.1` | Password only |
+| `cm1000` | Netgear CM1000 | `http://192.168.100.1` | Username + password |
 | `cm3000` | Netgear CM3000 | `http://192.168.100.1` | Username + password |
 | `cm3500` | Arris CM3500B | `https://192.168.100.1` | Username + password |
 | `surfboard` | Arris SURFboard (S33/S34/SB8200) | `https://192.168.100.1` | Username + password |

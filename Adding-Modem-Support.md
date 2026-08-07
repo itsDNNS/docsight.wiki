@@ -7,6 +7,7 @@ DOCSight supports multiple cable modems through a class-based driver architectur
 | Modem | Driver Key | Auth Method |
 |---|---|---|
 | Arris CM3500B | `cm3500` | Form POST (IP-based session, HTTPS required) |
+| Netgear CM1000 | `cm1000` | HTTP Basic, with local Genie form fallback |
 | Netgear CM3000 | `cm3000` | Direct status page, with `Login.htm` form fallback on newer firmware |
 | AVM FRITZ!Box (Cable) | `fritzbox` | SID-based session |
 | Technicolor TC4400 | `tc4400` | HTTP Basic Auth |

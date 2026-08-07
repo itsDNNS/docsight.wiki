@@ -6,7 +6,7 @@
 
 DOCSight monitors your DOCSIS cable connection around the clock, detects problems before you notice them, and helps you build evidence when your ISP falls short. It is a self-hosted evidence system first, not just another dashboard, with live diagnostics, long-term trends, incident documentation, and complaint-ready workflows.
 
-**Self-hosted** • **Demo mode** • **Complaint-ready exports** • **16 modem families** • **Home Assistant + MQTT** • **MIT licensed**
+**Self-hosted** • **Demo mode** • **Complaint-ready exports** • **20 modem families** • **Home Assistant + MQTT** • **MIT licensed**
 
 ## Getting Started
 
@@ -59,7 +59,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 
 ## Supported Modems
 
-DOCSight supports 16 modem types across multiple manufacturers. Select your modem in the setup wizard or set `MODEM_TYPE` in your environment. See [Configuration](Configuration) for details.
+DOCSight supports 20 modem families across multiple manufacturers. Select your modem in the setup wizard or set `MODEM_TYPE` in your environment. See [Configuration](Configuration) for details.
 
 | Manufacturer | Models | DOCSIS |
 |---|---|---|
@@ -70,7 +70,7 @@ DOCSight supports 16 modem types across multiple manufacturers. Select your mode
 | **Sagemcom** | F@st 3896 (Tele2, DNA, Ziggo) | 3.0 / 3.1 |
 | **Vodafone** | Station CGA/TG, Ultra Hub 7 | 3.0 / 3.1 |
 | **Hitron** | CODA-56 | 3.1 |
-| **Netgear** | CM3000 | 3.1 |
+| **Netgear** | CM1000, CM3000 | 3.1 |
 
 Your modem not listed? See [Requesting Modem Support](Requesting-Modem-Support).
 

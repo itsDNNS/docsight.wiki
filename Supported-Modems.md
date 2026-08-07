@@ -1,6 +1,6 @@
 # Supported Modems
 
-DOCSight supports 15 built-in cable modem drivers plus a Generic Router mode through dedicated drivers. Each driver handles the modem's specific authentication protocol and data format.
+DOCSight supports multiple built-in cable modem drivers plus a Generic Router mode. Each driver handles the modem's specific authentication protocol and data format.
 
 ## Driver Overview
 
@@ -12,6 +12,7 @@ DOCSight supports 15 built-in cable modem drivers plus a Generic Router mode thr
 | [Vodafone Station](Modem-Vodafone-Station) | `vodafone_station` | 3.0 + 3.1 | Auto-detect (CGA/TG) | No | [Two hardware platforms](Modem-Vodafone-Station#two-completely-different-hardware-platforms) |
 | [Compal CH7465](Modem-Compal-CH7465) | `ch7465` | 3.0 | XML + SHA-256 session | No | [Token refresh per request](Modem-Compal-CH7465#session-token-refresh-per-request) |
 | [Compal CH7465 (Play)](Modem-Compal-CH7465) | `ch7465_play` | 3.0 | XML + plaintext session | No | [Separate firmware variant](Modem-Compal-CH7465#two-firmware-variants) |
+| [Netgear CM1000](Modem-Netgear-CM1000) | `cm1000` | 3.1 | HTTP Basic + form fallback | No | [JavaScript values with HTML-table fallback](Modem-Netgear-CM1000#channel-data-formats) |
 | [Netgear CM3000](Modem-Netgear-CM3000) | `cm3000` | 3.1 | Direct status page + form fallback | No | [JS variable parsing](Modem-Netgear-CM3000#javascript-variable-parsing) |
 | [Arris CM3500B](Modem-Arris-CM3500B) | `cm3500` | 3.1 | Form POST | Yes | [Auto HTTPS upgrade](Modem-Arris-CM3500B#https-with-self-signed-certificate) |
 | [Arris SURFboard](Modem-Arris-SURFboard) | `surfboard` | 3.1 | HNAP1 HMAC (SHA256/MD5 auto-detect) + HTML fallback | HTTPS preferred, HTTP fallback | [Single session per IP](Modem-Arris-SURFboard#single-session-per-ip) |
@@ -32,7 +33,7 @@ Modems expose DOCSIS data in various formats. The driver handles all parsing.
 | JSON APIs | Ultra Hub 7, Vodafone Station (CGA), SURFboard primary HNAP path, Hitron, Sagemcom |
 | HTML table scraping | TC4400, CM3500B, CM8200A, SB6141, SB6190, CGM4981COM, SURFboard fallback |
 | XML APIs | CH7465 (both variants) |
-| JavaScript variable extraction | CM3000 |
+| JavaScript variable extraction | CM1000, CM3000 |
 | HTML + embedded JS arrays | Vodafone Station (TG) |
 | Legacy module | FRITZ!Box |
 
