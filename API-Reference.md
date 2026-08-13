@@ -176,6 +176,8 @@ Each period includes:
 | GET | `/api/report?days=7` | Yes | Generate a PDF evidence package for the selected rolling period |
 | GET | `/api/complaint?days=7` | Yes | Generate ISP complaint letter text |
 
+Both endpoints also accept an exact timezone-aware report window with paired `from` and `to` parameters, for example `/api/report?from=2026-06-10T18:00:00Z&to=2026-06-10T23:00:00Z`. Use either `days` or `from`/`to`, never both. Exact windows are normalized to UTC and limited to 90 days.
+
 ### Comparison-Aware Report Parameters
 
 Both `/api/report` and `/api/complaint` can include active before/after comparison data with:
@@ -190,6 +192,8 @@ Both `/api/report` and `/api/complaint` can include active before/after comparis
 | Parameter | Type | Description |
 |---|---|---|
 | `days` | int | Report period, clamped to 1-90 |
+| `from` | ISO-8601 timestamp | Exact report-window start; requires `to` and a timezone |
+| `to` | ISO-8601 timestamp | Exact report-window end; requires `from` and a timezone |
 | `lang` | string | Language code |
 | `name` | string | Customer name |
 | `number` | string | Customer or contract number |
@@ -201,6 +205,8 @@ Both `/api/report` and `/api/complaint` can include active before/after comparis
 
 - `text`
 - `lang`
+- `window.from`
+- `window.to`
 
 ## BNetzA Measurements
 

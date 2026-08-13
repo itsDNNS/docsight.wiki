@@ -9,8 +9,8 @@ This guide helps you file an effective complaint with your ISP when experiencing
 Use DOCSight's **File Complaint** feature:
 
 1. Navigate to **Documentation** → **File Complaint**
-2. Choose the evidence period you want to cover
-3. Review the evidence preview before generating anything
+2. Choose the evidence period you want to cover. If you start from **Evidence Journey**, DOCSight keeps that exact incident or custom time window fixed for the complaint letter and PDF package.
+3. Review the visible problem window and evidence readiness before generating anything. Use **Change problem window** to return to Evidence Journey instead of silently switching to a rolling period.
 4. Check the quality checklist for the data DOCSight can include, such as signal history, events, speed tests, BQM graphs, BNetzA measurements, journal entries, and incident context
 5. If you already ran a **Before/After Comparison**, enable it in the complaint dialog to attach the active comparison period, deltas, and health distribution
 6. Click **Build evidence package**
@@ -18,6 +18,8 @@ Use DOCSight's **File Complaint** feature:
 8. Optionally attach screenshots from DOCSight when your ISP portal accepts extra images
 
 You can also open the complaint flow directly from the **Before/After Comparison** view via **Use in Complaint Letter** when you want to highlight degradation between two periods.
+
+Opening **File Complaint** directly keeps the rolling-day selector. Before/after comparisons and BNetzA measurements are optional supporting evidence; they do not replace the selected report window.
 
 ## Step 2: Where to Send
 
