@@ -2,6 +2,8 @@
 
 DOCSight can publish all channel data to Home Assistant via MQTT Auto-Discovery. This is entirely optional and not required to use DOCSight.
 
+> **Home Assistant OS / Supervised:** The unofficial [DOCSight add-on repository](https://github.com/lennard0711/ha-docsight-addon) provides installation through the add-on store and sidebar access via Ingress. With the Mosquitto add-on, it can discover MQTT credentials automatically, so manual broker settings below are only needed for a custom setup. It is maintained independently from DOCSight; see [Community Apps](Community-Apps) for details.
+
 ## Setup
 
 1. Make sure you have an MQTT broker running (e.g., Mosquitto)

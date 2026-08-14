@@ -1,8 +1,26 @@
 # Community Apps
 
-Third-party applications built by the community that integrate with DOCSight. These are independent projects not maintained by DOCSight.
+Third-party apps, integrations, and packaging projects built by the community around DOCSight. These are independent projects not maintained by DOCSight.
 
 > **Note:** DOCSight itself ships as a mobile-first PWA that you can install to your home screen on any device. If you have feedback or feature requests for the built-in interface, please [open an issue](https://github.com/itsDNNS/docsight/issues).
+
+---
+
+## DOCSight Home Assistant Add-on
+
+An unofficial Home Assistant Supervisor add-on repository for DOCSight, maintained by [@lennard0711](https://github.com/lennard0711). It lets Home Assistant OS and Supervised users install DOCSight from the add-on store without setting up Docker separately.
+
+- Home Assistant sidebar integration via Ingress, with optional direct port access
+- Automatic MQTT credential discovery through the Supervisor when the Mosquitto add-on is available
+- `aarch64` and `amd64` images based on DOCSight release tags
+- Cold-backup support so persistent add-on data is included consistently in Home Assistant backups
+- Optional companion add-on for Speedtest Tracker
+
+**Repository:** [lennard0711/ha-docsight-addon](https://github.com/lennard0711/ha-docsight-addon)
+
+**Discussion:** [#790](https://github.com/itsDNNS/docsight/discussions/790)
+
+This is an independent community wrapper. Please report installation, packaging, or update issues in the [add-on repository](https://github.com/lennard0711/ha-docsight-addon/issues). DOCSight product issues still belong in the [DOCSight issue tracker](https://github.com/itsDNNS/docsight/issues).
 
 ---
 
