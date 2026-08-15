@@ -206,8 +206,9 @@ docker compose up -d
 2. Go to **Project** in the left sidebar
 3. Click **Create**
 4. Set **Project name** to `docsight`
-5. Set **Source** to **"Create compose.yml"**
-6. Paste this into the editor:
+5. Under **Path**, choose or create a persistent project directory that you can find and back up later, such as `docker/docsight` on the desired volume
+6. Set **Source** to **"Create compose.yml"**
+7. Paste this into the editor:
 
 ```yaml
 services:
@@ -218,19 +219,16 @@ services:
     ports:
       - "8765:8765"
     volumes:
-      - docsight_data:/data
+      - ./data:/data
     cap_add:
       - NET_RAW
     environment:
       - TZ=Europe/Berlin  # fallback; timezone is configurable via the web UI
-
-volumes:
-  docsight_data:
 ```
 
-7. Click **Next**, then **Done**
+8. Click **Next**, then **Done**
 
-The container will download and start automatically.
+The container will download and start automatically. DOCSight stores its configuration and monitoring history in the `data` directory inside the selected project directory. Because this is a host directory rather than a project-created Docker volume, the data remains when the project or container is recreated.
 
 **Open DOCSight:** Go to **http://YOUR-NAS-IP:8765** in your browser (e.g. `http://192.168.1.10:8765`).
 
@@ -444,7 +442,7 @@ Click **Complete Setup**. DOCSight starts monitoring immediately. Your dashboard
 
 ## Updating DOCSight
 
-Your configuration and history are stored in the Docker volume mounted at `/data`. Recreating the container keeps this data as long as you retain the same volume or bind mount. For additional safety, create a [backup](Backup-and-Restore) before updating.
+Your configuration and history are stored in the named volume or bind mount attached at `/data`. Recreating the container keeps this data as long as you retain the same storage. For additional safety, create a [backup](Backup-and-Restore) before updating.
 
 ### Terminal (Docker CLI)
 
@@ -466,12 +464,16 @@ docker compose up -d
 
 The Synology installation described above runs DOCSight as a **Project**. Updating the image and rebuilding the project are separate steps. Synology documents these actions in its [Image](https://kb.synology.com/en-global/DSM/help/ContainerManager/docker_image?version=7) and [Project](https://kb.synology.com/en-global/DSM/help/ContainerManager/docker_project?version=7) guides.
 
-Optional rollback preparation (requires SSH): if the project's `image:` line still uses `ghcr.io/itsdnns/docsight:latest`, create this local tag **before** downloading the update:
+Container Manager may not show **Image** → **Action** → **Update** for images pulled from GHCR by a Compose project. This is a known Container Manager/GHCR limitation; it does not necessarily mean that your update interval or a DOCSight setting is wrong.
+
+Optional rollback preparation (requires SSH): before any Synology update, if the project's `image:` line still uses `ghcr.io/itsdnns/docsight:latest`, create this local tag **before** downloading the update:
 
 ```bash
 DOCKER=/var/packages/ContainerManager/target/usr/bin/docker
 sudo "$DOCKER" image tag ghcr.io/itsdnns/docsight:latest docsight:rollback
 ```
+
+#### When Image → Update is available
 
 1. Open **Container Manager** → **Image**.
 2. Select `ghcr.io/itsdnns/docsight:latest`.
@@ -480,24 +482,53 @@ sudo "$DOCKER" image tag ghcr.io/itsdnns/docsight:latest docsight:rollback
 5. Choose **Action** → **Stop**. In a German DSM interface, this action is labelled **Beenden**.
 6. Choose **Action** → **Build**. In a German DSM interface, this action is labelled **Erstellen**.
 7. When the build finishes, choose **Action** → **Start** (**Starten** in German).
+8. Complete the shared post-update checks below.
 
-> [!IMPORTANT]
-> Do not use **Clean** or **Delete** for an update. These actions can remove project resources, and their confirmation dialogs may offer to remove volumes. The project from this guide mounts the Compose volume `docsight_data` at `/data`. Docker normally stores it with a project prefix, such as `docsight_docsight_data`. Keeping this volume preserves your configuration and measurement history.
+#### When Image → Update is missing
 
-After the update:
+First check the project's Compose file to see how `/data` is mounted.
 
-1. Confirm that the project and the `docsight` container show **Running**.
-2. Open **Container** → **docsight** → **Log** and check for startup errors.
-3. Open DOCSight and verify that your settings and historical measurements are still present.
+> [!WARNING]
+> **Named-volume installations:** if the left side of the `/data` mount is a Docker volume name rather than a host path such as `./data` or `/volume1/...`, do not use **Project → Clean** or **Project → Delete** for an update. Synology may remove the project-created volume, including all DOCSight configuration and monitoring history. Use the safe SSH update below instead; no data migration is required for updates.
 
-If Container Manager does not offer the image update, use SSH from the project directory shown in the project settings. The commands below use the project name `docsight` from this guide; if you chose another name, replace `docsight` after `-p` with that exact project name.
+A legacy named-volume installation typically looks like this:
+
+```yaml
+services:
+  docsight:
+    volumes:
+      - docsight_data:/data
+
+volumes:
+  docsight_data:
+```
+
+**Installations using a bind mount such as `./data:/data`:** use this UI-only fallback. The new-installation example above qualifies because the left side of the mount is a host path, not a Docker volume name.
+
+1. Download a current [DOCSight backup](Backup-and-Restore) and keep it outside the project directory.
+2. **Only when `/data` uses a verified bind mount such as `./data:/data`:** open **Project** → select **docsight** → **Action** → **Clean**.
+3. Open **Image** and delete the old `ghcr.io/itsdnns/docsight:latest` image if it is still listed.
+4. Return to **Project** → select **docsight** → **Action** → **Build**.
+5. When the build finishes, choose **Action** → **Start**.
+6. Complete the post-update checks below, including verifying your settings and historical measurements.
+
+This fallback is safe only for the bind mount because **Clean** removes project-created Docker volumes, but it does not remove the host `data` directory inside the selected project directory.
+
+Because this fallback deletes the old image, image rollback is unavailable unless you created the optional SSH rollback tag first. The downloaded DOCSight backup protects your data; it is not a copy of the old image.
+
+#### Safe SSH update
+
+Use this route for an existing named-volume installation when **Image** → **Update** is missing. Run it from the project directory shown in the project settings. The commands use the project name `docsight` from this guide; if you chose another name, replace `docsight` after `-p` with that exact project name.
 
 ```bash
 cd <PROJECT-DIRECTORY>
 sudo /var/packages/ContainerManager/target/usr/bin/docker compose -p docsight up -d --pull always --force-recreate
 ```
 
-This command pulls the current image and recreates the container while retaining the Compose configuration and `docsight_data` volume.
+This pulls the current image and recreates the container while retaining the existing `/data` bind mount or named volume.
+
+> [!IMPORTANT]
+> If DOCSight appears empty after recreation, stop and verify the exact project name after `-p`. The old named volume should still exist.
 
 If the installed Compose version does not recognize `--pull`, use:
 
@@ -505,6 +536,16 @@ If the installed Compose version does not recognize `--pull`, use:
 sudo /var/packages/ContainerManager/target/usr/bin/docker compose -p docsight pull
 sudo /var/packages/ContainerManager/target/usr/bin/docker compose -p docsight up -d --force-recreate
 ```
+
+After either SSH route, complete the shared post-update checks below.
+
+#### Post-update checks
+
+After the update:
+
+1. Confirm that the project and the `docsight` container show **Running**.
+2. Open **Container** → **docsight** → **Log** and check for startup errors.
+3. Open DOCSight and verify that your settings and historical measurements are still present.
 
 #### Rollback
 
@@ -616,7 +657,7 @@ docker logs docsight --tail 30
 
 Common causes:
 - Port conflict (see above)
-- Corrupt config: remove the volume and start fresh with `docker volume rm docsight_data` (this deletes all stored data!)
+- Corrupt config: restore a current [DOCSight backup](Backup-and-Restore). Starting fresh requires intentionally removing the storage mounted at `/data` and deletes all stored data; follow the **Uninstalling** section and verify the storage type first.
 
 </details>
 
@@ -673,7 +714,12 @@ Click the **docsight** icon → **Remove**. Check **Also remove image** if you w
 
 ### Synology
 
-Go to **Container Manager** → **Project** → select **docsight** → **Action** → **Delete**.
+Before removing data, download a current [DOCSight backup](Backup-and-Restore) and keep it outside the project directory.
+
+Go to **Container Manager** → **Project** → select **docsight** → **Action** → **Delete** to remove the project.
+
+- **New bind-mount installs (`./data:/data`):** Project deletion does not necessarily remove the host folder. Only if you intend to erase all DOCSight configuration and history, use File Station to verify the selected project directory and delete its `data` folder.
+- **Legacy named-volume installs (`docsight_data:/data`):** Only if you intend to erase all DOCSight configuration and history, verify the associated named volume in Container Manager and remove it if it still exists.
 
 ### Portainer
 
