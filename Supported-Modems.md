@@ -16,6 +16,7 @@ DOCSight supports multiple built-in cable modem drivers plus a Generic Router mo
 | [Netgear CM3000](Modem-Netgear-CM3000) | `cm3000` | 3.1 | Direct status page + form fallback | No | [JS variable parsing](Modem-Netgear-CM3000#javascript-variable-parsing) |
 | [Arris CM3500B](Modem-Arris-CM3500B) | `cm3500` | 3.1 | Form POST | Yes | [Auto HTTPS upgrade](Modem-Arris-CM3500B#https-with-self-signed-certificate) |
 | [Arris SURFboard](Modem-Arris-SURFboard) | `surfboard` | 3.1 | HNAP1 HMAC (SHA256/MD5 auto-detect) + HTML fallback | HTTPS preferred, HTTP fallback | [Single session per IP](Modem-Arris-SURFboard#single-session-per-ip) |
+| Arris SURFboard SB8200 (CBN firmware) | `sb8200_cbn` | 3.1 | XML + AES-256-CBC login envelope | Yes | `SB8200v3` units serving the CBN web UI instead of HNAP1 |
 | [Arris CM8200A](Modem-Arris-CM8200A) | `cm8200` | 3.1 | Base64 query string | Yes | [Malformed cookies](Modem-Arris-CM8200A#unusual-cookie-authentication) |
 | [Arris SB6141](Modem-Arris-SB6141) | `sb6141` | 3.0 | None | No | [Transposed tables](Modem-Arris-SB6141#transposed-html-tables) |
 | [Arris SB6190](Modem-Arris-SB6190) | `sb6190` | 3.0 | Base64 CGI + CSRF nonce | Yes | [Legacy TLS cert](Modem-Arris-SB6190#https-with-legacy-tls-certificate) |
@@ -32,7 +33,7 @@ Modems expose DOCSIS data in various formats. The driver handles all parsing.
 |---|---|
 | JSON APIs | Ultra Hub 7, Vodafone Station (CGA), SURFboard primary HNAP path, Hitron, Sagemcom |
 | HTML table scraping | TC4400, CM3500B, CM8200A, SB6141, SB6190, CGM4981COM, SURFboard fallback |
-| XML APIs | CH7465 (both variants) |
+| XML APIs | CH7465 (both variants), SB8200 (CBN firmware) |
 | JavaScript variable extraction | CM1000, CM3000 |
 | HTML + embedded JS arrays | Vodafone Station (TG) |
 | Legacy module | FRITZ!Box |
@@ -47,6 +48,8 @@ Modems expose DOCSIS data in various formats. The driver handles all parsing.
 | OFDMA Upstream | - | All 3.1 modems |
 
 DOCSIS 3.0 only: CH7465 (both variants), SB6141, SB6190
+
+No OFDMA upstream: SB8200 (CBN firmware) - the observed firmware reports no active OFDMA rows, so the lane is left unsupported rather than guessed.
 
 ## Don't See Your Modem?
 
