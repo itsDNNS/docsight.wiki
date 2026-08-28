@@ -32,6 +32,7 @@
 
 - [Incident Journal](Features-Incident-Journal)
 - [Correlation Analysis](Features-Correlation-Analysis)
+- [German TKG Compensation](Features-TKG-Compensation)
 - [Filing a Complaint](Filing-a-Complaint)
 - [LLM Export](Features-LLM-Export)
 

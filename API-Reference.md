@@ -208,6 +208,24 @@ Both `/api/report` and `/api/complaint` can include active before/after comparis
 - `window.from`
 - `window.to`
 
+## German TKG Compensation
+
+These authenticated module endpoints manage local claim drafts and the calculation described in [German TKG Compensation](Features-TKG-Compensation).
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/de-tkg/candidates` | Yes | List capability-gated outage and incident proposals; proposals remain unconfirmed |
+| GET | `/api/de-tkg/claims` | Yes | List local German TKG claim drafts |
+| POST | `/api/de-tkg/claims` | Yes | Create a local claim draft |
+| GET | `/api/de-tkg/claims/<id>` | Yes | Read one claim draft |
+| PUT | `/api/de-tkg/claims/<id>` | Yes | Update facts, letter text, or status; fact changes invalidate derived output |
+| DELETE | `/api/de-tkg/claims/<id>` | Yes | Explicitly delete a claim draft |
+| POST | `/api/de-tkg/claims/<id>/calculate` | Yes | Calculate confirmed complete-outage days and missed appointments with the stored rules version |
+| GET | `/api/de-tkg/claims/<id>/letter` | Yes | Retrieve the current generated letter; add `?download=1` to download it as `.txt` |
+| POST | `/api/de-tkg/claims/<id>/letter` | Yes | Generate or update the editable German provider letter |
+
+Monitoring and incident data never confirm claim facts automatically. The core claim, calculation, letter, copy, and `.txt` flow remains available without the optional supporting modules.
+
 ## BNetzA Measurements
 
 | Method | Path | Auth | Description |

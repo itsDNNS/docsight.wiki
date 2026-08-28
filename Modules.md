@@ -29,6 +29,7 @@ These ship with every DOCSight installation:
 | **Incident Journal** | Document ISP issues with icons, attachments, incident groups, and export | Analysis |
 | **MQTT** | Home Assistant auto-discovery with per-channel sensors | Integration |
 | **Reports** | Generate complaint letters and technical PDF reports | Analysis |
+| **DE · TKG Compensation** | Calculate a prospective German § 58 TKG claim from user-confirmed complete-outage days or missed appointments ([details](Features-TKG-Compensation)) | Analysis |
 | **Smokeping** | Live latency graphs from your Smokeping instance | Integration |
 | **Speedtest** | Speed test history from Speedtest Tracker | Integration |
 | **Modulation Performance** | Per-protocol-group modulation health index with intraday channel drill-down ([details](Features-Modulation-Performance)) | Analysis |

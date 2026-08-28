@@ -38,6 +38,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 ### Documentation & Evidence
 - **[Incident Journal](Features-Incident-Journal)** -- Track ISP issues with attachments and Excel/CSV import
 - **[Correlation Analysis](Features-Correlation-Analysis)** -- Signal, speed, and events on one timeline
+- **[German TKG Compensation](Features-TKG-Compensation)** -- Confirm complete-outage days or missed appointments, review the versioned § 58 TKG calculation, and export an editable German provider letter locally
 - **[Filing a Complaint](Filing-a-Complaint)** -- Generate ISP complaint letters with your data as evidence, including active comparison results
 - **[LLM Export](Features-LLM-Export)** -- Structured report for AI-assisted analysis
 
@@ -77,6 +78,8 @@ Your modem not listed? See [Requesting Modem Support](Requesting-Modem-Support).
 ## Common Goals
 
 **"My internet is slow and I want proof"** -- Start with [Before/After Comparison](Features-Before-After-Comparison) or [Correlation Analysis](Features-Correlation-Analysis), upload your [BNetzA measurement](Features-BNetzA), then [file a complaint](Filing-a-Complaint).
+
+**"My connection was completely unavailable or a technician missed an appointment"** -- Use the [German TKG Compensation](Features-TKG-Compensation) assistant to confirm the facts, inspect the prospective § 58 TKG calculation, and prepare an editable German letter.
 
 **"I want my Home Assistant to know about my connection"** -- See [Home Assistant Integration](Home-Assistant) for MQTT setup and sensor list.
 

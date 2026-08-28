@@ -338,6 +338,8 @@ If your ISP doesn't respond or resolve the issue, escalate to the **Bundesnetzag
 - Extraordinary termination: §314 BGB (persistent non-delivery)
 - The Bundesnetzagentur can force the ISP to fix the issue or allow contract termination
 
+For a complete outage or a missed service or installation appointment, DOCSight's [German TKG Compensation](Features-TKG-Compensation) assistant can calculate a prospective claim under § 58(3) or § 58(4) TKG and prepare an editable German provider letter. The assistant does not cover slow or reduced service and does not replace legal advice.
+
 ---
 
 ## Step 4: Legal Action (Last Resort)
