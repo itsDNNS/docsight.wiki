@@ -1,6 +1,6 @@
-# German TKG Compensation
+# Check Compensation for Outages or Missed Appointments
 
-DOCSight includes a Germany-specific assistant for documenting and calculating a prospective compensation claim under **§ 58(3) and § 58(4) TKG**. It works locally, keeps every legally relevant fact under your control, and produces an editable German letter for your provider.
+If your internet or telephone service failed completely, or your provider missed an agreed service appointment, German law may entitle you to compensation. DOCSight guides you through the details, calculates a possible amount, and creates an editable German letter for your provider. Your data stays on your DOCSight system.
 
 > This is a calculation and documentation aid, not legal advice or a promise that a provider or court will accept a claim.
 
@@ -29,16 +29,18 @@ For a missed-appointment-only claim, you only need the monthly fee and the numbe
 
 ## Five-Step Workflow
 
-### 1. Choose a Window
+### 1. Start with an Outage Period or Missed Appointment
 
-Open **DE · TKG compensation** in the DOCSight sidebar.
+Open **Check possible compensation** in the DOCSight sidebar. The first page explains the two supported situations and what DOCSight will do for you.
 
-You can:
+For a complete outage, you can:
 
-- enter an outage window manually, or
-- load proposals from enabled supporting modules such as Connection Monitor or Incident Journal.
+- enter the outage period manually, or
+- let DOCSight search enabled local data such as Connection Monitor or Incident Journal for a possible outage period.
 
-Proposals are never accepted as legal facts automatically. Check the dates and continue only with a period you recognize. An open incident or timeout sequence remains marked as ongoing; DOCSight does not infer a restoration date.
+For a missed-appointment-only claim, leave the outage period blank and continue to the details.
+
+A detected outage period is never accepted as a legal fact automatically. Check the dates and continue only with a period you recognize. An open incident or timeout sequence remains marked as ongoing; DOCSight does not infer a restoration date.
 
 ### 2. Confirm the Facts
 
@@ -92,7 +94,7 @@ DOCSight does not send the letter, contact the provider, scrape a provider porta
 
 The core workflow remains available when Reports, Evidence Journey, Incident Journal, Connection Monitor, or BNetzA are disabled.
 
-When enabled, these modules can provide supporting proposals or evidence links:
+When enabled, these modules can provide detected outage periods or evidence links:
 
 - **Connection Monitor:** possible outage windows from local timeout data
 - **Incident Journal:** possible periods from user-created incidents
