@@ -118,6 +118,8 @@ Treat exported letters and evidence packages as private documents and review the
 
 Every calculation records its rules version and displays the source links used by that version. The initial built-in ruleset is `de-tkg58-2026.1`.
 
+Inside DOCSight, open **Glossary → Rights under TKG § 57 and § 58** for a plain-language summary followed by an expandable German appendix containing the complete § 58 and § 57 Abs. 4.
+
 Primary sources:
 
 - [§ 58 TKG](https://www.gesetze-im-internet.de/tkg_2021/__58.html)
