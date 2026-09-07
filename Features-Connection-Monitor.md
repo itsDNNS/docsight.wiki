@@ -17,27 +17,24 @@ Cable internet issues are often intermittent -- your connection drops for 30 sec
 
 ### Dashboard Card
 
-A compact card on the main dashboard shows the current state across all targets:
+A compact card on the main dashboard summarizes recent observations from enabled targets:
 
 | Metric | Description |
 |---|---|
-| **Avg Latency** | Average response time across all targets |
-| **Packet Loss** | Percentage of failed probes in the last 60 seconds |
+| **Avg Latency** | Average of the observed targets' average response times |
+| **Packet Loss** | Average of the observed targets' packet-loss percentages in the last 60 seconds |
+
+Targets without recent samples do not count as healthy or dilute packet loss. A healthy badge requires observations for every enabled target. If the summary request fails, the card clears stale readings. The card does not show jitter; latency ranges are not jitter measurements.
 
 ### Detail View
 
 The dedicated Connection Monitor view (sidebar > Connection Monitor) provides:
 
-#### Stats Cards
-
-Top-level KPIs for the selected time range: average latency, packet loss percentage, and sample count.
-
 #### Per-Target Statistics
 
-A comparison table showing each target's average latency, P95 latency, packet loss, and sample count. Includes automatic diagnostics:
+A comparison table showing each target's average latency, P95 latency, packet loss, and sample count for the selected range. Values come from the backend range statistics, not from recomputing percentiles over chart buckets. Missing measurements appear as dashes rather than healthy readings.
 
-- **External issue** -- Gateway is fine but external targets show packet loss
-- **Internal/ISP issue** -- Gateway is also affected
+The detail view does not combine targets into top-level KPI cards or infer internal/external faults from private IP addresses. Compare observations for each target; an address alone does not establish its network role or the cause of a failure.
 
 #### Combined Latency Chart
 
@@ -51,10 +48,6 @@ A PingPlotter-style chart showing latency for all targets on a single timeline w
 | Red | > 100 ms | Poor |
 
 Timeout markers (red dots) highlight failed probes.
-
-#### Availability Band
-
-A compact color bar showing uptime vs. downtime across the selected time range.
 
 #### Outage Log
 
