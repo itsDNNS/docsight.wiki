@@ -21,15 +21,16 @@ The export is a self-contained markdown document with tables and context an LLM 
 
 | Section | Content |
 |---|---|
-| **Overview** | ISP name, tariff, current health status, active issues |
+| **Overview** | ISP name, modem-reported connection speed, current health status, active issues |
 | **Summary** | Aggregated downstream/upstream metrics: channel count, power, SNR, error totals |
 | **Downstream Channels** | Per-channel table with frequency, power, SNR, modulation, DOCSIS version, error counters, and health |
 | **Upstream Channels** | Per-channel table with frequency, power, modulation, multiplex type, DOCSIS version, and health |
-| **Events** | Recent events with severity, type, and message |
+| **Events** | Events from the last 48 hours in full mode or 6 hours in update mode, with severity, type, and message |
 | **Speedtest Results** | Recent download, upload, ping, jitter, and packet-loss results |
 | **Incident Journal** | Full mode can include documented entries and incident context |
-| **Cross-Source Correlation** | Links speedtest results with signal health at the time of each test |
 | **Reference Values** | DOCSIS thresholds so the receiving tool understands what DOCSight considers good or bad |
+
+Speedtest results and modem diagnostics remain independent observations. The export does not assign a nearby modem snapshot's health to a speedtest. The 48-hour and 6-hour windows apply to events, not to every source in the report. The `/api/export` response remains a JSON object with a `text` field.
 
 ## Privacy and Redaction
 
@@ -49,7 +50,7 @@ The export ends with practical questions for the receiving tool:
 
 1. Overall connection health assessment
 2. Channels that need attention, with reasons
-3. Error-rate analysis and whether it indicates a problem
+3. Interpret reported error counts without inferring error rates unless a measurement interval and denominator are available
 4. Specific recommendations to improve connection quality
 
 Use the answer as a second opinion. DOCSight remains the source of truth for the raw local data.

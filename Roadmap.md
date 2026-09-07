@@ -97,7 +97,7 @@ Released in v2026-03-06
 - Multi-Day Overview -- Stacked distribution bars and dual-axis health/low-QAM trend (7d/30d)
 - Intraday Channel Drill-Down -- Per-channel modulation timelines with degradation summaries
 - Low-QAM Exposure KPI -- Percentage of time at or below configurable threshold
-- Sample Density Indicator -- Actual vs expected sample count with quality percentage
+- Sample Density Indicator -- Originally compared actual and expected sample counts; replaced by a neutral observed sample count in [#847](https://github.com/itsDNNS/docsight/pull/847)
 
 ## Before/After Comparison
 

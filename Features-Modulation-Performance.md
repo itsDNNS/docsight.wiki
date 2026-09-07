@@ -39,9 +39,15 @@ This means:
 
 The percentage of observations at or below a configurable threshold (default: 16QAM). A high value means the line spent significant time in a degraded state.
 
-### Sample Density
+### Samples
 
-Shows how many polling samples were actually collected versus how many were expected. A density below 80% means gaps in the data -- the numbers are still valid but may miss short degradation events.
+Shows the actual number of polling samples collected for the selected period. This is an observation count, not a completeness percentage: the observations alone cannot establish how many polls should have been collected or whether gaps hide degradation.
+
+### Calculated SC-QAM Capacity
+
+The capacity cards show current, minimum, average, and maximum calculated Layer-1 SC-QAM gross capacity for the selected period. Coverage counts and warnings identify unsupported channels, including OFDM/OFDMA when their capacity cannot be calculated. Partial coverage remains a warning.
+
+These estimates are not speedtest throughput or tariff speed. DOCSight does not compare them with booked or modem-reported connection speeds to judge whether a tariff is met.
 
 ## Two Views
 
@@ -89,3 +95,5 @@ All health indices and modulation statistics are estimates based on periodic pol
 | GET | `/api/modulation/trend?direction=us&days=7` | Legacy trend data (health + low-QAM % per day) |
 
 See [API Reference](API-Reference#modulation-performance) for full details.
+
+Distribution responses retain `sample_count` but no longer include `expected_samples` or `sample_density`. Capacity history no longer includes `tariff_mbps`, `tariff_met_sample_count`, `below_tariff_sample_count`, or `tariff_met_pct`; its status is `observed` or `unavailable`.
