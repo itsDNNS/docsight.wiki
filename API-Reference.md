@@ -214,7 +214,7 @@ These authenticated module endpoints manage local claim drafts and the calculati
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/de-tkg/candidates` | Yes | List capability-gated outage and incident proposals; proposals remain unconfirmed |
+| GET | `/api/de-tkg/context` | Yes | Return optional-module capabilities, configured local date, and available customer defaults; no outage discovery |
 | GET | `/api/de-tkg/claims` | Yes | List local German TKG claim drafts |
 | POST | `/api/de-tkg/claims` | Yes | Create a local claim draft |
 | GET | `/api/de-tkg/claims/<id>` | Yes | Read one claim draft |
@@ -224,7 +224,9 @@ These authenticated module endpoints manage local claim drafts and the calculati
 | GET | `/api/de-tkg/claims/<id>/letter` | Yes | Retrieve the current generated letter; add `?download=1` to download it as `.txt` |
 | POST | `/api/de-tkg/claims/<id>/letter` | Yes | Generate or update the editable German provider letter |
 
-Monitoring and incident data never confirm claim facts automatically. The core claim, calculation, letter, copy, and `.txt` flow remains available without the optional supporting modules.
+The four-step assistant uses manually entered facts, confirmed days and details, a calculation, and letter editing with copy or `.txt` export. The core flow remains available without optional supporting modules. Customer defaults are empty when Reports is disabled or demo mode is active.
+
+The API still accepts `draft` and `completed` status values, although the assistant has no completion control or separate completed step. Generate a current letter before setting `completed`.
 
 ## BNetzA Measurements
 

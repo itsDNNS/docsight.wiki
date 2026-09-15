@@ -8,7 +8,7 @@ If your internet or telephone service failed completely, or your provider missed
 
 The built-in **DE · TKG compensation** module supports two independent claim types:
 
-- **Complete outage:** compensation for confirmed full local calendar days without the contracted service under § 58(3) TKG.
+- **Complete outage:** compensation under § 58(3) TKG, calculated from the complete-outage days you confirm.
 - **Missed service or installation appointment:** compensation under § 58(4) TKG, even when there was no complete outage.
 
 It does **not** treat slow, unstable, or reduced service as a complete outage. For performance shortfalls, use the official [Bundesnetzagentur Breitbandmessung](https://www.breitbandmessung.de/) procedure and DOCSight's [BNetzA integration](Features-BNetzA).
@@ -27,81 +27,66 @@ For a complete-outage claim, have the following information ready:
 
 For a missed-appointment-only claim, you only need the monthly fee and the number of service or installation appointments the provider missed. Do not count an appointment that you failed to attend. Leave the outage window blank.
 
-## Five-Step Workflow
+## Four-Step Workflow
 
-### 1. Start with an Outage Period or Missed Appointment
+### 1. Outage or Appointment
 
-Open **Check possible compensation** in the DOCSight sidebar. The first page explains the two supported situations and what DOCSight will do for you.
+Open **Check possible compensation** in the sidebar. Enter both bounds of the outage period manually, then select **Continue to details**. For a missed-appointment-only claim, leave both time fields blank.
 
-For a complete outage, you can:
+The assistant does not discover outage periods from Connection Monitor or Incident Journal. Enter the period you want to assess; you confirm the individual days in the next step.
 
-- enter the outage period manually, or
-- let DOCSight search enabled local data such as Connection Monitor or Incident Journal for a possible outage period.
+### 2. Details
 
-For a missed-appointment-only claim, leave the outage period blank and continue to the details.
+Enter the monthly fee and the relevant claim facts. For an outage, confirm **complete outage**, enter the date the provider received your fault report, and select each complete-outage day individually. Leave the separate restoration date blank if the fault is ongoing.
 
-A detected outage period is never accepted as a legal fact automatically. Check the dates and continue only with a period you recognize. An open incident or timeout sequence remains marked as ongoing; DOCSight does not infer a restoration date.
+The day list is limited by the entered period, fault-report and restoration dates, and the current date in DOCSight’s configured timezone. Narrowing the period preserves confirmations for days still in the list.
 
-### 2. Confirm the Facts
+DOCSight uses **full local calendar days** as its input convention. Confirm only days that meet that convention, including the restoration day only if it was a full day of complete outage. The statute refers to each day of complete service outage; the full-calendar-day input requirement is a DOCSight calculation convention, not a quotation of the law.
 
-Select **complete outage** only when the service was unavailable for the entire local calendar day. Confirm each day individually.
+Confirm a replacement solution only for a day on which the provider actually made one available. DOCSight conservatively excludes that day from the calculation without assessing whether you accepted the solution or whether it was suitable. Confirmed user responsibility, force majeure, or a legally permitted interruption prevents the outage calculation. See [§ 58 TKG](https://www.gesetze-im-internet.de/tkg_2021/__58.html) and the [Bundesnetzagentur’s eligibility guidance](https://www.bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Stoerung/start.html).
 
-Important details:
+For missed appointments, enter the number the provider missed. Do not count a missed appointment for which you were responsible. Outage and missed-appointment claims can be assessed independently.
 
-- The date on which the provider received the fault report is **day 0**.
-- If the fault is not resolved within two calendar days after receipt, the entitlement can begin on the following day: the **third calendar day after receipt**, shown as day index 3.
-- Include the restoration day only when it was also a complete-outage day.
-- Confirm a replacement solution only for a day on which the provider actually made one available.
-- User responsibility, force majeure, and a legally permitted interruption exclude the outage calculation when confirmed.
+Record any provider credit and classify it as unclear, goodwill, fee reduction, or compensation. DOCSight shows it separately and does not subtract it automatically. Statutory offsetting can still apply, so the displayed total is not necessarily an additional amount payable in full.
 
-A provider credit is recorded and classified separately as unclear, goodwill, fee reduction, or compensation. DOCSight does not subtract it automatically.
+Select **Save and calculate** to continue.
 
-### 3. Review the Calculation
+### 3. Possible Amount
 
-The shipped ruleset shows a daily breakdown with date, day index, basis, amount, rule reference, and rules version.
+Review the outage and missed-appointment totals, daily breakdown, excluded days, rules version, and source links.
 
-For complete outages, the current built-in rules calculate:
+Under § 58(3), when a fault remains unresolved after two calendar days following receipt of the report, compensation can start on the following day, subject to the statutory conditions. DOCSight counts the receipt date as day 0:
 
-| Day index, with receipt date = 0 | Prospective amount |
+| Calendar day after receipt | Prospective amount per eligible confirmed day |
 |---|---|
-| Day index 3 and 4 | The higher of **€5.00** or **10%** of the contractual monthly fee per confirmed day |
-| Day index 5 and later | The higher of **€10.00** or **20%** of the contractual monthly fee per confirmed day |
+| Third and fourth | The higher of **€5.00** or **10%** of the contractual monthly fee |
+| Fifth and later | The higher of **€10.00** or **20%** of the contractual monthly fee |
 
-For each missed service or installation appointment, the current built-in rules calculate the higher of **€10.00** or **20%** of the contractual monthly fee.
+For each eligible missed service or installation appointment, § 58(4) provides the higher of **€10.00** or **20%** of the contractual monthly fee. These percentage rules concern contracts with a constant monthly fee. DOCSight uses the fee you enter and does not infer an allocation between bundled services. Source: [§ 58(3) and (4) TKG](https://www.gesetze-im-internet.de/tkg_2021/__58.html).
 
-Percentage results are calculated in integer cents and rounded to the nearest cent using `ROUND_HALF_UP`. This rounding mode is a documented DOCSight calculation rule, not quoted statutory wording.
+DOCSight calculates with integer cents and rounds fractional-cent percentage results to the nearest cent using `ROUND_HALF_UP`. This is a product calculation choice, not statutory wording.
 
-There is no DOCSight claim-period cap. When supporting PDF reports cover more than 90 days, DOCSight creates separate report links in at most 90-day chunks; that technical report limit does not truncate the compensation calculation.
+There is no DOCSight claim-period cap. Supporting PDF reports are split into windows of at most 90 days where needed; that technical limit does not truncate the compensation calculation.
 
-### 4. Generate and Edit the Letter
+### 4. Letter
 
-After checking the calculation, generate the German provider letter. You may add your name, address, and customer or contract number, then edit the complete text before export.
+Select **Next** after reviewing the calculation. Add optional name, address, and customer or contract number, then select **Generate letter**. The letter is in German regardless of the interface language.
 
-If you change a claim fact, DOCSight invalidates the prior calculation and letter. Recalculate and generate the letter again before exporting.
+Review and edit the complete text. **Copy letter** and **Download .txt** are beside the editable letter on this final step. Supporting evidence links appear here when available. There is no separate completion screen or completion control.
 
-### 5. Copy or Download
+Changing claim facts invalidates the calculation and letter. Recalculate and regenerate before export. Changing the optional customer details clears the letter and requires regeneration.
 
-You can:
-
-- copy the letter to the clipboard
-- download it as an editable `.txt` file
-- mark the local draft as completed
-- open supporting report links when the Reports module is enabled
-
-DOCSight does not send the letter, contact the provider, scrape a provider portal, or submit anything to an authority. Review the final text and send it yourself through the provider portal, email, or post.
+DOCSight does not send the letter or submit a claim. Review the final text and send it yourself through your provider’s verified channel.
 
 ## Optional Supporting Modules
 
-The core workflow remains available when Reports, Evidence Journey, Incident Journal, Connection Monitor, or BNetzA are disabled.
+The manual claim, calculation, and letter workflow remains available without supporting modules. When enabled and the relevant dates are present, these modules provide links:
 
-When enabled, these modules can provide detected outage periods or evidence links:
+- **Reports:** supporting PDFs, split into report-sized windows where necessary; saved customer details can also prefill the letter fields outside demo mode
+- **Evidence Journey:** an evidence checklist for the entered period
+- **Incident Journal:** a journal export for the fault-report period
 
-- **Connection Monitor:** possible outage windows from local timeout data
-- **Incident Journal:** possible periods from user-created incidents
-- **Reports:** PDF evidence links, split into report-sized chunks where necessary
-- **BNetzA:** the separate path for documented performance shortfalls
-
-Supporting data remains evidence context. It never confirms a complete-outage day or legal eligibility for you.
+[BNetzA](Features-BNetzA) provides the separate workflow for performance shortfalls. Supporting records do not confirm complete-outage days or legal eligibility for you.
 
 ## Storage and Privacy
 
@@ -120,7 +105,7 @@ Every calculation records its rules version and displays the source links used b
 
 Inside DOCSight, open **Glossary → Rights under TKG § 57 and § 58** for a plain-language summary followed by an expandable German appendix containing the complete § 58 and § 57 Abs. 4.
 
-Primary sources:
+Sources:
 
 - [§ 58 TKG](https://www.gesetze-im-internet.de/tkg_2021/__58.html)
 - [§ 57 TKG](https://www.gesetze-im-internet.de/tkg_2021/__57.html)

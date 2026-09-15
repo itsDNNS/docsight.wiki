@@ -1,82 +1,78 @@
 # BNetzA / Broadband Measurement
 
-> Documentation current as of **v2026-02-22.2**
-
-The BNetzA integration lets you upload official broadband measurement reports from the German Federal Network Agency (Bundesnetzagentur) and view the results alongside your DOCSIS data. Since v2026-02-18.4, DOCSight can also **automatically import** measurement files from a watched directory and supports **CSV imports** alongside PDF protocols.
+DOCSight imports fixed-line Breitbandmessung PDF protocols and CSV measurement data so you can view speeds alongside your DOCSIS observations. Files can be uploaded manually or imported from a watched directory.
 
 ## What Is the Breitbandmessung?
 
-The [Breitbandmessung](https://breitbandmessung.de) is the official speed testing platform operated by the Bundesnetzagentur (BNetzA), Germany's telecommunications regulator. Unlike regular speed tests, BNetzA measurements have legal weight under the German Telecommunications Act (TKG):
+[Breitbandmessung](https://www.breitbandmessung.de/) is the Bundesnetzagentur’s measurement platform. For German fixed-line internet access, its official procedure assesses the following **alternative criteria**, separately for download and upload:
 
-- Your ISP must deliver at least 90% of the booked download speed in normal usage
-- If measurements consistently fall below that threshold, you have a legal basis to reduce your monthly fee or terminate your contract
-- The BNetzA desktop app produces a signed PDF measurement protocol that serves as evidence
+1. **Maximum speed:** fewer than two of the three measurement days contain at least one measurement reaching 90% of the contractually agreed maximum speed.
+2. **Normally available speed:** fewer than 90% of the measurements reach the contractually agreed normally available speed (fewer than 27 of 30 measurements).
+3. **Minimum speed:** the contractually agreed minimum speed is undercut at least once on each of at least two of the three measurement days.
 
-This makes BNetzA data fundamentally different from Speedtest Tracker results: it is legally binding documentation of your connection quality.
+Meeting any one of these deviation criteria in either upload or download is sufficient for the procedure to identify a performance shortfall. Use the maximum, normally available, and minimum speeds in your contract summary or product information sheet, rather than a single advertised speed. See the [Bundesnetzagentur’s fixed-line criteria and procedure](https://www.bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Internetgeschwindigkeit/start.html).
+
+The official protocol supports asserting rights under [§ 57(4) TKG](https://www.gesetze-im-internet.de/tkg_2021/__57.html) against your provider. It does not bind a court, set a reduction amount, or guarantee reduction or termination. See [Filing a Complaint](Filing-a-Complaint#performance-shortfalls--574-tkg) for the conditions and escalation routes.
 
 ## How to Get a Measurement Protocol
 
-1. Download the **Breitbandmessung Desktop App** from [breitbandmessung.de](https://breitbandmessung.de)
-2. Run a **measurement campaign**: 30 individual measurements over at least 3 days
-3. The app generates a PDF report summarizing all measurements and whether your ISP meets TKG thresholds
-4. Download the PDF -- this is the file you upload into DOCSight
+For the **fixed-line** procedure:
 
-> **Important:** Only the desktop app generates the official PDF protocol. The browser-based test on the website does not produce a legally valid report.
+1. Download the **Breitbandmessung Desktop App** from [breitbandmessung.de](https://www.breitbandmessung.de/).
+2. Follow the current [official procedure and linked technical instructions](https://www.bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Internetgeschwindigkeit/start.html), including the required test setup.
+3. Complete **30 measurements within 14 days** of starting the campaign: **10 on each of three distinct calendar days**, with **at least one calendar day between measurement days**.
+4. Leave **at least five minutes** between measurements on a measurement day, and **at least three hours between the fifth and sixth measurement**.
+5. Save the PDF protocol produced at the end of the campaign. Keep the original for submission to your provider.
+
+An ordinary browser speed test is not this fixed-line evidence procedure. Mobile connections have a [separate official procedure and app](https://www.bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Internetgeschwindigkeit/start.html) with different criteria. The DOCSight import workflow described here is for fixed-line exports; mobile-protocol import is not documented as supported.
 
 ## Uploading Into DOCSight
 
-1. Open DOCSight and navigate to **BNetzA** in the sidebar
-2. Click **Upload PDF**
-3. Select your BNetzA measurement protocol PDF
-4. DOCSight parses the PDF and extracts all individual measurements, including download/upload speeds, latency, and the overall pass/fail verdict
+1. Open **BNetzA** in the sidebar.
+2. Use the upload control to select a PDF protocol or supported CSV file, up to 10 MB.
+3. Review the imported provider, dates, tariff speeds, measured speeds, and any parsed protocol result against the original file.
 
-You can upload multiple protocols over time to build a history.
+DOCSight extracts available download and upload measurements and protocol results. It does not independently certify the measurement setup or decide your legal entitlement. You can upload multiple campaigns over time and download stored original PDFs.
 
 ## What Gets Displayed
 
 ### Dashboard Card
 
-When BNetzA data is available, a summary card appears on the dashboard showing:
-
-- Number of uploaded measurement campaigns
-- Latest campaign result (pass/fail)
-- Average measured download and upload speeds vs. booked speeds
+When measured averages are available, the dashboard card shows the latest campaign’s download and upload averages against its maximum tariff speeds, plus the provider, date, and a result badge.
 
 ### Sidebar Detail View
 
-The BNetzA section in the sidebar shows all uploaded campaigns. Each campaign is expandable to reveal the individual measurements with color-coded results:
+The BNetzA table lists imported campaigns and their tariff and measured speeds. Expand a campaign with individual measurements to see dates, times, and speeds. The detail colors are simple tariff comparisons:
 
-- **Green**: Measurement meets the TKG threshold
-- **Yellow**: Measurement is below booked speed but above the minimum guarantee
-- **Red**: Measurement falls below the legally required minimum
+- **Critical color:** below the imported minimum speed, when available
+- **Warning color:** below the imported normally available speed, unless already marked critical
+- **Normal text color:** neither comparison applies
+
+These colors are not per-measurement legal verdicts. The campaign badge indicates whether DOCSight parsed a deviation for either direction. Currently, an unknown result can also appear with the positive badge, so use the original PDF to check the actual protocol finding. A badge does not confirm compliance with the official procedure.
 
 ## Correlation Timeline
 
-BNetzA measurement data appears as data points in the [Correlation Analysis](Features-Correlation-Analysis) timeline. This lets you cross-reference officially measured speeds with your DOCSIS signal health at the same point in time, strengthening your evidence if you need to [file a complaint](Filing-a-Complaint).
+BNetzA data appears in the [Correlation Analysis](Features-Correlation-Analysis) timeline. Compare measured speeds with DOCSIS signal observations from the same period as supplemental context for a [complaint](Filing-a-Complaint).
 
 ## Complaint Letter
 
-When a BNetzA measurement campaign shows a **deviation** (i.e., the measured speeds fall below the contractually guaranteed levels), you can generate a complaint letter directly from the BNetzA view:
+For a campaign with a parsed deviation:
 
-1. Navigate to **BNetzA** in the sidebar
-2. Find a campaign with a "Deviation found" verdict
-3. Click the **pencil icon** next to that campaign
-4. The complaint letter modal opens with the BNetzA data pre-selected
-5. Optionally fill in your customer details, then generate the letter
+1. Open **BNetzA** in the sidebar.
+2. Find the campaign and click its **pencil icon** to open the complaint dialog with that campaign selected.
+3. Check the report period, optional customer details, and selected evidence before generating and editing the letter.
 
-The generated complaint letter includes a dedicated BNetzA section citing the official measurement protocol date, contracted vs. measured speeds, and the relevant legal basis (Section 57(4) TKG for Germany, ARCEP for France, or Secretaria de Telecomunicaciones for Spain).
+The letter can include the protocol date and contracted versus measured speeds. Review its wording and legal references for your contract. A French or Spanish interface or translated regulator reference does not extend German TKG rights to another country.
 
-You can also include BNetzA data when generating a complaint from the regular **File Complaint** button: check the "Include BNetzA measurement data" checkbox in the complaint modal. DOCSight will automatically select the most recent campaign with a deviation from the report period.
-
-For ISP contact details and complaint filing guidance, see [Filing a Complaint](Filing-a-Complaint).
+The regular **File Complaint** dialog also offers **Include BNetzA measurement data**. Within the report period, DOCSight prefers the newest campaign with a parsed deviation; if none has one, it uses the newest campaign. Review the selected data before sharing.
 
 ## Automated File Watcher
 
-Instead of uploading files manually, DOCSight can watch a directory for new measurement files and import them automatically. This is ideal for running the Breitbandmessung Desktop App (or a sidecar container) that drops files into a shared volume.
+DOCSight can watch a directory for exported measurement files and import them automatically. File import does not perform or certify a measurement campaign.
 
 ### Setup
 
-1. Go to **Settings > BNetzA**
+1. Go to **Settings > BNetzA File Watcher**
 2. Enable **File Watcher**
 3. Set the **Watch Directory** (default: `/data/bnetz`)
 4. Save
@@ -88,57 +84,43 @@ BNETZ_WATCH_ENABLED=true
 BNETZ_WATCH_DIR=/data/bnetz
 ```
 
-The watcher checks the directory every 5 minutes for new `.pdf` and `.csv` files. Successfully imported files are moved to a `processed/` subdirectory, and a `.imported` marker file tracks which files have already been processed to prevent duplicates.
+By default, the watcher checks the directory every 5 minutes for new `.pdf` and `.csv` files. Successfully imported files are moved to a `processed/` subdirectory, and a `.imported` marker file tracks which files have already been processed to prevent duplicates.
 
 ### Watcher Status Banner
 
-When the file watcher is active, a status banner appears at the top of the BNetzA view showing:
-
-- Watch directory path
-- Active/inactive status
-- Number of files imported in the last run
+When the watcher is enabled, a banner shows its directory, the most recent import count when nonzero, and the next check when available.
 
 ### Docker Compose Sidecar
 
-You can run a [breitbandmessung](https://github.com/fabianbees/breitbandmessung-docker) sidecar container alongside DOCSight. The sidecar runs the official BNetzA Desktop App in a headless browser on a configurable schedule and writes results to a shared volume that DOCSight imports automatically.
-
-See the [Example Compose Stacks](Example-Compose-Stacks#with-bnetz%C3%A4-sidecar) page for a ready-made `docker-compose.yml`.
+The [Example Compose Stacks](Example-Compose-Stacks#with-bnetza-sidecar) page includes a third-party sidecar example. Treat this as deployment guidance. Running an official application in a third-party container or importing its output does not establish that an automated campaign satisfies the official procedure or is certified evidence. Follow the official measurement requirements and retain the original protocol.
 
 ## CSV Import
 
-In addition to PDF protocols, DOCSight accepts CSV exports from the Breitbandmessung Desktop App. CSV files can be uploaded manually or auto-imported via the file watcher.
+DOCSight accepts supported CSV exports with semicolon or comma separators and German or English decimal notation. Upload them manually or use the file watcher.
 
-**Supported CSV formats:**
-- Semicolon-separated (standard BNetzA export)
-- Comma-separated (alternative format)
-- German locale numbers (comma as decimal separator, e.g., `883,29`)
-- English locale numbers (dot as decimal separator, e.g., `883.29`)
-
-CSV imports show as "CSV Import" in the source column. Since CSV files do not contain the official BNetzA verdict, the pass/fail status is set to "unknown". For legally binding evidence, use the PDF protocol.
+CSV imports store the download and upload verdicts as `unknown`; they do not include the official PDF’s finding. The current interface may still show a positive badge for an unknown result. Retain the official protocol for a claim and do not treat the CSV or its badge as a substitute.
 
 ## Enabling and Disabling
 
-The BNetzA feature is **enabled by default**. To disable it:
+BNetzA is enabled by default. Its feature toggle is under **Settings > Extensions**. The file watcher has separate settings under **BNetzA File Watcher**.
 
-1. Go to **Settings > Appearance**
-2. Set **BNetzA Integration** to "Disabled"
-3. Save
-
-Or via environment variable:
+You can also disable the feature with:
 
 ```
 BNETZ_ENABLED=false
 ```
 
-When disabled, the BNetzA section is hidden from the sidebar and dashboard. Previously uploaded data is preserved and will reappear when re-enabled.
+Disabling the feature hides its views without deleting stored measurements.
 
 ## API Endpoints
+
+All endpoints require authentication.
 
 | Method | Path | Description |
 |---|---|---|
 | POST | `/api/bnetz/upload` | Upload a BNetzA PDF or CSV (multipart/form-data, field: `file`) |
-| GET | `/api/bnetz/measurements` | List all uploaded measurements and campaigns |
-| GET | `/api/bnetz/pdf/<id>` | Download the original uploaded PDF |
-| DELETE | `/api/bnetz/<id>` | Delete a measurement campaign (requires authentication) |
+| GET | `/api/bnetz/measurements` | List imported campaigns and parsed results (default limit: 50) |
+| GET | `/api/bnetz/pdf/<id>` | Download the original uploaded PDF, if stored |
+| DELETE | `/api/bnetz/<id>` | Delete a measurement campaign |
 
-For full API details, see the [API Reference](API-Reference).
+For full API details, see the [API Reference](API-Reference#bnetza-measurements).
