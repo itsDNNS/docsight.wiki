@@ -13,7 +13,7 @@ DOCSight discovers modules automatically on startup. Drop a folder in the right 
 | | Built-in Modules | Community Modules |
 |---|---|---|
 | **Ship with DOCSight** | Yes — inside the Docker image | No — you add them yourself |
-| **Location** | `app/modules/` (read-only) | `/modules/` volume mount |
+| **Location** | `app/modules/` (read-only) | `/data/modules/` (persistent data volume) |
 | **Badge in Settings** | "Built-in" | "Community" |
 | **Updates** | With DOCSight releases | Independent, from module author |
 
@@ -36,7 +36,7 @@ These ship with every DOCSight installation:
 | **Classic** | Default DOCSight theme (charcoal + purple) | Theme |
 | **Ocean** | Blue-toned dark theme | Theme |
 | **Tribu** | Warm, modern theme inspired by the Tribu design system | Theme |
-| **VFKD Thresholds** | Signal thresholds based on the official [Vodafone pNTP Interface Specification v1.06](https://www.vodafone.de/media/downloads/pdf/VF-DOCSIS-Interface-Specification-v1.06.pdf) ([details](Reference-Values)) | Driver |
+| **VFKD Thresholds** | Signal thresholds based on the official [Vodafone pNTP Interface Specification v1.06](https://www.vodafone.de/media/downloads/pdf/VF-DOCSIS-Interface-Specification-v1.06.pdf) ([details](Reference-Values)) | Analysis |
 | **Before/After Comparison** | Compare connection quality before and after a fix or ISP visit | Analysis |
 | **Connection Monitor** | Latency, packet loss, outage, and traceroute monitoring | Monitoring |
 | **Weather** | Correlate signal quality with outdoor temperature via Open-Meteo | Integration |
@@ -119,7 +119,7 @@ Community themes can also be shared via the **[Community Module Registry](https:
 
 ### Viewing Installed Modules
 
-Go to **Settings > Modules** to see all installed modules with their status, version, and type.
+Go to **Settings > Extensions** to see installed modules and their status.
 
 ### Enabling / Disabling
 
@@ -165,10 +165,12 @@ services:
     image: ghcr.io/itsdnns/docsight:latest
     volumes:
       - docsight_data:/data
-      - ./modules:/modules    # <-- add this line
+      - ./modules:/data/modules
     ports:
       - "8765:8765"
 ```
+
+The standard persistent module path is `/data/modules`. For an existing `/modules` mount, explicitly set `MODULES_DIR=/modules`.
 
 **Step 2:** Clone or download a community module into the `modules/` directory:
 
@@ -275,7 +277,7 @@ The `manifest.json` declares everything:
 
 ## Driver Modules
 
-> Since v2026-03-03 — Community modules can contribute modem/router drivers, adding hardware support without modifying DOCSight core.
+> Community modem driver support is restored on main and in images built from this fix. The tagged v2026-09-16.1 release does not include this restoration.
 
 Driver modules declare `"contributes": {"driver": "driver.py:ClassName"}` in their manifest. The class must extend `ModemDriver` from `app/drivers/base.py` and implement four methods: `login()`, `get_docsis_data()`, `get_device_info()`, and `get_connection_info()`.
 
@@ -307,15 +309,13 @@ The `manifest.json` for a driver looks like:
 }
 ```
 
-The driver value uses the format `filename.py:ClassName`. DOCSight loads the class dynamically on startup.
+The entry point must use a plain module-local Python filename. Inherit the constructor `(url, user, password)` or provide a compatible one. Relative imports such as `from .helper import parse_channels` work within the module directory.
 
-### Priority and Override
+The manifest `id` is the modem selection key, for example `community.example`. IDs use lowercase letters, digits, dots and underscores, start with a letter and must fit the browser's 128-character driver-key limit. Use a unique community prefix for new modem support. To explicitly override a built-in driver, use its exact key as the module ID, for example `fritzbox`. No separate override field is needed. The enabled module supplies the implementation and displayed name for that key within its application; the global built-in catalog is unchanged. If `hints` is omitted or empty, the built-in hints are inherited. Nonempty module hints replace the complete built-in hint object rather than merging with it. Community constructors receive only `(url, user, password)`, without built-in-specific keyword arguments. Only enabled modules whose complete contribution plan validates are registered. Restart after installing, enabling or disabling a module. The driver then appears in Settings > Extensions with a Community badge and in the setup/settings modem choices. Select it and save the connection settings. If an override is disabled, removed or rejected, a newly started application uses the original built-in implementation, name and hints for that key. If an unavailable module has its own key with no built-in fallback, connection tests and polling fail safely. The saved selection is retained in both cases.
 
-Module-contributed drivers take priority over built-in drivers with the same key. This lets community modules override or improve existing drivers without waiting for a DOCSight release.
+Driver contributions cannot be combined with collectors or publishers, even under another module type. Themes cannot contribute drivers. These are contribution rules, not a sandbox: community modules execute trusted Python in the DOCSight process and drivers receive modem credentials. Install only code you trust; these rules do not prevent malicious code from accessing data or the network.
 
-### Security Restriction
-
-Driver modules **cannot** also contribute `collector` or `publisher`. This prevents a driver module from exfiltrating credentials to external services. If a manifest declares both a driver and a collector/publisher, DOCSight rejects the module on startup and logs the reason.
+Optional `hints` can contain boolean `needs_user`, `needs_password`, `username_required`, `credentials_required`, and string or null `default_url`, `default_user`, `url_hint`, `user_hint`, `password_hint`. A nonempty `default_url` must be an HTTP(S) URL without embedded credentials. Invalid hints reject the module before they can break setup/settings initialization.
 
 ### Creating a Driver Module
 
@@ -347,7 +347,7 @@ For the technically curious — here's how the module system works under the hoo
 ```
 Startup
   ├── Scan app/modules/     (built-in, inside Docker image)
-  ├── Scan /modules/         (community, volume mount)
+  ├── Scan /data/modules/  (community, persistent data volume)
   │
   ├── For each directory with manifest.json:
   │     ├── Validate manifest (required fields, ID format, type)
@@ -363,18 +363,18 @@ Startup
         ├── Resolve template paths (settings, tab, card)
         ├── Load Collector class (instantiated later in polling loop)
         ├── Load Publisher class (instantiated later)
-        └── Load Driver class (registered in DriverRegistry)
+        └── Resolve Driver class (applied to the app registry after complete preflight)
 ```
 
 ### Error Isolation
 
-Every step is wrapped in try/except. A broken module never takes down DOCSight:
+Contribution resolution failures reject the complete module plan and allow other modules to load. This error handling is not isolation from arbitrary trusted Python code:
 
 - **Invalid manifest** → logged, skipped, discovery continues
 - **Import error in routes/collector** → module marked with error, other modules unaffected
 - **Runtime crash in collector** → base class catches it, applies exponential backoff
 
-The Settings > Modules page shows error states so you can diagnose issues.
+The Settings > Extensions page shows error states so you can diagnose issues.
 
 ### ID Format
 

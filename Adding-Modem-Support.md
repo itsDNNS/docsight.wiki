@@ -23,7 +23,7 @@ DOCSight supports multiple cable modems through a class-based driver architectur
 
 DOCSight v2 uses a class-based driver model:
 
-1. **`ModemDriver`** (`app/drivers/base.py`) -- Abstract base class defining the interface
+1. **`ModemDriver`** (`app/drivers/base.py`) -- Base class defining the required interface
 2. **Driver implementations** (`app/drivers/*.py`) -- One file per modem, inherits from `ModemDriver`
 3. **Driver registry** (`app/drivers/registry.py`) -- `DriverRegistry` class that maps driver keys to classes (built-in + module-contributed)
 4. **Analyzer** (`app/analyzer.py`) -- Transforms raw driver output into standardized format
@@ -213,14 +213,16 @@ docker build -t docsight:test .
 
 ## Contributing a Driver via Module
 
-Since v2026-03-03, you can contribute modem support as a community module without modifying DOCSight core. This is the recommended approach for third-party drivers.
+Community modem driver support is restored on main and in images built from this fix. The tagged v2026-09-16.1 release does not include this restoration. You can add modem support without modifying DOCSight core. Use `from app.drivers.base import ModemDriver` in your module; relative imports can load sibling helpers.
 
 1. Create a Python file with your `ModemDriver` subclass (same interface as above)
 2. Create a `manifest.json` with `"type": "driver"` and `"contributes": {"driver": "yourfile.py:YourClass"}`
 3. Test locally by mounting the module directory (see [Installing Community Modules](Modules#installing-community-modules))
 4. Share via the [Community Module Registry](https://github.com/itsDNNS/docsight-modules)
 
-Module drivers take priority over built-in drivers with the same key. For security, driver modules cannot also contribute collectors or publishers.
+The manifest ID is the modem selection key, for example `community.mymodem`. To explicitly override a built-in driver, use its exact key as the module ID. The override supplies its implementation and display name only within that application. Absent or empty hints inherit the built-in hints; nonempty hints replace the whole hint object. Constructors receive `(url, user, password)` without built-in-specific keyword arguments. Install under `/data/modules`; an old `/modules` mount requires `MODULES_DIR=/modules`. Restart after installation or changes to the enabled state, then select the driver in setup or modem settings. A disabled, removed or rejected override restores the original built-in implementation, name and hints after restart. An unavailable driver with its own key fails connection tests and polling safely. Both cases leave the saved selection intact.
+
+Driver contributions cannot be combined with collectors or publishers, including under another module type; themes cannot contribute drivers. Modules execute trusted Python, and drivers receive modem credentials. These contribution rules are not a sandbox and cannot prevent malicious access or exfiltration. Install only code you trust.
 
 See [Driver Modules](Modules#driver-modules) for full documentation.
 
