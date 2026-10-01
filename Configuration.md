@@ -63,6 +63,16 @@ Copy `.env.example` to `.env` and edit:
 | `DOCSIGHT_AUDIT_JSON` | | Set to `1` to emit audit log entries as structured JSON instead of plain text |
 | `DEMO_MODE` | `false` | Enable demo mode with synthetic data (no real modem needed) |
 
+### Reverse Proxy
+
+| Variable | Default | Description |
+|---|---|---|
+| `REVERSE_PROXY` | | Exact number of trusted proxy hops for the forwarded client address and protocol. Enables secure, HTTPS-only session cookies. |
+| `BASE_PATH` | | External path prefix that the proxy strips before forwarding, for example `/docsight`. Leave empty when DOCSight runs at the root of its address. |
+| `REVERSE_PROXY_PREFIX` | `0` | Exact number of trusted proxy hops that set `X-Forwarded-Prefix`. Separate from `REVERSE_PROXY`; neither enables the other. |
+
+See [Reverse Proxy](Reverse-Proxy#path-prefixes) for both prefix modes and proxy examples.
+
 ### MQTT / Home Assistant
 
 | Variable | Default | Description |
@@ -74,7 +84,7 @@ Copy `.env.example` to `.env` and edit:
 | `MQTT_TLS_INSECURE` | `false` | Disable TLS certificate verification (for self-signed certs) |
 | `MQTT_TOPIC_PREFIX` | `docsight` | MQTT topic prefix for sensor data |
 | `MQTT_DISCOVERY_PREFIX` | `homeassistant` | Home Assistant MQTT discovery prefix |
-| `PUBLIC_URL` | | Public URL for HA device link (e.g. `https://docsight.example.com`) |
+| `PUBLIC_URL` | | Public URL for HA device link (e.g. `https://docsight.example.com`). Only used for the MQTT discovery link; it does not set a path prefix (see `BASE_PATH`). |
 
 ### Integrations
 
