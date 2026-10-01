@@ -33,7 +33,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[Gaming Quality Index](Features-Gaming-Quality)** -- A-F grade for gaming readiness
 - **[Modulation Performance](Features-Modulation-Performance)** -- Per-protocol-group health index with intraday channel drill-down
 - **[Cable Segment Utilization](Features-Segment-Utilization)** -- FRITZ!Box cable segment load monitoring with correlation integration
-- **[In-App Glossary](Features-Glossary)** -- Contextual DOCSIS terminology help
+- **[In-App Glossary](Features-Glossary)** -- Search and read cable and DOCSIS terms inside DOCSight
 
 ### Documentation & Evidence
 - **[Incident Journal](Features-Incident-Journal)** -- Track ISP issues with attachments and Excel/CSV import
@@ -108,7 +108,6 @@ Useful starting points:
 
 ## Reference & Development
 
-- **[DOCSIS Glossary](DOCSIS-Glossary)** -- All terms explained in plain language
 - **[Reference Values](Reference-Values)** -- VFKD thresholds for power, SNR, and errors
 - **[Bridge Mode Compatibility](Bridge-Mode-Compatibility)** -- Modem access behind a separate router
 - **[API Reference](API-Reference)** -- REST endpoints for automation

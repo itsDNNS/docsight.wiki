@@ -67,7 +67,6 @@
 ## Reference
 
 - [Supported Modems](Supported-Modems)
-- [DOCSIS Glossary](DOCSIS-Glossary)
 - [Reference Values](Reference-Values)
 - [Bridge Mode Compatibility](Bridge-Mode-Compatibility)
 - [API Reference](API-Reference)
