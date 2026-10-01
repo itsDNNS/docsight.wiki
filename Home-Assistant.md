@@ -40,6 +40,13 @@ Additionally, DOCSight publishes a dedicated **Status** binary sensor (`binary_s
 
 By default, the HA device page links to `http://docsight:{port}`. If DOCSight runs behind a reverse proxy, set `PUBLIC_URL` in your `.env` (e.g. `https://docsight.example.com`) so the link works from anywhere.
 
+## Ingress and Path Prefixes
+
+With Ingress, Home Assistant serves DOCSight below a path that Home Assistant assigns. DOCSight itself does not talk to the Home Assistant Supervisor. Instead, a wrapper such as the community add-on looks up that path and sets [`BASE_PATH`](Reverse-Proxy#path-prefixes) before DOCSight starts.
+
+- **Login stays separate.** Home Assistant decides who can open the Ingress page, but DOCSight does not take over Home Assistant's login or identity. DOCSight's own admin password stays active.
+- **Ingress or direct access, not both.** A container serves one path. While DOCSight runs for Ingress, opening the same container directly on its port does not work, and the other way round. The add-on lets you choose between the two.
+
 ## TLS
 
 DOCSight automatically enables TLS when using MQTT port `8883`. For self-signed certificates, set `MQTT_TLS_INSECURE=true` in your `.env` to skip certificate verification.
