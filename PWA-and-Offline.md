@@ -17,12 +17,23 @@ Offline support is intentionally conservative. DOCSight is a monitoring tool, so
 
 DOCSight ships a web app manifest with:
 
-- App identity: `DOCSight`, root scope, and stable app id `/`.
+- App identity: `DOCSight`, with scope, start URL, and app id that follow the address DOCSight is served from (see below).
 - Standalone display mode for installed-app surfaces.
-- Start URL: `/?source=pwa`.
+- Start URL: the dashboard with `?source=pwa`.
 - 512x512 PNG and SVG icons.
 - Narrow and wide dashboard screenshots for install prompts and app stores that use manifest screenshots.
 - Shortcuts for the live dashboard, event log, and channels.
+
+### Scope, start URL, and app id
+
+These follow the path DOCSight is served under:
+
+| Served at | Scope | Start URL | App id |
+|---|---|---|---|
+| Root (`https://docsight.example.com/`) | `/` | `/?source=pwa` | `/` |
+| Path prefix (`https://example.com/docsight/`) | `/docsight/` | `/docsight/?source=pwa` | `/docsight/` |
+
+The service worker is registered under the same path, and its caches are kept separate per path. An app installed from one path is a different app from one installed from another path, so after moving DOCSight to a different path, install it again from the new address. See [Reverse Proxy](Reverse-Proxy#path-prefixes) for path prefixes.
 
 Install prompts depend on the browser and operating system. If your browser does not show an install button automatically, use the browser menu and choose **Install app**, **Add to Home Screen**, or the closest equivalent.
 
@@ -100,7 +111,7 @@ That test mode lets automated browser tests verify service worker registration a
 
 ### The install button does not appear
 
-Check that you are using a supported browser, that DOCSight is served from a secure context, and that the manifest is reachable at `/static/manifest.json`.
+Check that you are using a supported browser, that DOCSight is served from a secure context, and that the manifest is reachable at `static/manifest.json` below DOCSight's address, for example `/static/manifest.json` at the root or `/docsight/static/manifest.json` under a path prefix.
 
 For local network installs, browser behavior varies. Some browsers allow installation from private-network origins, while others are stricter.
 
