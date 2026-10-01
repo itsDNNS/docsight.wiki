@@ -260,6 +260,87 @@ Replace `you@example.com` with your email and `docsight.example.com` with your d
 
 ---
 
+## Path Prefixes
+
+DOCSight can also run below a path on an existing site, such as `https://example.com/docsight/`. The proxy accepts only that path, removes the prefix, and forwards the rest to DOCSight at `/`. DOCSight then generates every link, asset, cookie, manifest, and service-worker URL under the prefix.
+
+Two settings exist for two different jobs:
+
+- `REVERSE_PROXY=N` trusts exactly `N` proxy hops for the forwarded client address and protocol, and enables secure session cookies.
+- `BASE_PATH` or `REVERSE_PROXY_PREFIX=N` tells DOCSight its external path prefix.
+
+Neither setting turns on the other. Behind a TLS proxy you usually want `REVERSE_PROXY=1` in addition to one of the prefix settings.
+
+### Explicit mode (recommended)
+
+Use this when you know the prefix before starting the container:
+
+```yaml
+    environment:
+      - BASE_PATH=/docsight
+```
+
+The proxy strips `/docsight` and clears any `X-Forwarded-Prefix` header sent by the client:
+
+```nginx
+location = /docsight {
+    return 308 /docsight/;
+}
+
+location /docsight/ {
+    proxy_set_header X-Forwarded-Prefix "";
+    proxy_set_header Host $host;
+    proxy_pass http://127.0.0.1:8765/;
+}
+```
+
+The trailing slash on `proxy_pass` is what makes Nginx strip the matched `/docsight/` prefix. In a Docker Compose stack, use the service name instead, for example `proxy_pass http://docsight:8765/;`.
+
+### Trusted-prefix mode
+
+Use this only when the prefix must come from the proxy configuration:
+
+```yaml
+    environment:
+      - REVERSE_PROXY_PREFIX=1
+```
+
+The number is the exact count of trusted proxies that set `X-Forwarded-Prefix`, read from right to left. The edge proxy must **replace** the header instead of appending to it:
+
+```nginx
+location = /docsight {
+    return 308 /docsight/;
+}
+
+location /docsight/ {
+    proxy_set_header X-Forwarded-Prefix /docsight;
+    proxy_set_header Host $host;
+    proxy_pass http://127.0.0.1:8765/;
+}
+```
+
+In this mode every request must carry a valid prefix from the trusted proxies. A request with a missing, short, malformed, or ambiguous `X-Forwarded-Prefix` gets a plain `400 Bad Request`. This includes requests sent to the container directly, bypassing the proxy.
+
+### Both settings together
+
+You may set `BASE_PATH` and `REVERSE_PROXY_PREFIX` at the same time as a deployment check. DOCSight then requires both values to agree and rejects requests where they differ.
+
+### Rules for the proxy
+
+- Forward only the prefix. `/health`, `/api`, `/static`, `/sw.js`, and every other DOCSight path must not be reachable outside it on the public site.
+- Keep DOCSight on one origin: the UI, API, manifest, service worker, exports, and login all stay under the same prefix.
+- A container has one prefix. With `BASE_PATH` set, opening the container port directly, without the prefix, loads a page whose links and assets point under the prefix and fail. Use the proxied address.
+
+Caddy and Traefik work the same way: strip the prefix before forwarding, and either clear `X-Forwarded-Prefix` (explicit mode) or replace it with the prefix (trusted-prefix mode).
+
+### Container healthcheck
+
+The built-in healthcheck calls `http://localhost:8765/health` inside the container, without the prefix, because the proxy strips the prefix before forwarding. It works unchanged in both modes; in trusted-prefix mode it sends a valid prefix header itself.
+
+The full reference, including multi-proxy chains, is [docs/reverse-proxy.md](https://github.com/itsDNNS/docsight/blob/main/docs/reverse-proxy.md) in the repository.
+
+---
+
 ## Verifying Your Setup
 
 After starting your proxy, verify the connection:
