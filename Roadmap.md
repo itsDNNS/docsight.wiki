@@ -32,7 +32,7 @@ These changes are available in images built from `main` (`latest`) and are not p
 - Modem connection test errors no longer echo modem responses ([#864](https://github.com/itsDNNS/docsight/pull/864)); they report a reason and a help link instead ([#934](https://github.com/itsDNNS/docsight/pull/934))
 - The configured Connection Monitor probe interval is applied, and the latency chart stays readable during spikes ([#874](https://github.com/itsDNNS/docsight/pull/874), [#879](https://github.com/itsDNNS/docsight/pull/879))
 - Integer settings reject non-integer values ([#876](https://github.com/itsDNNS/docsight/pull/876))
-- Demo Mode seeds cable segment utilization ([#922](https://github.com/itsDNNS/docsight/pull/922), [#929](https://github.com/itsDNNS/docsight/pull/929))
+- Demo Mode seeds cable segment utilization ([#922](https://github.com/itsDNNS/docsight/pull/922), [#929](https://github.com/itsDNNS/docsight/pull/929)) and derives its event log from the seeded signal history ([#935](https://github.com/itsDNNS/docsight/pull/935))
 - Dependency security updates for SoupSieve, pypdf, and urllib3 ([#861](https://github.com/itsDNNS/docsight/pull/861), [#882](https://github.com/itsDNNS/docsight/pull/882), [#927](https://github.com/itsDNNS/docsight/pull/927))
 
 **Release images**

@@ -199,7 +199,7 @@ Generates realistic DOCSIS data for evaluation without a real modem, from `app/f
 
 - 25 downstream channels (24 × DOCSIS 3.0 SC-QAM + 1 × DOCSIS 3.1 OFDM) and 5 upstream channels (4 × SC-QAM + 1 × OFDMA)
 - Per-poll variation: ±0.3 dBmV power, ±0.5 dB SNR, slowly accumulating errors
-- Seeds 270 days of history at 15-minute intervals, plus events, 12 journal entries in 3 incident groups, speed tests, 30 days of BQM graphs, 9 BNetzA campaigns, 270 days of weather, 7 days of Connection Monitor samples and traceroutes, and 7 days of one-minute FRITZ!Box segment utilization samples
+- Seeds 270 days of history at 15-minute intervals, plus events (on `main`, derived by the event detector from that history, plus three device events), 12 journal entries in 3 incident groups, speed tests, 30 days of BQM graphs, 9 BNetzA campaigns, 270 days of weather, 7 days of Connection Monitor samples and traceroutes, and 7 days of one-minute FRITZ!Box segment utilization samples
 - All demo rows are marked with `is_demo=1` for clean separation from user data, and purge-before-seed prevents duplicates after a rebuild
 - Device info: "Demo Router", connection 250/40 Mbit/s cable
 - Demo discovery selects only `DemoCollector`; optional module collectors are not started while Demo Mode is active
