@@ -2,7 +2,9 @@
 
 DOCSight can collect ThinkBroadband BQM data from public CSV share URLs and can still archive legacy PNG graph URLs from [ThinkBroadband BQM](https://www.thinkbroadband.com/broadband/monitoring/quality).
 
-![BQM Graphs](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/bqm.png)
+![BQM view in the former sidebar layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/bqm.png)
+
+*Screenshot of the former layout, captured with synthetic demo data.*
 
 ## What is BQM?
 
@@ -59,7 +61,7 @@ The BQM view shows a month calendar for navigating collected data:
 - The selected date is highlighted.
 - Click a day with CSV data to load an interactive chart.
 - Click a day with only legacy PNG data to load the archived image.
-- Use **Today**, **Yesterday**, **7d**, **30d**, and **1y** shortcuts for common ranges.
+- Use **Today**, **Yesterday**, **7d**, **30d**, and **1y** shortcuts for common ranges. The shortcut that matches the shown range stays highlighted, and multi-day charts label the time axis with dates as well as times.
 
 ## Live and cached status
 

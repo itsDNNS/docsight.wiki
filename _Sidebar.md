@@ -6,6 +6,8 @@
 
 - [Quick Start](Quick-Start)
 - [Installation](Installation)
+- [Windows Quick Start](Windows-Quick-Start)
+- [Windows Desktop Preview](Windows-Desktop-Preview)
 - [Running without Docker](Running-without-Docker)
 - [Podman Quadlet](Podman-Quadlet)
 - [Configuration](Configuration)
@@ -16,11 +18,11 @@
 
 ## Monitoring
 
-- [Dashboard](Features-Dashboard)
+- [Dashboard (Home)](Features-Dashboard)
 - [Connection Monitor](Features-Connection-Monitor)
 - [Signal Trends](Features-Signal-Trends)
 - [Before/After Comparison](Features-Before-After-Comparison)
-- [Channel Timeline & Compare](Features-Channel-Timeline)
+- [Channels: Status, Timeline & Compare](Features-Channel-Timeline)
 - [Event Log](Features-Event-Log)
 - [Smart Capture](Features-Smart-Capture)
 - [Gaming Quality Index](Features-Gaming-Quality)
@@ -32,6 +34,7 @@
 
 - [Incident Journal](Features-Incident-Journal)
 - [Correlation Analysis](Features-Correlation-Analysis)
+- [Evidence Journey](Features-Evidence-Journey)
 - [German TKG Compensation](Features-TKG-Compensation)
 - [Filing a Complaint](Filing-a-Complaint)
 - [LLM Export](Features-LLM-Export)
@@ -52,7 +55,7 @@
 ## System
 
 - [Module System](Modules)
-- [Themes](Modules#theme-modules)
+- [Themes](Themes)
 - [Backup & Restore](Backup-and-Restore)
 - [Doctor Diagnostics](Doctor-Diagnostics)
 - [Demo Mode](Features-Demo-Mode)
@@ -61,6 +64,9 @@
 ## Community
 
 - [Community Apps](Community-Apps)
+- [Community Proof Templates](Community-Proof-Templates)
+- [Proof Pack](Proof-Pack)
+- [Feature Matrix](Feature-Matrix)
 
 ---
 
@@ -70,12 +76,14 @@
 - [Reference Values](Reference-Values)
 - [Bridge Mode Compatibility](Bridge-Mode-Compatibility)
 - [API Reference](API-Reference)
+- [Architecture](Architecture)
 
 ## Development
 
 - [Contributing](Contributing)
+- [Developer Testing](Developer-Testing)
 - [Translating](Translating)
 - [Building Modules](https://github.com/itsDNNS/docsight-modules)
 - [Requesting Modem Support](Requesting-Modem-Support)
 - [Adding Modem Support](Adding-Modem-Support)
-- [Roadmap](Roadmap)
+- [Roadmap & Release History](Roadmap)

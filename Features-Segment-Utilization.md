@@ -2,7 +2,7 @@
 
 The Cable Segment Utilization feature monitors the shared DOCSIS cable segment load on FRITZ!Box cable modems. It shows both the total segment utilization (across all customers on your cable segment) and your own device's share, in both downstream and upstream directions.
 
-> **Availability:** FRITZ!Box cable modems only. The feature is automatically enabled when a FRITZ!Box is configured.
+> **Availability:** FRITZ!Box cable modems with FRITZ!OS 8.20 or newer on supported cable firmware. The feature is enabled by default when a FRITZ!Box is configured and can be turned off in **Settings > Extensions** or with `SEGMENT_UTILIZATION_ENABLED=false`. On `main`, [Demo Mode](Features-Demo-Mode) also seeds a week of sample data.
 
 ## Why This Matters
 
@@ -38,7 +38,13 @@ Two charts show utilization over time:
 | **24h** | Last 24 hours with full detail |
 | **7d** | Last 7 days |
 | **30d** | Last 30 days |
-| **All** | Complete history |
+| **All** | Complete history (default) |
+
+### Saturation Events
+
+Below the charts, **Segment Saturation Events** lists periods where downstream or upstream load stayed at or above the threshold (80% for at least 3 minutes by default). Each event shows its direction, duration, peak total load, your own peak share, the peak load caused by neighbors, and a confidence rating. Events are stored before samples are downsampled, so peaks remain visible after aggregation.
+
+**Open in correlation** switches to [Correlation Analysis](Features-Correlation-Analysis) with the smallest range that still contains the whole event: **1d**, **2d**, **3d**, or **7d**. The action is offered for events from the last seven days. Releases up to `v2026-09-16.1` open the view with the default 1-day range instead, which can cut off older events.
 
 ## Correlation Integration
 
@@ -47,15 +53,15 @@ Segment utilization data is included in the [Correlation Analysis](Features-Corr
 ## Data Collection
 
 - **Source:** FRITZ!Box monitoring API (`/api/v0/monitor/segment/0`)
-- **Poll interval:** Every 5 minutes
+- **Poll interval:** every 5 minutes; each poll stores the FRITZ!Box's own per-sample history, usually one sample per minute
 - **Authentication:** Uses your existing FRITZ!Box credentials
-- **Backfill:** Missed samples are retroactively collected from modem history
+- **Backfill:** Missed samples are retroactively collected from the modem's history buffer
 
 ### Data Retention
 
 | Age | Granularity |
 |---|---|
-| 0-7 days | Raw 5-minute samples |
+| 0-7 days | Raw samples (usually one per minute) |
 | 7-30 days | 5-minute averages |
 | 30-365 days | 15-minute averages |
 | >365 days | Automatically deleted |
@@ -70,6 +76,7 @@ Values are estimates provided by the FRITZ!Box. They reflect the modem's view of
 |---|---|---|
 | GET | `/api/fritzbox/segment-utilization?range=24h` | Samples, latest value, and statistics |
 | GET | `/api/fritzbox/segment-utilization/range?start=<ISO>&end=<ISO>` | Range query for correlation |
+| GET | `/api/fritzbox/segment-utilization/events?range=7d&threshold=80&min_minutes=3` | Detected saturation events (`threshold` 1–100 %, `min_minutes` 1–1440) |
 
 See [API Reference](API-Reference) for full details.
 

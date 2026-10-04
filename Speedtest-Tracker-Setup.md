@@ -22,7 +22,7 @@ You need a running [Speedtest Tracker](https://github.com/alexjustesen/speedtest
 4. Click **Test Connection** to verify the URL, token, and TLS setting.
 5. Save
 
-DOCSight immediately starts pulling results. The speedtest card appears on the dashboard, and the full Speedtest view becomes available in the sidebar.
+DOCSight immediately starts pulling results. The latest result appears on Home, and the full Speedtest view becomes available in the navigation (**Connection > Speedtest** on `main`).
 
 ## Troubleshooting
 

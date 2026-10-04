@@ -2,7 +2,9 @@
 
 The Event Log automatically detects and records significant changes in your connection. No configuration needed. Events are stored permanently in the SQLite database and persist across restarts.
 
-![Event Log](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/events.png)
+![Event Log in the former table layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/events.png)
+
+*Screenshot of the former table layout with the sidebar, captured with synthetic demo data. The `main` branch shows the compact timeline described below.*
 
 ## Event Types and Thresholds
 
@@ -14,7 +16,15 @@ The Event Log automatically detects and records significant changes in your conn
 | **Error Spike** | Uncorrectable errors increase by more than 1,000 between polls | Warning |
 | **Modulation Change** | QAM modulation upgrade or downgrade on any channel | Info (upgrade), Warning (small downgrade), Critical (3+ level drop) |
 | **Channel Change** | DS or US channel count increases or decreases | Info |
-| **Monitoring Started** | First poll after DOCSight starts | Info |
+| **Modem restart detected** | Error counters reset on most channels between polls | Info |
+| **Software Update** | The modem reports a new software version (usually with a reboot) | Info |
+| **Reboot** | The modem's uptime dropped without a software change | Warning |
+| **IP Change** | The modem's WAN IPv4 or IPv6 address changed without a reboot | Info |
+| **Packet Loss Warning** | [Connection Monitor](Features-Connection-Monitor) packet loss above the configured threshold | Warning |
+| **Smart Capture** | [Smart Capture](Features-Smart-Capture) triggered a speed test | Info |
+| **Monitoring Started / Stopped** | DOCSight starts or stops polling (operational events) | Info |
+
+Software Update, Reboot, and IP Change are **device events**; they require a modem driver that reports software version, uptime, or WAN addresses.
 
 ### Modulation Hierarchy
 
@@ -33,18 +43,33 @@ The health assessment combines multiple factors. Any of these alone can push hea
 - US power outside critical range
 - Total uncorrectable errors above 10,000
 
-## Dashboard Widget
+## On Home
 
-The 5 most recent events from the last 24 hours appear below the health banner on the dashboard. This gives you an at-a-glance view of recent changes without navigating to the full log.
+Home lists the three newest non-operational events under **Recent events**, with a link to the full log. See [Dashboard](Features-Dashboard#findings-recent-events-and-sources).
 
-## Full Event Log View
+## Full Event Log view
 
-The complete Event Log is accessible from the sidebar under **Monitoring**:
+> **Main branch (`latest`):** the compact timeline below replaces the event table of the `v2026-09-16.1` release. The release table offers the same filters, **Acknowledge All**, CSV export, and **Show more** pagination.
 
-- **Filter** by severity (info/warning/critical) and event type
-- **Acknowledge** individual events or all at once to mark them as reviewed
-- **Badge**: Unacknowledged event count appears as a red badge in the sidebar
-- **Pagination** for browsing large event histories
+Open the Event Log from **Events** in the navigation.
+
+- **Day sections:** events are grouped by calendar day in your configured time zone, labeled **Today**, **Yesterday**, or the date, with the number of events per day.
+- **Collapsed repeats:** consecutive events of the same type on the same day collapse into one run, for example a flapping health state shown as *4 in a row*. A run shows its worst severity, its time span, and how many of its events are unacknowledged. Expand it to see each event.
+- **Details:** expand an event to see its recorded details, such as old and new values. Values are formatted in the page language.
+- **Filters:** severity tabs (**All**, **Info**, **Warning**, **Critical**), a **Device** filter for device events, and **Hide Operational**, which is on by default and hides monitoring start/stop entries.
+- **Acknowledge:** select individual events or runs and use **Acknowledge selected (N)**, or **Acknowledge visible** for everything currently shown. Up to 1,000 events can be acknowledged in one request. Acknowledging keeps scroll position, open details, and loaded pages.
+- **Export CSV** downloads all events matching the current filters (up to 10,000 rows). Cells that start with formula characters are escaped.
+- **Show more** loads the next page; a failed load keeps the already loaded events.
+
+### Navigation badge
+
+> **Main branch (`latest`)**
+
+The badge on **Events** counts only what still needs a look: **unacknowledged warning and critical events of the last 24 hours**. Info and operational events never raise it.
+
+### Empty states
+
+With no events yet, the view says so and offers **Set up notifications**. When filters hide every event, it says *No events match these filters* and offers **Show all events**.
 
 ## Health Hysteresis
 

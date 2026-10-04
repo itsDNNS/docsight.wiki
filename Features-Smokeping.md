@@ -29,7 +29,7 @@ Smokeping is disabled by default on new installs. Enable the module in Settings,
 
 ## Live Graph View
 
-The Smokeping section in the sidebar shows live graphs for all configured targets with four timespan tabs:
+The Smokeping view (**Connection > Smokeping** on `main`, the sidebar in the `v2026-09-16.1` release) shows live graphs for all configured targets with four timespan tabs:
 
 | Timespan | What it shows |
 |---|---|

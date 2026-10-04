@@ -3,6 +3,8 @@
 Ready-made `docker-compose.yml` examples for common setups. Copy the one that fits your needs and adjust as needed.
 
 > All examples use named volumes so your data survives container recreation. See [Configuration](Configuration) for all available environment variables.
+>
+> The examples use the `stable` image tag (newest tagged release). Use `latest` for unreleased changes from `main`; see [Image tags](Installation#image-tags-stable-or-latest).
 
 ---
 
@@ -13,7 +15,7 @@ DOCSight only. The simplest setup.
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     container_name: docsight
     restart: unless-stopped
     ports:
@@ -38,7 +40,7 @@ DOCSight + [Speedtest Tracker](https://github.com/alexjustesen/speedtest-tracker
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     container_name: docsight
     restart: unless-stopped
     ports:
@@ -81,7 +83,7 @@ DOCSight + [Breitbandmessung](https://github.com/fabianbees/breitbandmessung-doc
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     container_name: docsight
     restart: unless-stopped
     ports:
@@ -125,7 +127,7 @@ DOCSight + [Mosquitto](https://mosquitto.org/) MQTT broker for Home Assistant in
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     container_name: docsight
     restart: unless-stopped
     ports:
@@ -169,7 +171,7 @@ DOCSight + [Apprise API](https://github.com/caronc/apprise-api) for optional ale
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     container_name: docsight
     restart: unless-stopped
     ports:
@@ -219,7 +221,7 @@ Everything together: DOCSight + Speedtest Tracker + BNetzA sidecar + Apprise sid
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     container_name: docsight
     restart: unless-stopped
     ports:

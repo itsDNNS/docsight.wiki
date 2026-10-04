@@ -4,8 +4,11 @@ Get DOCSight running in under 10 minutes. No programming knowledge required.
 
 > **No Docker?** If you prefer a native Python setup (e.g. on a home server or Raspberry Pi), see the **[Running without Docker](Running-without-Docker)** guide.
 
+> **Windows 10/11?** For 24/7 monitoring, follow the **[Windows Quick Start](Windows-Quick-Start)** with Docker Desktop. To try DOCSight without Docker, use the unsigned portable **[Windows Desktop Preview](Windows-Desktop-Preview)**.
+
 ## Table of Contents
 
+- [Image tags: stable or latest](#image-tags-stable-or-latest)
 - [Step 1: Install Docker](#step-1-install-docker)
 - [Step 2: Start DOCSight](#step-2-start-docsight)
 - [Step 3: First-Time Setup](#step-3-first-time-setup)
@@ -13,6 +16,20 @@ Get DOCSight running in under 10 minutes. No programming knowledge required.
 - [Doctor diagnostics](#doctor-diagnostics)
 - [Troubleshooting](#troubleshooting)
 - [Uninstalling](#uninstalling)
+
+---
+
+## Image tags: stable or latest
+
+DOCSight images are published to `ghcr.io/itsdnns/docsight` with three kinds of tags:
+
+| Tag | Contents |
+|---|---|
+| `stable` | The newest tagged DOCSight release. It moves only when a new release is published. |
+| `latest` | The current state of the `main` branch, rebuilt after every merged change. Each new release tag also updates it. |
+| `vYYYY-MM-DD.N` | One specific release, for example `v2026-09-16.1`. It never changes, so it is useful for pinning. |
+
+The examples in this guide use `stable`. Use `latest` only if you want changes before they are released; this Wiki marks such main-only behavior with **Main branch (`latest`)** notes. Switching an existing installation from `latest` back to `stable` can run an older release against data that newer code has already opened, so create a [backup](Backup-and-Restore) first or wait for the next release.
 
 ---
 
@@ -38,6 +55,8 @@ To verify: Open **PowerShell** or **Command Prompt** and type:
 docker --version
 ```
 You should see something like `Docker version 27.x.x`.
+
+The [Windows Quick Start](Windows-Quick-Start) covers the complete Docker Desktop path, including `docker info` checks, a one-line PowerShell command, and Windows-specific troubleshooting.
 
 </details>
 
@@ -143,12 +162,12 @@ docker run -d \
   --restart unless-stopped \
   -p 8765:8765 \
   -v docsight_data:/data \
-  ghcr.io/itsdnns/docsight:latest
+  ghcr.io/itsdnns/docsight:stable
 ```
 
 > **Windows PowerShell?** Replace the backslashes `\` with backticks `` ` `` or put everything on one line:
 > ```
-> docker run -d --name docsight --restart unless-stopped -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:latest
+> docker run -d --name docsight --restart unless-stopped -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
 > ```
 
 What these flags mean:
@@ -173,7 +192,7 @@ Create a `docker-compose.yml` file:
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     container_name: docsight
     restart: unless-stopped
     ports:
@@ -213,7 +232,7 @@ docker compose up -d
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     container_name: docsight
     restart: unless-stopped
     ports:
@@ -242,8 +261,8 @@ The container will download and start automatically. DOCSight stores its configu
 Older DSM versions don't have the Project feature. Use the Container UI instead:
 
 1. Open **Docker** (or **Container Manager**) on your NAS
-2. Go to **Registry** → Search for `ghcr.io/itsdnns/docsight` → **Download** the `latest` tag
-3. Go to **Image** → Select `ghcr.io/itsdnns/docsight:latest` → Click **Launch**
+2. Go to **Registry** → Search for `ghcr.io/itsdnns/docsight` → **Download** the `stable` tag
+3. Go to **Image** → Select `ghcr.io/itsdnns/docsight:stable` → Click **Launch**
 4. Set **Container Name** to `docsight`
 5. Check **Enable auto-restart**
 6. Click **Advanced Settings**:
@@ -265,7 +284,7 @@ Older DSM versions don't have the Project feature. Use the Container UI instead:
 | Field | Value |
 |---|---|
 | **Name** | `docsight` |
-| **Repository** | `ghcr.io/itsdnns/docsight:latest` |
+| **Repository** | `ghcr.io/itsdnns/docsight:stable` |
 | **Network Type** | `bridge` |
 
 4. Click **Add another Path, Port, Variable, Label or Device** and add:
@@ -308,7 +327,7 @@ Description=DOCSight DOCSIS Monitoring
 After=network-online.target
 
 [Container]
-Image=ghcr.io/itsdnns/docsight:latest
+Image=ghcr.io/itsdnns/docsight:stable
 ContainerName=docsight
 PublishPort=8765:8765
 Volume=docsight_data:/data
@@ -340,7 +359,7 @@ systemctl --user enable --now docsight
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     container_name: docsight
     restart: unless-stopped
     ports:
@@ -362,19 +381,34 @@ volumes:
 
 ## Step 3: First-Time Setup
 
-When you open DOCSight for the first time, a setup wizard guides you through the configuration.
+When you open DOCSight for the first time, the first-run page offers three paths:
 
-![Setup Wizard](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/setup.png)
+- **View demo – without your own modem data** starts a populated local demo on this instance. No modem, credentials, or network access are needed. See [Demo Mode](Features-Demo-Mode).
+- **Connect your modem** opens the three-step setup wizard described below.
+- **Restore from backup** uploads a DOCSight `.tar.gz` backup. See [Backup & Restore](Backup-and-Restore).
 
-### Connect Your Router
+### Step 1 of the wizard: Modem connection
+
+> **Main branch (`latest`):** the wizard first asks **What kind of internet connection do you have?** Choose **Cable (DOCSIS)** to pick a modem model from a searchable list grouped by manufacturer, with typical providers or regions as hints. Choose **Fiber, DSL, satellite or mobile** to use Generic Router mode without a modem model. The newest tagged release, `v2026-09-16.1` (`stable`), still shows a single modem type dropdown that includes **Generic Router (No DOCSIS)**.
+>
+> Above the list, **Search my network for the modem** can suggest your modem. It only runs when you click it: DOCSight asks four common local addresses (`192.168.100.1`, `192.168.0.1`, `192.168.178.1`, and `10.0.0.1`) for their start page, with a 2-second timeout and HTTPS only as a fallback, and looks for model names of the built-in drivers. It sends no credentials, does not log in, stores nothing, and nothing leaves your network. You confirm a suggestion with **Use**, or take just the address with **Use this address**; if the model is not recognized, choose it from the list. The exact boundaries are in the [data contract](https://github.com/itsDNNS/docsight/blob/main/DATA_CONTRACT.md#local-modem-detection).
 
 | Field | What to enter |
 |---|---|
+| **Modem type / model** | Your modem driver. The URL and username fields are prefilled with that driver's defaults. See [Supported Modems](Supported-Modems). |
 | **Modem URL** | Your router's web address (e.g. `http://192.168.178.1` for FRITZ!Box) |
-| **Username** | Your router login username |
+| **Username** | Your router login username. Hidden or optional for drivers that are password-only or need no login. |
 | **Password** | Your router login password |
 
-Click **Test Connection** to verify. If it works, you're almost done.
+Click **Test Connection** to verify. If the test fails, check the URL, credentials, and whether DOCSight can reach the modem from its network.
+
+> **Main branch (`latest`):** a failed test names the likely cause instead of echoing modem responses or exception text, and links to the matching help page:
+>
+> - **Not reachable:** nothing answers at the address (or the connection timed out). Check the address and that DOCSight runs on the same network as the modem; see [Modem Not Reachable](Bridge-Mode-Compatibility#modem-not-reachable).
+> - **Login rejected:** the modem answers but refused the login. Check the username and password; see [Supported Modems](Supported-Modems) for the expected credentials.
+> - **Unexpected response:** the modem answers, but DOCSight cannot read its pages. Check that the selected model matches the device; its firmware may not be supported yet ([Requesting Modem Support](Requesting-Modem-Support)).
+>
+> The cause is derived from a TCP reachability check of the modem address (3-second timeout) when login fails, HTTP 401/403 responses, connection errors, and whether login or reading failed. The `v2026-09-16.1` release still shows a shortened driver error message.
 
 > **💡 Modem-Specific Tips**
 >
@@ -403,38 +437,22 @@ Click **Test Connection** to verify. If it works, you're almost done.
 > Use this new username and password in DOCSight. DOCSight only reads data and never modifies any router settings.
 > </details>
 
-### General Settings
+### Step 2 of the wizard: General settings
 
 | Field | Description | Default |
 |---|---|---|
-| **ISP Name** | Your internet provider (shown in reports) | -- |
-| **Poll Interval** | How often to read data (in seconds) | `900` (15 min) |
-| **History Days** | How long to keep data (0 = forever) | `0` |
+| **Poll Interval** | How often DOCSight reads modem data | 15 minutes (`900` seconds) |
+| **Timezone** | IANA time zone used for display, charts, and reports, for example `Europe/Berlin` | Detected from the container when possible |
 
-### Optional: MQTT for Home Assistant
+### Step 3 of the wizard: Review & Complete
 
-If you use Home Assistant, DOCSight can send per-channel sensor data via MQTT:
+Check the summary and click **Complete Setup**. DOCSight starts monitoring immediately; Home shows data after the first successful poll.
 
-| Field | Description |
-|---|---|
-| **MQTT Host** | Your broker address (e.g. `192.168.1.10`) |
-| **MQTT Port** | `1883` (default) |
-| **MQTT User/Password** | If your broker requires authentication |
+### After setup
 
-### Optional: Speedtest Tracker
+Everything else is configured in **Settings**, including the ISP name used in reports, history retention, the admin password, MQTT for [Home Assistant](Home-Assistant), [Speedtest Tracker](Speedtest-Tracker-Setup), [BQM](Features-BQM), [Smokeping](Features-Smokeping), the [Connection Monitor](Features-Connection-Monitor), and [notifications](Notifications). See [Configuration](Configuration) for the settings sections and environment variables.
 
-If you run a self-hosted [Speedtest Tracker](https://github.com/alexjustesen/speedtest-tracker), DOCSight can pull your speed test results and display them alongside your DOCSIS data:
-
-| Field | Description |
-|---|---|
-| **Speedtest Tracker URL** | Your instance URL (e.g. `http://192.168.1.10:8999`) |
-| **API Token** | Generate one in Speedtest Tracker under Settings → API |
-
-### Done!
-
-Click **Complete Setup**. DOCSight starts monitoring immediately. Your dashboard will show data after the first poll (default: 15 minutes).
-
-> **PWA:** DOCSight works as a Progressive Web App. On your phone or tablet, use your browser's "Add to Home Screen" option for a native app experience with offline access to your most recent data.
+> **PWA:** DOCSight works as a Progressive Web App. On your phone or tablet, use your browser's "Add to Home Screen" option for an app-like window. Offline mode keeps the app shell available, but it never presents cached readings as live data; see [PWA and Offline Mode](PWA-and-Offline).
 
 > **Want to add integrations?** See [Example Compose Stacks](Example-Compose-Stacks) for ready-made compose files that include Speedtest Tracker, BNetzA sidecar, MQTT, and more.
 
@@ -447,10 +465,10 @@ Your configuration and history are stored in the named volume or bind mount atta
 ### Terminal (Docker CLI)
 
 ```bash
-docker pull ghcr.io/itsdnns/docsight:latest
+docker pull ghcr.io/itsdnns/docsight:stable
 docker stop docsight
 docker rm docsight
-docker run -d --name docsight --restart unless-stopped -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:latest
+docker run -d --name docsight --restart unless-stopped -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
 ```
 
 ### Docker Compose
@@ -466,17 +484,17 @@ The Synology installation described above runs DOCSight as a **Project**. Updati
 
 Container Manager may not show **Image** → **Action** → **Update** for images pulled from GHCR by a Compose project. This is a known Container Manager/GHCR limitation; it does not necessarily mean that your update interval or a DOCSight setting is wrong.
 
-Optional rollback preparation (requires SSH): before any Synology update, if the project's `image:` line still uses `ghcr.io/itsdnns/docsight:latest`, create this local tag **before** downloading the update:
+Optional rollback preparation (requires SSH): before any Synology update, if the project's `image:` line uses a moving tag such as `ghcr.io/itsdnns/docsight:stable`, create this local tag **before** downloading the update (replace `stable` with `latest` if your project follows `main`):
 
 ```bash
 DOCKER=/var/packages/ContainerManager/target/usr/bin/docker
-sudo "$DOCKER" image tag ghcr.io/itsdnns/docsight:latest docsight:rollback
+sudo "$DOCKER" image tag ghcr.io/itsdnns/docsight:stable docsight:rollback
 ```
 
 #### When Image → Update is available
 
 1. Open **Container Manager** → **Image**.
-2. Select `ghcr.io/itsdnns/docsight:latest`.
+2. Select `ghcr.io/itsdnns/docsight:stable`.
 3. In the **Tag** column, choose **Action** → **Update** (or **Update available**) and confirm. This downloads the current image but does not replace the running container yet.
 4. Open **Project** → select **docsight**.
 5. Choose **Action** → **Stop**. In a German DSM interface, this action is labelled **Beenden**.
@@ -507,7 +525,7 @@ volumes:
 
 1. Download a current [DOCSight backup](Backup-and-Restore) and keep it outside the project directory.
 2. **Only when `/data` uses a verified bind mount such as `./data:/data`:** open **Project** → select **docsight** → **Action** → **Clean**.
-3. Open **Image** and delete the old `ghcr.io/itsdnns/docsight:latest` image if it is still listed.
+3. Open **Image** and delete the old `ghcr.io/itsdnns/docsight:stable` image if it is still listed.
 4. Return to **Project** → select **docsight** → **Action** → **Build**.
 5. When the build finishes, choose **Action** → **Start**.
 6. Complete the post-update checks below, including verifying your settings and historical measurements.
@@ -553,7 +571,7 @@ If the new container does not start, restore the `docsight:rollback` image creat
 
 ```bash
 DOCKER=/var/packages/ContainerManager/target/usr/bin/docker
-sudo "$DOCKER" image tag docsight:rollback ghcr.io/itsdnns/docsight:latest
+sudo "$DOCKER" image tag docsight:rollback ghcr.io/itsdnns/docsight:stable
 cd <PROJECT-DIRECTORY>
 sudo "$DOCKER" compose -p docsight up -d --pull never --force-recreate
 ```
@@ -621,6 +639,7 @@ See [Doctor Diagnostics](Doctor-Diagnostics) for the full checklist and redactio
 <details>
 <summary><strong>"Test Connection fails in setup"</strong></summary>
 
+- **Read the reason (`main`):** the setup wizard says whether the modem was not reachable, rejected the login, or answered with pages DOCSight cannot read, and links to the matching help page.
 - **Can you open the router URL yourself?** Try opening `http://192.168.178.1` (or your modem URL) in your browser. If that doesn't work either, the URL is wrong.
 - **Credentials correct?** Use the exact same username and password you use to log into your router's web interface.
 - **Docker on a different network?** If DOCSight runs on a remote server or VPN, it might not be able to reach your router. DOCSight must be on the same local network as your modem.
@@ -634,7 +653,7 @@ Change the host port to any free port (e.g. 9876):
 
 **Docker CLI:**
 ```bash
-docker run -d --name docsight --restart unless-stopped -p 9876:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:latest
+docker run -d --name docsight --restart unless-stopped -p 9876:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
 ```
 
 **Docker Compose / Portainer:**
@@ -662,29 +681,23 @@ Common causes:
 </details>
 
 <details>
-<summary><strong>"Dashboard shows no data"</strong></summary>
+<summary><strong>"Home shows no data"</strong></summary>
 
-- **Just installed?** Wait for the first poll cycle (default: 15 minutes). Check the timer in the top bar.
-- **Poll manually:** Click the refresh button (🔄) on the dashboard to trigger an immediate data fetch.
+- **Just installed?** Wait for the first poll cycle (default: 15 minutes). The countdown next to the refresh button shows when the next poll is due.
+- **Poll manually:** Click the refresh button (🔄) in the top bar to trigger an immediate data fetch.
 - **Check logs:** `docker logs docsight --tail 10` should show successful poll entries.
+- **Views explain empty states:** views without data say whether nothing was measured yet, the selected period is empty, or loading failed, and offer the next useful action.
 
 </details>
 
 <details>
 <summary><strong>"My modem/router is not supported"</strong></summary>
 
-DOCSight supports the following DOCSIS cable modems:
+Check [Supported Modems](Supported-Modems) for every built-in driver, its driver key, and its default address. The setup wizard lists the same drivers.
 
-- **AVM FRITZ!Box** (Cable models with DOCSIS)
-- **Vodafone Station CGA6444VF / CGA4322DE** (JSON API, double PBKDF2 auth)
-- **Vodafone Station TG3442DE** (Arris, AES-CCM encrypted auth)
-- **Compal CH7465 / Unitymedia Connect Box** (DOCSIS 3.0, XML API)
-- **Technicolor TC4400** (standalone DOCSIS 3.1 modem)
-- **Vodafone Ultra Hub 7** (Sercomm DOCSIS 3.1 router)
+**Not on cable?** Choose **Fiber, DSL, satellite or mobile** on `main`, or select **Generic Router (No DOCSIS)** in the `v2026-09-16.1` release. This works with any router (fiber, DSL, satellite, Starlink) and lets you use speed tests, the Connection Monitor, the incident journal, BNetzA integration, and other features without DOCSIS data. No modem credentials are needed.
 
-**Not on cable?** Select **Generic Router** in the setup wizard. This works with any router (fiber, DSL, satellite, Starlink) and lets you use speedtest tracking, the incident journal, BNetzA integration, and other features without DOCSIS data. No credentials needed.
-
-**Have a DOCSIS modem that's not listed?** Community-contributed driver modules can add support for new hardware. Check the [Community Module Registry](https://github.com/itsDNNS/docsight-modules) for available drivers, or see [Adding Modem Support](Adding-Modem-Support) to build your own.
+**Have a DOCSIS modem that's not listed?** Community-contributed driver modules can add support for new hardware on `main`; the `v2026-09-16.1` release does not load community drivers (see [Driver Modules](Modules#driver-modules)). Check the [Community Module Registry](https://github.com/itsDNNS/docsight-modules), [request support](Requesting-Modem-Support), or see [Adding Modem Support](Adding-Modem-Support) to build a driver.
 
 </details>
 

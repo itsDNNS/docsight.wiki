@@ -1,41 +1,44 @@
 # Gaming Quality Index
 
-The Gaming Quality Index rates your connection's suitability for online gaming on a 0-100 scale with an A-F letter grade. It appears as a colored badge in the dashboard hero card.
+The Gaming Quality Index is a heuristic summary of the latest complete [Speedtest Tracker](Features-Speedtest) result. It rates latency, jitter, and packet loss on a 0–100 scale and shows an A–F grade. It does not measure performance to game servers and does not predict how individual games will behave.
 
-## How It Works
+> **Changed in `v2026-09-16.1`:** earlier releases mixed DOCSIS health and SNR headroom into a weighted score and showed per-genre game predictions. The index is now based only on measured network values, and DOCSIS health does not contribute. Use [Signal Trends](Features-Signal-Trends) and the [line status on Home](Features-Dashboard#line-status) for cable signal health.
 
-The index combines DOCSIS signal health with Speedtest Tracker latency data into a single score. Each component is weighted by its impact on gaming performance:
+## How it works
 
-| Component | Weight | Score Logic |
+Each component is scored from the latest Speedtest result:
+
+| Component | Measured value | Score |
 |---|---|---|
-| **Latency** (ping) | 25% | <20ms = 100, 20-50 = 80, 50-80 = 60, 80-120 = 30, >120 = 0 |
-| **Jitter** | 20% | <5ms = 100, 5-15 = 80, 15-30 = 60, 30-50 = 30, >50 = 0 |
-| **Packet Loss** | 15% | 0% = 100, <0.5% = 80, <1% = 60, <2% = 30, >2% = 0 |
-| **DOCSIS Health** | 25% | good = 100, tolerated = 75, marginal = 50, critical = 0 |
-| **SNR Headroom** | 15% | >6dB above threshold = 100, 3-6 = 70, 1-3 = 40, <1 = 0 |
+| **Latency** (ping) | ms | < 20 ms = 100, 20–50 = 80, 50–80 = 60, 80–120 = 30, > 120 = 0 |
+| **Jitter** | ms | < 5 ms = 100, 5–15 = 80, 15–30 = 60, 30–50 = 30, > 50 = 0 |
+| **Packet loss** | % | 0% = 100, < 0.5% = 80, < 1% = 60, < 2% = 30, ≥ 2% = 0 |
+
+The overall score is the **lowest** of the three component scores: good latency cannot compensate for packet loss or unstable response times.
+
+All three measurements must be present, finite, and non-negative, and packet loss must not exceed 100%. If any measurement is missing, DOCSight shows no score or grade instead of treating the missing value as zero. Results stored by older versions as `0` cannot be distinguished from real zero measurements and are not rewritten.
 
 ### Grades
 
-| Grade | Score | Meaning |
+| Grade | Score | Label |
 |---|---|---|
-| **A** | 90-100 | Excellent for all online games |
-| **B** | 75-89 | Good for most games |
-| **C** | 50-74 | Playable but may have occasional issues |
-| **D** | 25-49 | Frequent lag and connection problems |
-| **F** | 0-24 | Not suitable for online gaming |
+| **A** | 90–100 | Excellent |
+| **B** | 75–89 | Good |
+| **C** | 50–74 | Fair |
+| **D** | 25–49 | Poor |
+| **F** | 0–24 | Bad |
 
-## Without Speedtest Tracker
+## Where it appears
 
-If Speedtest Tracker is not configured, the index only uses the DOCSIS components (health + SNR headroom, 40% of the full weight). The tooltip shows "DOCSIS only" to indicate that latency, jitter, and packet loss data is missing.
-
-For the full score, set up [Speedtest Tracker](Speedtest-Tracker-Setup).
+- **Gaming Quality view** (**Connection > Gaming Quality** on `main`): the grade, the score, the timestamp of the Speedtest result it is based on, and a score breakdown per component with the measured value. Without a usable Speedtest result, the view says *Speedtest data missing* and offers **Set up Speedtest Tracker**.
+- **Home context row:** a **Gaming** badge with the grade. Green for A/B, orange for C, red for D/F; hover to see the numeric score.
 
 ## Enabling the Gaming Quality Index
 
-The Gaming Quality Index is **enabled by default**. To disable it:
+The Gaming Quality Index is **enabled by default** (always on in Demo Mode). To disable it:
 
-1. Go to **Settings > Appearance**
-2. Set **Gaming Quality Index** to "Disabled"
+1. Go to **Settings > Extensions**
+2. Turn off **Gaming Quality Index**
 3. Save
 
 Or via environment variable:
@@ -44,28 +47,18 @@ Or via environment variable:
 GAMING_QUALITY_ENABLED=false
 ```
 
-## Dashboard Badge
-
-When enabled, a colored badge appears in the hero card next to the channel count:
-
-- **Green** (A/B): Good gaming conditions
-- **Orange** (C): Fair gaming conditions
-- **Red** (D/F): Poor gaming conditions
-
-Hover over the badge to see the numeric score (e.g., "85/100").
-
 ## Home Assistant
 
 Two MQTT sensors are published automatically:
 
 | Sensor | Description |
 |---|---|
-| `sensor.docsight_gaming_quality_score` | Numeric score (0-100, unit: %) |
+| `sensor.docsight_gaming_quality_score` | Numeric score (0–100, unit: %) |
 | `sensor.docsight_gaming_quality_grade` | Letter grade (A/B/C/D/F) |
 
-These sensors are available regardless of the web UI toggle setting.
+These sensors are available regardless of the web UI toggle. When no complete Speedtest result is available, DOCSight clears the retained score and grade messages instead of publishing a stale or zero value.
 
-### Example Automation
+### Example automation
 
 ```yaml
 automation:
@@ -80,3 +73,7 @@ automation:
           title: "Gaming Quality: Poor"
           message: "Score dropped to {{ states('sensor.docsight_gaming_quality_score') }}/100 ({{ states('sensor.docsight_gaming_quality_grade') }})"
 ```
+
+## API
+
+`GET /api/gaming-score` returns `enabled`, `score`, `grade`, `has_speedtest`, `components` (each with `score`, measured `value`, and `unit`), and the `raw` measured values. Without a complete Speedtest result, `score` and `grade` are `null` and `components` is empty. The former `weight`, DOCSIS/SNR components, and `genres` fields have been removed.

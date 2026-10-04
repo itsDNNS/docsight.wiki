@@ -33,9 +33,8 @@ These ship with every DOCSight installation:
 | **Smokeping** | Live latency graphs from your Smokeping instance | Integration |
 | **Speedtest** | Speed test history from Speedtest Tracker | Integration |
 | **Modulation Performance** | Per-protocol-group modulation health index with intraday channel drill-down ([details](Features-Modulation-Performance)) | Analysis |
-| **Classic** | Default DOCSight theme (charcoal + purple) | Theme |
-| **Ocean** | Blue-toned dark theme | Theme |
-| **Tribu** | Warm, modern theme inspired by the Tribu design system | Theme |
+| **Evidence Journey** | Check which evidence is ready for a case or time window and hand it to the report ([details](Features-Evidence-Journey)) | Analysis |
+| **Built-in themes** | Graphite (default on `main`), Classic, Ocean, Tribu, and 11 more ([details](Themes)) | Theme |
 | **VFKD Thresholds** | Signal thresholds based on the official [Vodafone pNTP Interface Specification v1.06](https://www.vodafone.de/media/downloads/pdf/VF-DOCSIS-Interface-Specification-v1.06.pdf) ([details](Reference-Values)) | Analysis |
 | **Before/After Comparison** | Compare connection quality before and after a fix or ISP visit | Analysis |
 | **Connection Monitor** | Latency, packet loss, outage, and traceroute monitoring | Monitoring |
@@ -45,75 +44,9 @@ These ship with every DOCSight installation:
 
 ## Theme Modules
 
-Themes are a special module type that customize DOCSight's visual appearance. They use the same module system as other modules but declare `"contributes": "theme"` and include a `theme.json` file with design tokens.
+Themes are a special module type that customize DOCSight's visual appearance with CSS design tokens for a dark and a light mode. A theme module declares `"type": "theme"` and `"contributes": {"theme": "theme.json"}`; theme modules may not contribute collectors, routes, publishers, or drivers. Only one theme is active at a time, and switching themes in **Settings > Appearance** applies instantly without a restart.
 
-### Built-in Themes
-
-DOCSight ships with multiple built-in themes. Current releases include Classic, Ocean, Tribu, Amber Terminal, Catppuccin Mocha, Doom, Dracula, GameBoy, Gruvbox, Matrix, Nord, One Dark, SynthWave, and Tokyo Night.
-
-Switch themes in **Settings > Appearance**. Changes apply instantly with a live preview -- no restart required.
-
-Only one theme can be active at a time (mutual exclusion). Enabling a new theme automatically disables the previous one.
-
-### How Theme Modules Work
-
-A theme module contains two key files:
-
-```
-my-theme/
-├── manifest.json    # Module metadata with "contributes": "theme"
-└── theme.json       # Design tokens (colors, fonts, radii, shadows)
-```
-
-The `manifest.json` for a theme looks like:
-
-```json
-{
-  "id": "community.mytheme",
-  "name": "My Theme",
-  "description": "A custom color scheme for DOCSight",
-  "version": "1.0.0",
-  "author": "your-github-username",
-  "minAppVersion": "2026.3",
-  "type": "theme",
-  "contributes": "theme"
-}
-```
-
-The `theme.json` defines CSS custom properties that override the default design tokens:
-
-```json
-{
-  "colors": {
-    "bg-primary": "#1a1b2e",
-    "bg-secondary": "#242640",
-    "accent": "#7c5cff",
-    "text-primary": "#e8e8f0",
-    "text-secondary": "#a0a0b8",
-    "success": "#4caf50",
-    "warning": "#ff9800",
-    "danger": "#f44336"
-  },
-  "fonts": {
-    "heading": "Outfit, sans-serif",
-    "body": "Inter, sans-serif",
-    "mono": "JetBrains Mono, monospace"
-  },
-  "radii": {
-    "card": "12px",
-    "button": "8px"
-  }
-}
-```
-
-### Creating a Custom Theme
-
-1. Copy any built-in theme directory as a starting point
-2. Change the `id`, `name`, and `author` in `manifest.json`
-3. Edit `theme.json` with your preferred colors, fonts, and radii
-4. Install as a [community module](#installing-community-modules)
-
-Community themes can also be shared via the **[Community Module Registry](https://github.com/itsDNNS/docsight-modules)**.
+See **[Themes](Themes)** for the built-in themes, light/dark/system mode, contrast checks, and the complete `theme.json` format.
 
 ## Managing Modules
 
@@ -123,10 +56,10 @@ Go to **Settings > Extensions** to see installed modules and their status.
 
 ### Enabling / Disabling
 
-Each module card has an enable/disable toggle. Changes require a container restart to take effect — a banner will remind you.
+Each module card has an enable/disable toggle. Toggles are saved together with the rest of the Settings form. Changes to non-theme modules require a container restart to take effect — a banner will remind you.
 
 **Disabling a module:**
-- Removes its sidebar entry, API endpoints, and settings panel
+- Removes its navigation entry, API endpoints, and settings panel
 - Does **not** delete any stored data (safe to re-enable later)
 - Core features are unaffected
 
@@ -162,7 +95,7 @@ If you prefer to install modules manually or want to use modules not in the regi
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     volumes:
       - docsight_data:/data
       - ./modules:/data/modules
@@ -311,7 +244,7 @@ The `manifest.json` for a driver looks like:
 
 The entry point must use a plain module-local Python filename. Inherit the constructor `(url, user, password)` or provide a compatible one. Relative imports such as `from .helper import parse_channels` work within the module directory.
 
-The manifest `id` is the modem selection key, for example `community.example`. IDs use lowercase letters, digits, dots and underscores, start with a letter and must fit the browser's 128-character driver-key limit. Use a unique community prefix for new modem support. To explicitly override a built-in driver, use its exact key as the module ID, for example `fritzbox`. No separate override field is needed. The enabled module supplies the implementation and displayed name for that key within its application; the global built-in catalog is unchanged. If `hints` is omitted or empty, the built-in hints are inherited. Nonempty module hints replace the complete built-in hint object rather than merging with it. Community constructors receive only `(url, user, password)`, without built-in-specific keyword arguments. Only enabled modules whose complete contribution plan validates are registered. Restart after installing, enabling or disabling a module. The driver then appears in Settings > Extensions with a Community badge and in the setup/settings modem choices. Select it and save the connection settings. If an override is disabled, removed or rejected, a newly started application uses the original built-in implementation, name and hints for that key. If an unavailable module has its own key with no built-in fallback, connection tests and polling fail safely. The saved selection is retained in both cases.
+The manifest `id` is the modem selection key, for example `community.example`. IDs use lowercase letters, digits, dots and underscores, start with a letter and must fit the browser's 128-character driver-key limit. Use a unique community prefix for new modem support. To explicitly override a built-in driver, use its exact key as the module ID, for example `fritzbox`. No separate override field is needed. The enabled module supplies the implementation and displayed name for that key within its application; the global built-in catalog is unchanged. If `hints` is omitted or empty, the built-in hints are inherited. Nonempty module hints replace the complete built-in hint object rather than merging with it. Community constructors receive only `(url, user, password)`, without built-in-specific keyword arguments. Only enabled modules whose complete contribution plan validates are registered. Restart after installing, enabling or disabling a module. The driver then appears in Settings > Extensions with a Community badge and in the setup/settings modem choices. In the searchable setup list on `main`, drivers are grouped by the built-in `manufacturer` hint; community drivers cannot set that hint and therefore appear under **Other**, unless they override a built-in key and inherit its hints. Select it and save the connection settings. If an override is disabled, removed or rejected, a newly started application uses the original built-in implementation, name and hints for that key. If an unavailable module has its own key with no built-in fallback, connection tests and polling fail safely. The saved selection is retained in both cases.
 
 Driver contributions cannot be combined with collectors or publishers, even under another module type. Themes cannot contribute drivers. These are contribution rules, not a sandbox: community modules execute trusted Python in the DOCSight process and drivers receive modem credentials. Install only code you trust; these rules do not prevent malicious code from accessing data or the network.
 
@@ -336,7 +269,7 @@ Study the built-in modules for real-world examples:
 | [Journal](https://github.com/itsDNNS/docsight/tree/main/app/modules/journal) | Routes + JavaScript + i18n | Medium |
 | [Weather](https://github.com/itsDNNS/docsight/tree/main/app/modules/weather) | Full module: collector + routes + settings + i18n | Full |
 | [MQTT](https://github.com/itsDNNS/docsight/tree/main/app/modules/mqtt) | Publisher pattern (data export) | Medium |
-| [VFKD Thresholds](https://github.com/itsDNNS/docsight/tree/main/app/modules/thresholds_vfkd) | Threshold profile (data-only, no code) | Minimal |
+| [VFKD Thresholds](https://github.com/itsDNNS/docsight/blob/main/app/threshold_profiles.py) | Threshold profile (data-only, registered from the built-in profile registry) | Minimal |
 
 ## Architecture
 
@@ -413,4 +346,4 @@ The module management API (used by the Settings UI):
 | `POST` | `/api/modules/install` | Install a module from the registry |
 | `POST` | `/api/modules/uninstall` | Uninstall an installed module |
 
-Both enable/disable return `{"success": true, "restart_required": true}` — the change only takes effect after a container restart.
+Both enable/disable return `{"success": true, "restart_required": <bool>}`. Non-theme module changes only take effect after a container restart; theme changes apply immediately (`restart_required: false`).

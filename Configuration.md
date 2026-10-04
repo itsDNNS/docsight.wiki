@@ -4,13 +4,12 @@ Configuration is stored in `config.json` inside the Docker volume and persists a
 
 ## Via Web UI (recommended)
 
-1. Start the container. The setup wizard opens automatically.
-2. Enter your modem URL, username, and password. Test the connection.
-3. Optionally configure MQTT broker for Home Assistant integration.
-4. Set poll interval, history retention, and language.
-5. Done. Monitoring starts immediately.
+1. Start the container. The first-run page offers a demo, the setup wizard, or a backup restore.
+2. In the wizard, choose your modem, enter its URL and credentials, and test the connection.
+3. Set the poll interval and time zone.
+4. Done. Monitoring starts immediately.
 
-Access `/settings` at any time to change configuration, set an admin password, or toggle light/dark mode.
+Access `/settings` at any time to change configuration, set an admin password, configure integrations, or adjust appearance. See [First-Time Setup](Installation#step-3-first-time-setup).
 
 ## Via Environment Variables
 
@@ -37,13 +36,21 @@ Copy `.env.example` to `.env` and edit:
 | `cm3000` | Netgear CM3000 | `http://192.168.100.1` | Username + password |
 | `cm3500` | Arris CM3500B | `https://192.168.100.1` | Username + password |
 | `surfboard` | Arris SURFboard (S33/S34/SB8200) | `https://192.168.100.1` | Username + password |
+| `sb8200_cbn` | Arris SURFboard SB8200 (CBN firmware) | `https://192.168.100.1` | Username + password |
 | `cm8200` | Arris Touchstone CM8200A | `https://192.168.100.1` | Username + password |
 | `hitron` | Hitron CODA-56 | `http://192.168.100.1` | No auth required |
+| `hitron_coda_4680` | Hitron CODA-4680 | `http://192.168.100.1` | Username + password |
 | `sagemcom` | Sagemcom F@st 3896 | `http://192.168.100.1` | Username + password |
+| `f3896lg` | Sagemcom F3896LG (Virgin Media Hub 5 / Liberty Global) | `https://192.168.100.1` | No auth required |
+| `pyur_fast3896` | PYUR FAST3896-15 (experimental, `main` only) | `http://192.168.100.1` | Password only |
 | `sb6141` | Arris/Motorola SB6141 | `http://192.168.100.1` | No auth required |
+| `sb6183` | Arris SB6183 | `http://192.168.100.1` | No auth required |
 | `sb6190` | Arris SB6190 | `https://192.168.100.1` | Username + password |
+| `sercom_dm1000` | Sercom DM1000 | `http://192.168.100.1` | Username (`technician`) + password |
 | `cgm4981` | Technicolor CGM4981COM / Cox Panoramic Gateway PM8 / XB8 | `http://192.168.0.1` | Username + password |
 | `generic` | Generic Router (no DOCSIS) | -- | No auth required |
+
+Community driver modules add their manifest `id` as an additional modem type on `main`; see [Driver Modules](Modules#driver-modules).
 
 | `MODEM_URL` | `http://192.168.178.1` | Modem URL |
 | `MODEM_USER` | | Modem username |
@@ -62,6 +69,12 @@ Copy `.env.example` to `.env` and edit:
 | `LOG_LEVEL` | `INFO` | Logging verbosity (`DEBUG`, `INFO`, `WARNING`, `ERROR`) |
 | `DOCSIGHT_AUDIT_JSON` | | Set to `1` to emit audit log entries as structured JSON instead of plain text |
 | `DEMO_MODE` | `false` | Enable demo mode with synthetic data (no real modem needed) |
+| `DATA_DIR` | `/data` | Directory for `config.json`, databases, and keys |
+| `MODULES_DIR` | `/data/modules` | Search path for community modules and themes |
+| `SESSION_LIFETIME_DAYS` | `30` | Rolling admin session lifetime in days (1--365) |
+| `UPDATE_CHECK_ENABLED` | `false` | Opt in to checking GitHub for a newer release |
+
+Integer settings must be whole numbers. Saving a value such as `1500.5` for an integer setting fails with `<setting> must be a whole number` (`main`); a stored value that cannot be read falls back to the setting's default.
 
 ### Reverse Proxy
 
@@ -96,8 +109,12 @@ See [Reverse Proxy](Reverse-Proxy#path-prefixes) for both prefix modes and proxy
 | `BOOKED_DOWNLOAD` | `0` | Your booked download speed in Mbit/s (for speedtest color coding) |
 | `BOOKED_UPLOAD` | `0` | Your booked upload speed in Mbit/s (for speedtest color coding) |
 | `BQM_URL` | | ThinkBroadband BQM share URL (CSV preferred, PNG legacy fallback, optional) |
-| `GAMING_QUALITY_ENABLED` | `true` | Show [gaming quality badge](Features-Gaming-Quality) in dashboard |
-| `BNETZ_ENABLED` | `true` | Show [BNetzA integration](Features-BNetzA) in sidebar and dashboard |
+| `GAMING_QUALITY_ENABLED` | `true` | Enable the [Gaming Quality Index](Features-Gaming-Quality) view and Home badge |
+| `SEGMENT_UTILIZATION_ENABLED` | `true` | Collect [cable segment utilization](Features-Segment-Utilization) on FRITZ!Box modems |
+| `WEATHER_ENABLED`, `WEATHER_LATITUDE`, `WEATHER_LONGITUDE` | | Outdoor temperature from Open-Meteo for the [Weather](Features-Weather) overlay |
+| `METRICS_REQUIRE_TOKEN` | `false` | Require a Bearer API token for [`/metrics`](Prometheus-Metrics) |
+| `MODULE_REGISTRY_URL` | docsight-modules registry | Registry used by **Settings > Extensions** to browse community modules |
+| `BNETZ_ENABLED` | `true` | Show [BNetzA integration](Features-BNetzA) in the navigation and on Home |
 
 ### Notifications
 
@@ -112,9 +129,14 @@ See [Reverse Proxy](Reverse-Proxy#path-prefixes) for both prefix modes and proxy
 | `NOTIFY_APPRISE_TAG` | | Optional comma-separated Apprise tags for route selection |
 | `NOTIFY_MIN_SEVERITY` | `warning` | Minimum severity to trigger alerts (`info`, `warning`, `critical`) |
 | `NOTIFY_COOLDOWN` | `3600` | Cooldown between repeated alerts in seconds |
+| `NOTIFY_COOLDOWNS` | `{}` | Per-event cooldown overrides as a JSON object |
+| `NOTIFY_PWA_PUSH_ENABLED` | `false` | Enable [PWA Web Push](Notifications#pwa-web-push) delivery |
+| `NOTIFY_PWA_PUSH_VAPID_PUBLIC_KEY` | | VAPID public key for browser subscriptions |
+| `NOTIFY_PWA_PUSH_VAPID_PRIVATE_KEY` | | VAPID private key (secret, encrypted at rest) |
+| `NOTIFY_PWA_PUSH_VAPID_SUBJECT` | `mailto:admin@example.com` | Contact URI sent to push services |
 | `HEALTH_HYSTERESIS` | `0` | Consecutive polls required before confirming a health state change (0 = instant) |
 
-DOCSight applies severity filters, per-event toggles, and cooldowns before any direct webhook, Discord webhook, or Apprise sidecar delivery. Provider-specific credentials should live in Apprise where possible. See [Notifications](Notifications) for the Apprise sidecar split, target examples, and privacy notes.
+DOCSight applies severity filters, per-event toggles, and cooldowns before any direct webhook, Discord webhook, Apprise sidecar, or Web Push delivery. Provider-specific credentials should live in Apprise where possible. See [Notifications](Notifications) for the Apprise sidecar, Web Push setup, target examples, and privacy notes.
 
 ### Smart Capture
 
@@ -131,6 +153,8 @@ DOCSight applies severity filters, per-event toggles, and cooldowns before any d
 | `SC_FLAPPING_WINDOW` | `3600` | Time window in seconds for flapping detection |
 | `SC_FLAPPING_THRESHOLD` | `3` | Trigger matches within flapping window before blocking |
 
+Further Smart Capture variables (packet loss trigger, trigger details, Speedtest limits) are listed in [Smart Capture](Features-Smart-Capture).
+
 ### BNetzA File Watcher
 
 | Variable | Default | Description |
@@ -142,26 +166,31 @@ DOCSight applies severity filters, per-event toggles, and cooldowns before any d
 
 The settings page is organized into sections:
 
-1. **Modem** -- Modem type, URL, credentials, ISP name
-2. **General** -- Poll interval, history retention, timezone, language, admin password
-3. **Notifications** -- Webhook, ntfy, Discord, Gotify, Apprise sidecar, severity filtering
+1. **Connection** -- Modem type, URL, credentials, ISP name
+2. **General** -- Poll interval, history retention, timezone, language, temperature unit, update check
+3. **Notifications** -- Webhook, Discord, Apprise sidecar, PWA Web Push, severity filtering, per-event toggles and cooldowns, health hysteresis
 4. **Smart Capture** -- Trigger events, guardrails, execution history ([details](Features-Smart-Capture))
-5. **Appearance** -- Theme (dark/light), gaming quality index toggle, BNetzA integration toggle
-6. **Security** -- Admin password, session settings
-7. **Extensions** -- Module management
+5. **Appearance** -- Dark mode, system font, and the theme gallery ([details](Themes))
+6. **Security** -- Admin password, session settings, API tokens
+7. **Extensions** -- Feature toggles (Gaming Quality Index, BNetzA, Segment Utilization) and module management
+8. **About** and **Support**
 
-Integration tabs (Backup & Restore, BNetzA File Watcher, Connection Monitor, MQTT Broker, Speedtest Tracker, BQM Graphs, Smokeping, Weather) appear below the main sections. Guided setup dialogs for Speedtest, BQM, and Smokeping link to the matching module panels and use the Settings validation path instead of claiming success inside the setup dialog.
+Integration tabs (Backup & Restore, BNetzA File Watcher, Connection Monitor, MQTT Broker, Speedtest Tracker, BQM Graphs, Smokeping, Weather, and other modules with settings) appear below the main sections. Guided setup dialogs for Speedtest, BQM, and Smokeping link to the matching module panels and use the Settings validation path instead of claiming success inside the setup dialog.
 
 ## Security
 
-- **Passwords at rest:** Modem password, MQTT password, and Speedtest Tracker token are encrypted with Fernet (AES-128-CBC). The encryption key is stored in `.config_key` inside the data volume.
+- **Secrets at rest:** Modem password, MQTT password, Speedtest Tracker token, Apprise credentials, the VAPID private key, and module-declared secrets are encrypted with Fernet (AES-128-CBC). The encryption key is stored in `.config_key` inside the data volume. Secret fields are masked in Settings.
 - **Admin password:** Hashed with scrypt (via Werkzeug). The plaintext is never stored.
-- **Session:** 24-hour persistent session cookies (HTTPOnly, SameSite=Strict).
+- **Session:** HTTPOnly cookies with a rolling 30-day lifetime (`SESSION_LIFETIME_DAYS`, 1--365 days) and `SameSite=Lax`. Behind `REVERSE_PROXY`, cookies are also marked Secure. Changing the admin password invalidates existing sessions.
 - **Legacy migration:** Old `fritz_*` config keys and `FRITZ_*` environment variables are automatically migrated to `modem_*` on startup.
 
 ## Timezone
 
-DOCSight stores all timestamps internally as UTC with Z-suffix (`YYYY-MM-DDTHH:MM:SSZ`). The configured timezone is used to convert UTC to local time for display in the web UI, charts, and reports. API responses return raw UTC timestamps -- clients are responsible for local conversion.
+DOCSight stores all timestamps internally as UTC with Z-suffix (`YYYY-MM-DDTHH:MM:SSZ`). The configured timezone is used to convert UTC to local time for display in the web UI, charts, and reports.
+
+API responses are not uniform: many read endpoints (for example events, trends, channel history, and the channel status matrix) convert timestamps to the configured timezone and return local time **without** a `Z` suffix, while values that end in `Z` are UTC. Treat a timestamp without `Z` as local time in the configured timezone.
+
+> **Main branch (`latest`):** the web UI formats dates and times in the selected UI language and places timestamps and chart data in the configured DOCSight timezone, even when the browser runs in a different timezone. The Before/After Comparison date fields are the exception and use the browser's local time.
 
 DOCSight uses IANA timezones (e.g. `Europe/Berlin`, `America/New_York`) which correctly handle daylight saving time. The timezone dropdown in Setup and Settings only shows IANA names -- POSIX abbreviations like `CET` or `EST` are excluded because they do not support DST transitions.
 
@@ -177,7 +206,7 @@ The current release does not support a separate `TIMEZONE` environment variable.
 
 ## Speedtest Color Coding
 
-The speedtest card on the dashboard uses color coding to show how your actual speed compares to what you're paying for:
+Speed figures on Home and in the Speedtest view use color coding to show how your actual speed compares to what you are paying for:
 
 | Ratio | Color | Meaning |
 |---|---|---|

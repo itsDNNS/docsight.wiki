@@ -2,16 +2,19 @@
 
 Interactive charts showing your connection quality over time. Each chart includes colored reference zones based on VFKD (Vodafone Kabel Deutschland) guidelines so you can immediately see when values leave the safe range.
 
-![Signal Trends](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/trends.png)
+![Signal Trends in the former sidebar layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/trends.png)
+
+*Screenshot of the former layout, captured with synthetic demo data; the range tabs have changed since then.*
 
 ## Time Ranges
 
-Three views available as tabs:
-- **Day**: Last 24 hours with per-poll resolution (~15 min intervals)
-- **Week**: Last 7 days
-- **Month**: Last 30 days
+Choose **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, or **90d**. Every range shows the stored polls in that window (every 15 minutes by default). When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on.
+
+If the selected range has no data, the view explains why and offers the longest range, a modem connection check, or a retry when loading failed.
 
 If you need to compare two distinct periods instead of one rolling range, use [Before/After Comparison](Features-Before-After-Comparison). That view adds presets, side-by-side summaries, and complaint-ready evidence export.
+
+Chart times are placed in the time zone configured in DOCSight and axis labels use the selected UI language (`main`), independent of the browser's time zone.
 
 ## Charts
 

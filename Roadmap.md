@@ -1,8 +1,79 @@
-# Roadmap
+# Roadmap and Release History
 
-> Documentation current as of **v2026-03-26**
+This page records what DOCSight has shipped, grouped by release theme, plus the changes that are on `main` but not yet in a tagged release. It does not track future work: ideas and plans are discussed in [GitHub Discussions: Ideas](https://github.com/itsDNNS/docsight/discussions/categories/ideas) and in [issues](https://github.com/itsDNNS/docsight/issues). Detailed notes for every version are in [GitHub Releases](https://github.com/itsDNNS/docsight/releases).
 
-This is the development roadmap for DOCSight. Items marked as complete are already released.
+## Unreleased on main
+
+These changes are available in images built from `main` (`latest`) and are not part of the newest tagged release, `v2026-09-16.1` (`stable`). See [Image tags](Installation#image-tags-stable-or-latest).
+
+**Navigation and Home**
+- Task-based top navigation with a mobile bottom bar replaces the sidebar ([#905](https://github.com/itsDNNS/docsight/pull/905)); view changes are announced with titles, headings, and focus ([#888](https://github.com/itsDNNS/docsight/pull/888))
+- Calm Home with a per-channel line status, key figures, findings, recent events, and a source row; connection status comes first, a channel's last 24 hours open from its segment, and a placeholder marks a missing OFDMA upstream ([#906](https://github.com/itsDNNS/docsight/pull/906), [#911](https://github.com/itsDNNS/docsight/pull/911), [#912](https://github.com/itsDNNS/docsight/pull/912), [#915](https://github.com/itsDNNS/docsight/pull/915), [#916](https://github.com/itsDNNS/docsight/pull/916)) -- see [Dashboard](Features-Dashboard)
+- Meaningful Connection Monitor states on Home ([#886](https://github.com/itsDNNS/docsight/pull/886))
+- Shared empty states that explain why a view is empty, also in module views ([#928](https://github.com/itsDNNS/docsight/pull/928), [#931](https://github.com/itsDNNS/docsight/pull/931))
+
+**Channels, correlation, and evidence**
+- Channel status matrix as the first Channels mode, also in case detail and correlation ([#907](https://github.com/itsDNNS/docsight/pull/907), [#914](https://github.com/itsDNNS/docsight/pull/914)) -- see [Channels](Features-Channel-Timeline)
+- Correlation lanes with their own axes and a hand-off of the visible range to the Evidence Journey ([#918](https://github.com/itsDNNS/docsight/pull/918), [#919](https://github.com/itsDNNS/docsight/pull/919), [#920](https://github.com/itsDNNS/docsight/pull/920)) -- see [Correlation Analysis](Features-Correlation-Analysis)
+- Case picker and quick ranges in the Evidence Journey ([#921](https://github.com/itsDNNS/docsight/pull/921)) -- see [Evidence Journey](Features-Evidence-Journey)
+- Lighter correlation and case timelines ([#923](https://github.com/itsDNNS/docsight/pull/923))
+- Compact event log timeline with collapsed repeats, bulk acknowledgement, and an attention badge ([#924](https://github.com/itsDNNS/docsight/pull/924)) -- see [Event Log](Features-Event-Log)
+
+**Themes, readability, and localization**
+- Graphite theme with self-hosted interface fonts as the new default ([#902](https://github.com/itsDNNS/docsight/pull/902), [#903](https://github.com/itsDNNS/docsight/pull/903)); one shared theme preference that follows the system theme by default ([#887](https://github.com/itsDNNS/docsight/pull/887)) -- see [Themes](Themes)
+- WCAG AA text contrast in built-in themes, a 12 px text minimum, readable badges and axis labels, and a low-contrast flag in the theme gallery ([#894](https://github.com/itsDNNS/docsight/pull/894), [#895](https://github.com/itsDNNS/docsight/pull/895), [#896](https://github.com/itsDNNS/docsight/pull/896), [#897](https://github.com/itsDNNS/docsight/pull/897))
+- Dates, times, and event values in the UI language, and chart data in the configured time zone ([#885](https://github.com/itsDNNS/docsight/pull/885), [#898](https://github.com/itsDNNS/docsight/pull/898), [#901](https://github.com/itsDNNS/docsight/pull/901), [#926](https://github.com/itsDNNS/docsight/pull/926))
+- Mobile and accessibility fixes for Speedtest, BNetzA, Incident Journal, Before/After, and Evidence Journey views ([#884](https://github.com/itsDNNS/docsight/pull/884), [#889](https://github.com/itsDNNS/docsight/pull/889), [#890](https://github.com/itsDNNS/docsight/pull/890), [#891](https://github.com/itsDNNS/docsight/pull/891), [#892](https://github.com/itsDNNS/docsight/pull/892), [#899](https://github.com/itsDNNS/docsight/pull/899), [#900](https://github.com/itsDNNS/docsight/pull/900))
+
+**Modems, monitoring, and setup**
+- Setup asks for the connection type and offers a searchable modem list ([#932](https://github.com/itsDNNS/docsight/pull/932)), can search the local network for the modem on request ([#933](https://github.com/itsDNNS/docsight/pull/933)), and explains why a modem connection test failed ([#934](https://github.com/itsDNNS/docsight/pull/934)) -- see [Installation](Installation#step-3-first-time-setup)
+- Community modem drivers restored ([#863](https://github.com/itsDNNS/docsight/pull/863)) -- see [Driver Modules](Modules#driver-modules)
+- Experimental PYUR FAST3896-15 driver ([#866](https://github.com/itsDNNS/docsight/pull/866)) -- see [PYUR FAST3896-15](Modem-PYUR-FAST3896-15)
+- Modem connection test errors no longer echo modem responses ([#864](https://github.com/itsDNNS/docsight/pull/864)); they report a reason and a help link instead ([#934](https://github.com/itsDNNS/docsight/pull/934))
+- The configured Connection Monitor probe interval is applied, and the latency chart stays readable during spikes ([#874](https://github.com/itsDNNS/docsight/pull/874), [#879](https://github.com/itsDNNS/docsight/pull/879))
+- Integer settings reject non-integer values ([#876](https://github.com/itsDNNS/docsight/pull/876))
+- Demo Mode seeds cable segment utilization ([#922](https://github.com/itsDNNS/docsight/pull/922), [#929](https://github.com/itsDNNS/docsight/pull/929))
+- Dependency security updates for SoupSieve, pypdf, and urllib3 ([#861](https://github.com/itsDNNS/docsight/pull/861), [#882](https://github.com/itsDNNS/docsight/pull/882), [#927](https://github.com/itsDNNS/docsight/pull/927))
+
+**Release images**
+- The `stable` image tag follows the newest release tag; install examples use it ([#904](https://github.com/itsDNNS/docsight/pull/904), [#909](https://github.com/itsDNNS/docsight/pull/909))
+
+## v2026-09-16.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-09-16.1)
+
+- Gaming Quality grounded in complete Speedtest measurements: the score is the weakest of latency, jitter, and packet loss; DOCSIS components and genre predictions were removed ([#855](https://github.com/itsDNNS/docsight/pull/855)) -- see [Gaming Quality Index](Features-Gaming-Quality)
+- Correlation and AI export treat each source as an independent observation ([#845](https://github.com/itsDNNS/docsight/pull/845), [#848](https://github.com/itsDNNS/docsight/pull/848))
+- Connection Monitor centered on per-target evidence ([#846](https://github.com/itsDNNS/docsight/pull/846))
+- Modulation quality based on observed samples, with capacity scoped to SC-QAM ([#847](https://github.com/itsDNNS/docsight/pull/847)) -- see [Modulation Performance](Features-Modulation-Performance)
+- Simpler German TKG compensation assistant ([#842](https://github.com/itsDNNS/docsight/pull/842)) and theme activation fixes with simpler appearance settings ([#844](https://github.com/itsDNNS/docsight/pull/844))
+- Slower Vodafone Station CGA status responses are accepted ([#852](https://github.com/itsDNNS/docsight/pull/852))
+- Event log loading keeps pagination on failure ([#849](https://github.com/itsDNNS/docsight/pull/849)); internal simplifications for BQM, the journal, the dashboard, and settings templates ([#853](https://github.com/itsDNNS/docsight/pull/853), [#856](https://github.com/itsDNNS/docsight/pull/856), [#857](https://github.com/itsDNNS/docsight/pull/857), [#858](https://github.com/itsDNNS/docsight/pull/858))
+
+## v2026-09-06.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-09-06.1)
+
+- Dashboard signal trends load from a compact API without legacy aggregation ([#837](https://github.com/itsDNNS/docsight/pull/837)); chart curves without persistent point markers ([#841](https://github.com/itsDNNS/docsight/pull/841))
+- Home uses the analyzer's channel families ([#825](https://github.com/itsDNNS/docsight/pull/825))
+- Vodafone Station TG downstream channels with numeric SNR are preserved ([#836](https://github.com/itsDNNS/docsight/pull/836))
+- BQM highlights the selected timeframe and labels multi-day charts with dates ([#840](https://github.com/itsDNNS/docsight/pull/840))
+- Safer theme installation and cleanup ([#832](https://github.com/itsDNNS/docsight/pull/832), [#833](https://github.com/itsDNNS/docsight/pull/833)) and hardened journal rendering ([#827](https://github.com/itsDNNS/docsight/pull/827))
+- Dashboard surfaces moved into modules; settings form state, authentication, and dashboard calculations separated into dedicated owners ([#826](https://github.com/itsDNNS/docsight/pull/826), [#828](https://github.com/itsDNNS/docsight/pull/828), [#829](https://github.com/itsDNNS/docsight/pull/829), [#830](https://github.com/itsDNNS/docsight/pull/830), [#831](https://github.com/itsDNNS/docsight/pull/831)) -- see [Architecture](Architecture)
+
+## v2026-08-30.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-08-30.1)
+
+- German TKG compensation assistant with an explanation of TKG rights in the glossary ([#810](https://github.com/itsDNNS/docsight/pull/810), [#812](https://github.com/itsDNNS/docsight/pull/812), [#813](https://github.com/itsDNNS/docsight/pull/813), [#814](https://github.com/itsDNNS/docsight/pull/814), [#816](https://github.com/itsDNNS/docsight/pull/816)) -- see [German TKG Compensation](Features-TKG-Compensation)
+- Shared-medium diagram in the glossary ([#809](https://github.com/itsDNNS/docsight/pull/809))
+- Correct Netgear CM3000 OFDM error counters ([#817](https://github.com/itsDNNS/docsight/pull/817))
+
+Releases between v2026-03-26 and v2026-08-21.1 are listed in [GitHub Releases](https://github.com/itsDNNS/docsight/releases).
+
+## Earlier milestones
+
+The following sections record earlier milestones by theme.
 
 ## v2.0 -- Complete Platform Redesign
 
@@ -170,20 +241,3 @@ Released in v2026-03-11.1
 - ✅ **Phase 2: Traceroute burst capture** -- On-demand and event-triggered traceroute with hop-level evidence via dedicated setuid C helper ([#196](https://github.com/itsDNNS/docsight/issues/196))
 - ~~Phase 3: Remote probe / lightweight agent~~ -- Closed. Not planned. ([#197](https://github.com/itsDNNS/docsight/issues/197))
 - ✅ **Sample aggregation** -- Tiered retention with minute/hour averages for long-term trends, 30d/90d views ([#198](https://github.com/itsDNNS/docsight/issues/198))
-
-## Planned
-
-### Signal Intelligence
-- Adaptive Polling -- Automatically increase poll frequency when errors spike
-- Upstream Channel Count Monitoring -- Alert when upstream channels drop
-- Ingress/Return Path Scoring -- Composite score for return path interference detection
-
-### Dashboard
-- Network Uptime Calendar -- Month-view heatmap of daily quality
-
-### Modem Drivers
-- SNMP-based generic driver
-
----
-
-Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!

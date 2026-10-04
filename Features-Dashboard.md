@@ -1,100 +1,134 @@
-# Dashboard
+# Dashboard (Home)
 
-The Dashboard is your primary view into your cable connection's health. It uses a mobile-first responsive layout that adapts from phone screens to ultrawide monitors.
+Home is your primary view into your cable connection's health. It answers three questions in order: is the line within target, which channel deviates and by how much, and what changed recently. The layout adapts from phone screens to wide monitors.
 
-![Dashboard](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/dashboard-dark.png)
+> **Release status:** this page describes Home and navigation on `main` (`latest` image). The newest tagged release, `v2026-09-16.1` (`stable` image), still uses the earlier sidebar layout described in [Tagged release layout](#tagged-release-layout-v2026-09-161).
 
-## Hero Card
+## Navigation
 
-The hero card at the top combines the most important information in a single glance:
+> **Main branch (`latest`)**
 
-- **Status dot** -- Color-coded health indicator (green/lime/yellow/red)
-- **Health summary** -- Plain-language assessment using a 4-tier system: "Good", "Tolerated", "Marginal", or "Critical" with a list of detected issues for marginal and critical states
-- **Provider info** -- Your ISP name, modem model, and connection type
-- **Gaming badge** -- When enabled, an A-F grade badge shows gaming readiness inline. See [Gaming Quality Index](Features-Gaming-Quality) for details.
-- **Refresh button** -- Trigger an immediate modem poll without waiting for the next scheduled cycle
+A task-based top bar replaces the former sidebar. On screens narrower than 1024 px the same entries move into a bottom bar, and groups open as sheets.
 
-## Metric Cards
-
-Five metric cards form a responsive grid below the hero card:
-
-| Card | What It Shows |
+| Entry | Contains |
 |---|---|
-| **DS Power** | Downstream signal level (dBmV) with health badge and reference range bar |
-| **US Power** | Upstream transmit power (dBmV) with health badge and reference range bar |
-| **SNR** | Signal-to-noise ratio (dB) with health badge and reference range bar |
-| **Errors** | Uncorrectable-error share for channels with comparable counters, plus raw correctable and uncorrectable totals |
-| **Speed** | Latest speedtest result (download, upload, ping, jitter) with color coding against booked speed |
+| **Overview** | Home |
+| **Signal** | [Signal Trends](Features-Signal-Trends), [Channels](Features-Channel-Timeline), [Modulation Performance](Features-Modulation-Performance), [Segment Utilization](Features-Segment-Utilization) (FRITZ!Box only), [Correlation](Features-Correlation-Analysis) |
+| **Connection** | [Speedtest](Features-Speedtest), [Connection Monitor](Features-Connection-Monitor), [Gaming Quality](Features-Gaming-Quality), [BQM](Features-BQM), [Smokeping](Features-Smokeping). Unconfigured integrations show a setup entry instead. |
+| **Events** | [Event Log](Features-Event-Log), with a badge for unacknowledged warning and critical events of the last 24 hours |
+| **Cases** | [Incident Journal](Features-Incident-Journal), [Evidence Journey](Features-Evidence-Journey), [Before/After Comparison](Features-Before-After-Comparison), [BNetzA](Features-BNetzA), community module views, the incident report, and [AI Export](Features-LLM-Export) |
+| **More** (menu icon) | [Glossary](Features-Glossary), Settings, Support, bug report, the dark mode toggle, the version and update hint, and logout |
 
-Each card shows a health badge indicating the metric's status:
-- **Good** -- Within ideal DOCSIS parameters
-- **Tolerated** -- Outside ideal range but ISP considers acceptable; no action needed
-- **Marginal** -- Approaching problematic levels, worth monitoring
-- **Critical** -- Outside spec, likely affecting your connection
+Entries appear only when the matching module or integration is available. Correlation appears once Speedtest Tracker, BQM, or the Connection Monitor is set up. Segment Utilization appears for FRITZ!Box modems with the feature enabled.
 
-### Error Counter Coverage
+The navigation is keyboard accessible: arrow keys move within an open group, `Home`/`End` jump to the first or last entry, and `Escape` closes the group and returns focus. Switching views updates the page title, moves focus to the view heading, and announces the change to screen readers.
+
+## Home layout
+
+> **Main branch (`latest`)**
+
+From top to bottom, Home shows:
+
+1. **Notices:** urgent warnings first. Informational notices, such as the Desktop Preview hint, follow the line status and key figures.
+2. **Context row:** demo badge, ISP name, modem model, hardware and software version, uptime, reboot reason, DOCSIS status, channel count, a **DOCSIS basics** glossary hint, booked speed, WAN addresses when the modem reports them, the [Gaming Quality](Features-Gaming-Quality) grade, the poll countdown, and the refresh button.
+3. **Line status** (see below).
+4. **Key figures.**
+5. **24 h signal trend** for downstream power, upstream power, and SNR.
+6. **Findings & recommendation** next to **Recent events**.
+7. **Source row** for other measurement sources.
+8. Cards contributed by modules.
+
+### Line status
+
+The line status puts every current channel on one strip per direction:
+
+- **Headline:** the overall health word (Good, Tolerated, Marginal, Critical) with a four-step scale, and **X / Y channels within target**.
+- **Strips:** one segment per downstream or upstream channel, colored by its own rating. OFDM and OFDMA channels come first, then SC-QAM channels in channel order. The legend below each strip counts channels per state and per channel family (SC-QAM, OFDM, OFDMA).
+- **No OFDMA placeholder:** when the upstream has no DOCSIS 3.1/4.0 OFDMA channel, a dashed, empty placeholder segment and the note *may depend on your plan or equipment* show that the line runs on SC-QAM only.
+- **Callout:** for each direction, the worst deviating channel is explained at its segment: direction, channel number, family, and either the measured value or the modulation. For power and SNR/MER deviations, a ruler shows the good and tolerated target bands, the measured value, the distance to the target (for example *2.3 dB below target*), and the target range. The bands come from the same threshold profile the analyzer used to rate the channel. Further deviating channels are listed as **+N more**.
+- **Actions:** **View DS/US channel N** opens the worst channel in the [Channels](Features-Channel-Timeline) timeline; **All channels** opens the Channels status matrix. With no deviation, the line says *No deviation · all channels within target* and offers Signal Trends instead.
+
+Select any segment to open that channel's **last 24 hours** as a status track directly below the strip. The arrow buttons in the detail step to the neighboring channel; `Escape` or the close button dismisses it. On the strip itself, the arrow keys, `Home`, and `End` move between segments. A status row in the detail opens the channel's charts.
+
+### Key figures
+
+| Figure | Shows | Opens |
+|---|---|---|
+| **Downstream** | Average downstream power, plus SC-QAM SNR and OFDM MER averages when present | Channels status matrix |
+| **Upstream** | Average upstream power with minimum and maximum | Channels status matrix |
+| **Errors** | Uncorrectable error share for channels with comparable counters, or the uncorrectable count, plus correctable and uncorrectable totals. Modems that report no counters show *Not reported by this modem*. | Signal Trends |
+| **Last speedtest** | Download/upload, ping, and the share of your booked download speed | Speedtest view, or the setup dialog when Speedtest Tracker is not configured |
+
+### Error counter coverage
 
 Modems do not always report both correctable (FEC) and uncorrectable (CRC) counters for every downstream channel. DOCSight therefore keeps two views separate:
 
 - **Raw totals** include every channel that reports the respective counter.
 - **Uncorrectable error share** is calculated only from channels that report both counter types, so its numerator and denominator describe the same channel set.
 
-The Errors card shows how many downstream channels contribute to the share. A missing counter is treated as unknown, not as zero. If no channel reports both counter types, the share is unavailable while any reported raw totals remain visible.
+A missing counter is treated as unknown, not as zero. If no channel reports both counter types, the share is unavailable while any reported raw totals remain visible.
 
-Click any card to expand per-channel details.
+### Findings, recent events, and sources
 
-### Speed Card Colors
+- **Findings & recommendation** leads with the most important active issue and a recommended action. **Finding details** expands every active issue with an explanation and next step. Tolerated deviations and healthy lines get a short reassurance instead.
+- **Recent events** lists the three newest non-operational events. **All events** opens the [Event Log](Features-Event-Log).
+- **Source row** links to other measurement sources that are set up: the latest Speedtest result, a [Connection Monitor](Features-Connection-Monitor) summary such as *2/3 OK · 9.3 ms* (or *Off · Turn on in Settings* / *Starting · Collecting first measurements…*), and the latest BNetzA campaign with its share of the booked download speed and verdict.
 
-The speed card compares your actual speed against your booked speed (from Fritz!Box connection info or manual settings):
-- Green: >= 80% of booked speed
-- Yellow: 50-80% of booked speed
+### Speed colors
+
+Speed figures compare the latest result with your booked speed (from modem connection info or the manual setting in Settings):
+
+- Green: ≥ 80% of booked speed
+- Yellow: 50–80% of booked speed
 - Red: < 50% of booked speed
 
-## Health Rings
+## Generic Router mode
 
-Below the metric cards, health rings provide a visual summary of your connection's overall quality. Each ring represents a metric category (downstream, upstream, errors) with fill level and color indicating health status at a glance.
+When DOCSight runs with the **Generic Router** driver (fiber, DSL, satellite, or mobile), Home adapts automatically:
 
-## Channel Tables
+- The DOCSIS sections are replaced with a "Generic Router Mode" placeholder explaining that DOCSIS channel data is not available.
+- Non-DOCSIS cards still render below it: **Speedtest** (if configured), **BNetzA** (if enabled), and module-contributed cards.
+- The context row and refresh button remain.
 
-Channel details are organized in clean, grouped tables:
+This lets users on non-cable connections use DOCSight's speed tests, Connection Monitor, incident journal, BNetzA integration, and other features without a DOCSIS modem.
 
-- **Downstream Channels** -- Grouped by DOCSIS version (3.0 SC-QAM / 3.1 OFDM), with per-channel power, SNR, and health indicators
-- **Upstream Channels** -- Per-channel transmit power, modulation, theoretical bitrate (e.g. "30.72 Mbit/s" for 64-QAM), and warnings for individual issues. Bitrate cells turn amber/red when modulation degrades.
+## Empty states
 
-Tables collapse into expandable groups on smaller screens.
+> **Main branch (`latest`)**
 
-## Event Widget
+Views without content share one empty state: an icon, a title, one sentence on why the view is empty, one primary action, and an optional **What does this view show?** glossary link. The three common cases are:
 
-The 5 most recent events from the last 24 hours appear below the hero card. See [Event Log](Features-Event-Log) for details.
+| Case | Title | Action |
+|---|---|---|
+| Nothing measured yet | *No measurements yet* | **Check modem connection** |
+| The selected period is empty | *No data in this period* | **Show {range}**, switching to the longest available range |
+| Loading failed | *Could not load the data* | **Try again** |
 
-## Date Navigation
+Module views (Speedtest, BQM, Smokeping, Connection Monitor, Modulation, Segment Utilization, Before/After, Evidence Journey, Incident Journal) and Gaming Quality use the same pattern with view-specific wording and actions.
 
-Use the date navigator in the topbar to browse historical snapshots. Navigate by day to see how your connection looked at any point in the past.
+## Dates, times, and numbers
 
-## Responsive Layout
+> **Main branch (`latest`)**
 
-The dashboard adapts to your screen size:
+Timestamps, chart axes, settings, setup, and event values are formatted in the selected DOCSight UI language. Times are shown and charted in the time zone configured in DOCSight, not the browser's time zone, so a browser in another zone still sees the line's local timeline. See [Configuration](Configuration#timezone).
 
-| Viewport | Layout |
-|---|---|
-| **Desktop** (>1024px) | Full sidebar, 5-column metric grid, expanded channel tables |
-| **Tablet** (768-1024px) | Collapsed sidebar, 3-column metric grid, grouped tables |
-| **Mobile** (<768px) | Sticky header, bottom tab bar, single-column cards, swipeable sections |
+## Tagged release layout (v2026-09-16.1)
 
-On mobile, the sticky header keeps the health status visible while scrolling, and a bottom tab bar provides quick navigation between Dashboard, Trends, Events, and Settings.
+![Former sidebar layout of the dashboard](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/dashboard-dark.png)
 
-## Generic Router Mode
+*Screenshot of the former sidebar layout used up to the `v2026-09-16.1` release, captured with synthetic demo data. It does not show the `main` navigation or Home described above.*
 
-When DOCSight is configured with the **Generic Router** driver (for fiber, DSL, or satellite connections), the dashboard adapts automatically:
+The `v2026-09-16.1` release (`stable`) still uses:
 
-- The DOCSIS-specific sections (metric cards for DS Power, US Power, SNR, Errors, health rings, and channel tables) are replaced with a "Generic Router Mode" placeholder explaining that DOCSIS channel data is not available.
-- Non-DOCSIS cards still render below the placeholder: **Speedtest** (if configured), **BNetzA** (if enabled), and any module-contributed dashboard cards.
-- The hero card still shows your ISP name, modem model ("Generic Router"), and a refresh button.
+- a left sidebar with Monitoring, Evidence, Analysis, External, Documentation, and Extensions groups, and a mobile menu;
+- a **hero card** with health status, insights, the context row, and the 24 h signal trend;
+- **metric cards** per channel family (DS power SC-QAM/OFDM, DS SNR SC-QAM, DS MER OFDM, US power SC-QAM/OFDMA), an errors card, a speed card, and a Connection Monitor card;
+- downstream and upstream **channel tables** on the dashboard, grouped by DOCSIS version.
 
-This lets users on non-cable connections benefit from DOCSight's speedtest tracking, incident journal, BNetzA integration, and other features without needing a DOCSIS modem.
+Error counter coverage, speed colors, and Generic Router mode work the same way in both layouts.
 
-## PWA Support
+## PWA support
 
 DOCSight is installable as a Progressive Web App. Add it to your home screen for a standalone app experience on supported browsers.
 
-Offline support is intentionally conservative. DOCSight can keep the dashboard shell available from cache and shows a clear offline banner, but it does not reuse stale live/API data as if it were current modem state. See [PWA and Offline Mode](PWA-and-Offline) for install behavior, service worker strategy, limits, and troubleshooting.
+Offline support is intentionally conservative. DOCSight can keep the Home shell available from cache and shows a clear offline banner, but it does not reuse stale live/API data as if it were current modem state. See [PWA and Offline Mode](PWA-and-Offline).

@@ -2,7 +2,9 @@
 
 A built-in log to document ISP issues over time. Replaces spreadsheet-based tracking and feeds directly into complaint letters.
 
-![Incident Journal](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/journal.png)
+![Incident Journal in the former sidebar layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/journal.png)
+
+*Screenshots on this page show the former sidebar layout and were captured with synthetic demo data.*
 
 ## Features at a Glance
 
@@ -15,11 +17,11 @@ A built-in log to document ISP issues over time. Replaces spreadsheet-based trac
 - **Month/year grouping** with sticky section headers
 - **Batch delete** with double confirmation
 - **File attachments** (screenshots, PDFs, up to 10 per entry)
-- **4 languages** (EN/DE/FR/ES)
+- **Translated** with the rest of the DOCSight interface
 
 ## Creating an Entry
 
-1. Go to **Incident Journal** in the sidebar (under Documentation)
+1. Open **Cases > Incident Journal** in the navigation (in the `v2026-09-16.1` release: **Incident Journal** under Documentation in the sidebar)
 2. Click **New Entry**
 3. Fill in:
    - **Date**: When the issue occurred
@@ -98,9 +100,11 @@ When sorted by date (default), entries are grouped under sticky month/year heade
 
 ## Batch Delete
 
-Click **Delete All** to remove all entries at once. DOCSight uses styled confirmation dialogs for destructive actions, including the extra typed confirmation for deleting everything.
+Open the **More actions** menu (⋯) in the journal header and choose **Delete All** to remove all entries at once. DOCSight uses styled confirmation dialogs for destructive actions, including the extra typed confirmation for deleting everything. Cancelling a confirmation simply closes it.
 
 This action is irreversible and also removes all attachments.
+
+> **Main branch (`latest`):** **New Entry** is the primary action, **Import** and **Export** are secondary actions, and **Delete All** lives in the **More actions** menu. In the `v2026-09-16.1` release, **Delete All** is a separate button in the header.
 
 ---
 
@@ -135,6 +139,14 @@ When an incident is selected, a summary panel appears showing:
    - **Icon**: Optional
    - **Description**: Detailed context
 3. Save
+
+### Case timeline
+
+Select **View Timeline** (or **Build report**) in the incident summary to open the case timeline. It shows the case header, its entries, a signal timeline chart for the case period, and any BNetzA measurements in that period.
+
+> **Main branch (`latest`):** with DOCSIS data, the case timeline also shows **Channel status during this case**, the per-channel [status matrix](Features-Channel-Timeline#status-mode) for the case period. For closed cases, the current-value column shows the state at the end of the period.
+
+The [Evidence Journey](Features-Evidence-Journey) can use a case as its problem window and hand that fixed period to the complaint report.
 
 ### Assigning Entries
 

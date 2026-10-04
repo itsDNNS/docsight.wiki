@@ -18,7 +18,17 @@ The Sagemcom F@st 3896 is a DOCSIS 3.1 cable modem/gateway deployed by several E
 | Tele2 | Sweden | - | Working | [thewho2018](https://github.com/itsDNNS/docsight/issues/163) |
 | DNA | Finland | 23.83.19.25g | Working | [pjoksanen](https://github.com/itsDNNS/docsight/issues/163) |
 
-The same `sagemcom` driver works across ISP-specific firmware variants.
+The same `sagemcom` driver works across ISP-specific firmware variants that use the XMO JSON-RPC protocol.
+
+### Other F@st 3896 firmware families
+
+The same hardware ships with firmware that speaks different protocols, so pick the driver that matches your firmware:
+
+| Firmware | Typical providers | Driver |
+|---|---|---|
+| XMO JSON-RPC at `/cgi/json-req` | Tele2, Com Hem, DNA | `sagemcom` (this page) |
+| Liberty Global read-only REST at `/rest/v1` | Virgin Media Hub 5, Ziggo | `f3896lg`, no login, HTTPS with a self-signed certificate |
+| PŸUR `/api/v1` | PŸUR (Germany) | `pyur_fast3896`, experimental and `main` only; see [PYUR FAST3896-15](Modem-PYUR-FAST3896-15) |
 
 ## Setup
 

@@ -36,9 +36,11 @@ The driver extracts these strings using regex and parses the pipe-separated fiel
 
 - SC-QAM downstream channels (9 fields per channel)
 - ATDMA upstream channels (7 fields)
-- OFDM downstream channels (11 fields)
+- OFDM downstream channels (11 fields: number, lock status, profiles, channel ID, frequency, power, SNR/MER, active subcarriers, unerrored, correctable, and uncorrectable codewords)
 - OFDMA upstream channels (6 fields)
 - System info including uptime
+
+Since `v2026-08-30.1`, DOCSight reads the OFDM correctable and uncorrectable counters from the last two fields. Earlier releases shifted them by one field and reported unerrored codewords as correctable errors.
 
 ### Stale TCP Connection Recovery
 

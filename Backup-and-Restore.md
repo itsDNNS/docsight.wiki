@@ -45,7 +45,7 @@ For scheduled backups to persist, mount a volume to `/backup`:
 ```yaml
 services:
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     ports:
       - "8765:8765"
     volumes:

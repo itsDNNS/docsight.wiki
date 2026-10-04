@@ -91,9 +91,12 @@ DOCSight does not currently provide:
 - Offline creation of new measurements or incidents that sync later.
 - Cached API snapshots presented as current values.
 - A complete historical offline browser database.
-- Push notifications from the PWA service worker.
 
 Historical data is still stored by the DOCSight backend, usually in SQLite. The PWA cache is only for browser-side app shell resilience, not a replacement for DOCSight's database or backups.
+
+## Push notifications
+
+The same service worker also receives optional **PWA Web Push** alerts. Push is separate from offline mode: a subscribed browser or installed app can show DOCSight alerts even when no DOCSight tab is open, and clicking a notification opens the matching DOCSight page under the same path prefix. Push requires HTTPS (or `localhost`), a VAPID key pair, and an explicit subscription from Settings. See [Notifications](Notifications#pwa-web-push) for setup, payload contents, and troubleshooting.
 
 ## Local development and testing
 
@@ -128,6 +131,7 @@ Refresh the app after connectivity returns. If the browser still behaves unexpec
 ## Related pages
 
 - [Dashboard](Features-Dashboard)
+- [Notifications](Notifications)
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [Backup and Restore](Backup-and-Restore)

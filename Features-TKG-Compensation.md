@@ -31,7 +31,7 @@ For a missed-appointment-only claim, you only need the monthly fee and the numbe
 
 ### 1. Outage or Appointment
 
-Open **Check possible compensation** in the sidebar. Enter both bounds of the outage period manually, then select **Continue to details**. For a missed-appointment-only claim, leave both time fields blank.
+Open **Check possible compensation** (under **Cases** on `main`, in the sidebar of the `v2026-09-16.1` release). Enter both bounds of the outage period manually, then select **Continue to details**. For a missed-appointment-only claim, leave both time fields blank.
 
 The assistant does not discover outage periods from Connection Monitor or Incident Journal. Enter the period you want to assess; you confirm the individual days in the next step.
 

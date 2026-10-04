@@ -47,6 +47,14 @@ The TG variant reports OFDM frequencies as ranges (e.g., `"108~252"` MHz). The d
 
 The TG variant reports power in a dual format: `-1.2 dBmV/1158.8 dBuV`. The driver extracts only the dBmV value.
 
+### Slow CGA DOCSIS Status
+
+The CGA DOCSIS status endpoint (`/api/v1/sta_docsis_status`) can take more than 10 seconds to answer. Since `v2026-09-16.1`, DOCSight keeps a 10-second connection timeout but waits up to 30 seconds for that response; other requests keep a 10-second timeout.
+
+### TG Downstream SNR
+
+Some TG firmware reports downstream SNR as a plain number instead of a string with a unit. Since `v2026-09-06.1`, those downstream channels are kept instead of being dropped.
+
 ### Session Stability
 
 Both variants may experience stale sessions (HTTP 400/401/403). The driver automatically re-authenticates when this happens.

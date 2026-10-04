@@ -79,6 +79,8 @@ DOCSight publishes many entities but only enables the most important ones by def
 | `docsight_gaming_quality_score` | % | Gaming quality score (0-100) |
 | `docsight_gaming_quality_grade` | | Gaming quality grade (A/B/C/D/F) |
 
+The gaming sensors are based only on the latest complete Speedtest result; without one, DOCSight clears their retained values. See [Gaming Quality Index](Features-Gaming-Quality).
+
 **Disabled by default** (enable manually if needed):
 
 | Sensor | Unit | Description |

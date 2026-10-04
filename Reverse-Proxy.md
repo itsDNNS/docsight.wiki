@@ -67,7 +67,7 @@ services:
       - TUNNEL_TOKEN=<your-tunnel-token>
 
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     restart: unless-stopped
     expose:
       - "8765"
@@ -121,7 +121,7 @@ services:
       - caddy_data:/data
 
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     restart: unless-stopped
     expose:
       - "8765"
@@ -189,7 +189,7 @@ services:
       - /etc/letsencrypt:/etc/letsencrypt:ro
 
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     restart: unless-stopped
     expose:
       - "8765"
@@ -234,7 +234,7 @@ services:
       - traefik_certs:/letsencrypt
 
   docsight:
-    image: ghcr.io/itsdnns/docsight:latest
+    image: ghcr.io/itsdnns/docsight:stable
     restart: unless-stopped
     expose:
       - "8765"
@@ -280,7 +280,7 @@ Use this when you know the prefix before starting the container:
       - BASE_PATH=/docsight
 ```
 
-The proxy strips `/docsight` and clears any `X-Forwarded-Prefix` header sent by the client:
+The proxy strips `/docsight` and clears any `X-Forwarded-Prefix` header sent by the client. DOCSight still receives `/health`, `/api/config`, and every other path at the root of its local listener; it uses `BASE_PATH` only when generating external URLs and the cookie scope:
 
 ```nginx
 location = /docsight {
@@ -321,9 +321,11 @@ location /docsight/ {
 
 In this mode every request must carry a valid prefix from the trusted proxies. A request with a missing, short, malformed, or ambiguous `X-Forwarded-Prefix` gets a plain `400 Bad Request`. This includes requests sent to the container directly, bypassing the proxy.
 
+For several prefix-setting proxies in a row, set `REVERSE_PROXY_PREFIX` to their exact count and make sure the complete chain of `X-Forwarded-Prefix` values arrives. Values are selected from right to left, and a chain that is shorter than the configured count fails closed.
+
 ### Both settings together
 
-You may set `BASE_PATH` and `REVERSE_PROXY_PREFIX` at the same time as a deployment check. DOCSight then requires both values to agree and rejects requests where they differ.
+You may set `BASE_PATH` and `REVERSE_PROXY_PREFIX` at the same time as a deployment check. DOCSight then requires the selected trusted header, the explicit `BASE_PATH`, and any `SCRIPT_NAME` already set by the WSGI server to agree after normalization, and rejects requests where they differ. `BASE_PATH=/` is an explicit root value and must agree with a selected `/` header entry.
 
 ### Rules for the proxy
 
@@ -335,9 +337,19 @@ Caddy and Traefik work the same way: strip the prefix before forwarding, and eit
 
 ### Container healthcheck
 
-The built-in healthcheck calls `http://localhost:8765/health` inside the container, without the prefix, because the proxy strips the prefix before forwarding. It works unchanged in both modes; in trusted-prefix mode it sends a valid prefix header itself.
+The image healthcheck always requests the local upstream URL `http://localhost:${WEB_PORT:-8765}/health` inside the container. It never adds the external prefix, because the production proxy strips the prefix before forwarding.
 
-The full reference, including multi-proxy chains, is [docs/reverse-proxy.md](https://github.com/itsDNNS/docsight/blob/main/docs/reverse-proxy.md) in the repository.
+- Root mode and explicit `BASE_PATH` mode need no prefix header.
+- Trusted-prefix mode sends a fixed, valid synthetic prefix chain sized for the configured `REVERSE_PROXY_PREFIX` hop count.
+- When both settings are combined, the healthcheck sends the explicit prefix for every chain entry, including `/` for an explicit root, so the agreement check is exercised as well.
+
+Invalid configuration, network failures, non-2xx responses, malformed JSON, or a response whose `status` is not `ok` mark the container unhealthy. Healthcheck failures print only a short generic message; request headers, response bodies, prefixes, and ingress-like values are not printed.
+
+### Platform wrappers and authentication
+
+DOCSight does not query a platform supervisor or consume platform identity headers. A wrapper, such as a [Home Assistant](Home-Assistant) add-on, may obtain its platform-assigned path and set an explicit `BASE_PATH` before DOCSight starts. The wrapper must still enforce prefix stripping and the same-origin rules above.
+
+Home Assistant can authenticate access to its Ingress gateway, but DOCSight does not inherit Home Assistant identity or session state. DOCSight's own admin-password protection stays active; apply the same network-access controls you would use for any other DOCSight deployment. The implementation is described in [Architecture](Architecture#reverse-proxy-mount-contract).
 
 ---
 

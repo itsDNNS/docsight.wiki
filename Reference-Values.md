@@ -40,13 +40,13 @@ Since v2026-02-28.6, thresholds are managed as **[modules](#regional-threshold-p
 
 ### Regional Threshold Profiles
 
-Since v2026-02-28.6, thresholds are managed through the **module system**. The built-in VFKD profile ships as `docsight.thresholds_vfkd` and is active by default. You can switch profiles in **Settings > Modules**.
+Since v2026-02-28.6, thresholds are managed through the **module system**. The built-in VFKD profile ships as `docsight.thresholds_vfkd` (registered from `app/threshold_profiles.py`) and is active by default. You can switch profiles in **Settings > Extensions**, where threshold profiles form a single choice.
 
 **Using a different profile:**
 
 1. Download or create a threshold module (see [TEMPLATE-THRESHOLDS](https://github.com/itsDNNS/docsight-modules/tree/main/TEMPLATE-THRESHOLDS))
-2. Mount it into DOCSight: `-v ./your-profile:/modules/your-profile`
-3. Restart and enable it in Settings > Modules — the previous profile is auto-disabled
+2. Mount it into DOCSight: `-v ./your-profile:/data/modules/your-profile` (or set `MODULES_DIR` for another module path)
+3. Restart and select it in Settings > Extensions — the previous profile is deactivated
 
 Only one threshold profile can be active at a time. The active profile shows an "Active Profile" badge in Settings > Modules.
 

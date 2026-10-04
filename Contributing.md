@@ -1,12 +1,10 @@
 # Contributing
 
-Thanks for your interest in contributing to DOCSight! Please read this before submitting code.
-
-For the full guide, see [CONTRIBUTING.md](https://github.com/itsDNNS/docsight/blob/main/CONTRIBUTING.md) in the repository.
+Thanks for your interest in contributing to DOCSight! The authoritative guide is [CONTRIBUTING.md](https://github.com/itsDNNS/docsight/blob/main/CONTRIBUTING.md) in the repository; this page summarizes it and links the technical pages in this Wiki.
 
 ## Before You Start
 
-**Open an issue first** before working on any new feature or significant change. This lets us discuss the approach and make sure it fits the project direction. PRs without a prior issue may be closed.
+**Open an issue or start an [Ideas discussion](https://github.com/itsDNNS/docsight/discussions/categories/ideas) first** before working on any new feature or significant change. This lets us discuss the approach and make sure it fits the project architecture. PRs without prior discussion may be closed.
 
 Small bugfixes and typo corrections are fine without an issue.
 
@@ -14,9 +12,10 @@ Small bugfixes and typo corrections are fine without an issue.
 
 - One PR per feature/fix. Don't bundle unrelated changes.
 - Keep changes focused and minimal.
+- Follow the pipeline architecture; new functionality integrates into the existing data flow.
 - Add tests for new functionality.
-- Maintain all 4 language translations (EN/DE/FR/ES) in `app/i18n/*.json`.
-- Run the full test suite before submitting a PR.
+- When changing core UI strings, update all 24 core language files in `app/i18n/` and run `python scripts/i18n_check.py --validate`. Module strings live in the module's `en.json` and fall back to English. See [Translating](Translating).
+- Run the Python and JavaScript test suites before submitting a PR.
 - AI-generated bulk PRs without prior discussion will not be merged.
 
 ## Development Setup
@@ -24,10 +23,14 @@ Small bugfixes and typo corrections are fine without an issue.
 ```bash
 git clone https://github.com/itsDNNS/docsight.git
 cd docsight
-pip install -r requirements.txt
-pip install pytest
-python -m pytest tests/ -v
+python -m pip install --require-hashes -r requirements.txt
+python -m pip install --require-hashes -r requirements-test.txt
+python -m pytest tests/ -n auto --ignore=tests/e2e -m "not wiki"
+npm ci
+npm test
 ```
+
+Run the app locally with `python -m app.main` and open `http://localhost:8765`. Browser end-to-end tests, the mobile quality gate, fixtures, the Wiki documentation checks, and the dashboard trend benchmark are described in [Developer Testing](Developer-Testing).
 
 ## Docker Dev Environment
 
@@ -35,58 +38,53 @@ python -m pytest tests/ -v
 docker compose -f docker-compose.dev.yml up -d --build
 ```
 
-Dev container runs on port **8766** (production uses 8765).
+The dev container runs in demo mode on port **8767** (`http://localhost:8767`); production uses port 8765.
+
+## Architecture
+
+DOCSight uses a modular, collector-based architecture: collectors feed the analyzer and storage, and the Flask web layer presents the results. Apps are constructed with `app.app_factory.create_app()`, and internal code uses `current_runtime()`. See [Architecture](Architecture) for the collector pattern, driver format profiles, the module registration contract, storage, and the web layer.
+
+- New data sources implement the `Collector` base class, preferably as a [module](Modules).
+- New modem types implement the `ModemDriver` base class; see [Adding Modem Support](Adding-Modem-Support).
+- Collectors run in parallel threads; protect shared state with locks.
 
 ## Project Structure
 
 ```
 app/
-  main.py            -- Entrypoint, polling loop, thread management
-  web.py             -- Flask routes and API endpoints
-  analyzer.py        -- DOCSIS channel health analysis
-  config.py          -- Configuration management (env + config.json)
-  storage.py         -- SQLite snapshot storage
-  event_detector.py  -- Signal anomaly detection
-  mqtt_publisher.py  -- MQTT Auto-Discovery for Home Assistant
-  report.py          -- Incident Report PDF generator (fpdf2)
-  speedtest.py       -- Speedtest Tracker API client
-  thinkbroadband.py  -- BQM integration
-  gaming_index.py    -- Gaming Quality Index scoring
-  collectors/        -- Unified collector framework
-    base.py          -- BaseCollector with interval/retry logic
-    modem.py         -- DOCSIS modem data collector
-    speedtest.py     -- Speedtest Tracker collector
-    bqm.py           -- ThinkBroadband BQM collector
-    demo.py          -- Synthetic data for demo mode
-  drivers/           -- Modem driver implementations
-    base.py          -- ModemDriver abstract base class
-    fritzbox.py      -- AVM FRITZ!Box (data.lua API)
-    tc4400.py        -- Technicolor TC4400 (HTTP + HTML scraping)
-    ultrahub7.py     -- Vodafone Ultra Hub 7 (AES-CCM + JSON)
-    vodafone_station.py -- Vodafone Station CGA/TG (auto-detection)
-  i18n/              -- Translation files (EN/DE/FR/ES JSON)
-  fonts/             -- Bundled DejaVu fonts for PDF generation
-  templates/         -- Jinja2 HTML templates
-  static/            -- CSS, JS, icons
-tests/               -- pytest test suite
+  app_factory.py     - Deterministic Flask application construction
+  registration.py    - Registration planning, collision checks, and application
+  main.py            - Entrypoint, ThreadPoolExecutor polling loop
+  runtime.py         - Per-application runtime state and locks
+  web.py / web_auth.py / web_locale.py - HTTP adapter, auth policy, request language
+  analyzer.py        - DOCSIS channel health analysis
+  line_status.py / channel_matrix.py - Home line status and Channels status matrix
+  event_detector.py  - Signal anomaly detection
+  config.py          - Configuration management (env + config.json)
+  storage/           - SQLite storage, WAL mode, migrations
+  collectors/        - Core collectors (modem, demo, segment utilization) and discovery
+  drivers/           - Modem drivers and pure format profiles (drivers/formats/)
+  modules/           - Built-in modules (backup, bnetz, bqm, connection_monitor, evidence, journal, ...)
+  blueprints/        - Flask blueprints (config, polling, data, analysis, events, ...)
+  i18n/              - Core translations (24 languages)
+  static/, templates/ - Frontend assets and Jinja2 templates
+tests/               - pytest, Node, and Playwright test suites
+scripts/             - Developer scripts (i18n check, E2E shards, benchmark)
+docker-compose.yml     - Production Docker setup
+docker-compose.dev.yml - Development Docker setup
 ```
-
-## Collector Architecture
-
-DOCSight v2 uses a **unified collector framework** where each data source (modem, speedtest, BQM) is an independent collector with its own poll interval, retry logic, and failure tracking.
-
-All collectors inherit from `BaseCollector` and implement `collect()`. The main polling loop ticks every second and lets each collector decide when it's time to poll via `should_poll()`. This keeps the orchestrator flat and simple while supporting different intervals per source.
-
-To add a new data source, create a collector in `app/collectors/` and register it in `app/collectors/__init__.py`. See the existing collectors for the pattern.
-
-For adding new **modem drivers**, see [Adding Modem Support](Adding-Modem-Support).
 
 ## Building Modules
 
-Since v2026-02-28, DOCSight supports a **module system**. Modules are self-contained feature packages that can add API endpoints, data collectors, settings panels, and more — without modifying core code.
-
 If your feature is independent from core DOCSIS monitoring, building it as a module is the preferred approach:
 
-- **[Module System Overview](Modules)** — how modules work, managing installed modules
+- **[Module System Overview](Modules)** — how modules work, managing installed modules, driver modules
+- **[Themes](Themes)** — theme package format
 - **[Community Module Registry](https://github.com/itsDNNS/docsight-modules)** — starter template, manifest reference, contribution types, testing, and submission process
 - Study the [built-in modules](https://github.com/itsDNNS/docsight/tree/main/app/modules) for real-world examples
+
+Browser code in modules must pass every app-owned URL through `docsightUrl(path)` so DOCSight keeps working below a [reverse-proxy path prefix](Reverse-Proxy#path-prefixes). The full module and browser URL contracts are in CONTRIBUTING.md.
+
+## Documentation
+
+User and developer documentation lives in this Wiki. The repository keeps only its core documents: README, the security, support, contributing, code of conduct, code signing, and trademark policies, the data contract, the pull request template, and the Windows packaging notes. When a change affects behavior, update the matching Wiki page and mark unreleased behavior as **Main branch (`latest`)** until it ships in a tagged release.

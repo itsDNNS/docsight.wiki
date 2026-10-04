@@ -4,7 +4,7 @@ DOCSight has a built-in glossary of cable, DOCSIS, and connection terms. It is t
 
 ## Opening the Glossary
 
-- **Navigation:** select **Glossary** in the DOCSight sidebar.
+- **Navigation:** select **More > Glossary** on `main`, or **Glossary** in the sidebar of the `v2026-09-16.1` release.
 - **Info icons:** small info icons next to values on the dashboard and in views such as Modulation Performance and Connection Monitor open a short popover. Click or tap the icon, or focus it with the keyboard and press Enter or Space. Click elsewhere or press Escape to close it. Where a popover has a **Glossary** link, it opens the full article for that term.
 
 ## The Glossary Page

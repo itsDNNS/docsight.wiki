@@ -10,7 +10,7 @@ The legal guidance below concerns consumer contracts in Germany. Elsewhere, use 
 
 Use DOCSight's **File Complaint** feature:
 
-1. Navigate to **Documentation** → **File Complaint**
+1. Open **Cases** → **File Complaint** in the navigation (in the `v2026-09-16.1` release: **Documentation** → **File Complaint** in the sidebar), or start from the [Evidence Journey](Features-Evidence-Journey)
 2. Choose the evidence period you want to cover. If you start from **Evidence Journey**, DOCSight keeps that exact incident or custom time window fixed for the complaint letter and PDF package.
 3. Review the visible problem window and evidence readiness before generating anything. Use **Change problem window** to return to Evidence Journey instead of silently switching to a rolling period.
 4. Check the quality checklist for the data DOCSight can include, such as signal history, events, speed tests, BQM graphs, BNetzA measurements, journal entries, and incident context

@@ -1,49 +1,69 @@
-# Channel Timeline & Compare
+# Channels: Status, Timeline & Compare
 
-The Channels view has two modes: **Timeline** (single channel history) and **Compare** (multi-channel overlay). Switch between them using the tabs at the top.
+The Channels view has three modes, selected with the tabs at the top:
 
-![Channel Timeline](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/channel-timeline.png)
+- **Status** -- a channel status matrix: every current channel over time at a glance (`main` only)
+- **Timeline** -- the history of a single channel
+- **Compare** -- several channels overlaid in one chart
+
+> **Main branch (`latest`):** the Status mode is new on `main`, and Channels opens in it by default. In the `v2026-09-16.1` release, Channels opens in Timeline mode and has only Timeline and Compare.
 
 ---
 
-## Timeline Mode
+## Status mode
+
+> **Main branch (`latest`)**
+
+The status matrix gives every current downstream and upstream channel one row of **48 time cells** across the selected range. Each cell carries the **worst rating** any snapshot in that interval had (good, tolerated, marginal, critical, or no data), so a short dip stays visible even in a 90-day view. The cell length is shown above the matrix, for example *One cell = 30 min*.
+
+- **Deviating channels** -- channels that are not good now, or that deviated at any point in the range -- get their own row, ordered by current severity and then by the number of deviating cells.
+- **All other channels** share one aggregated row, labeled *All N channels* or *N more channels*, with the note *Within target throughout* or *Worst state per interval*.
+- A channel that is still deviating shows a **since** bracket from the start of its current deviation run, for example *since 18:40*.
+- The right-hand column shows each channel's **current value** and, for power and SNR/MER deviations, the distance to its target, or *within target now*.
+- Selecting a row opens that channel in **Timeline** mode with the same range.
+
+The current channel set comes from the newest snapshot in the range; channels that only appear in older snapshots are not listed. If the range contains no snapshots, the view says *No channel snapshots in this time range yet.*
+
+The same status track appears elsewhere:
+
+- On **Home**, selecting a channel segment in the line status shows that channel's last 24 hours. See [Dashboard](Features-Dashboard#line-status).
+- In [Correlation Analysis](Features-Correlation-Analysis), *Channel status in this period* shows the matrix for the selected range.
+- In the [Incident Journal](Features-Incident-Journal) case timeline, *Channel status during this case* shows the matrix for the case period. For closed cases, the right-hand column shows the state *At the end of the period*.
+
+---
+
+## Timeline mode
+
+![Channel timeline in the former sidebar layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/channel-timeline.png)
+
+*Screenshot of the former sidebar layout, captured with synthetic demo data; the range tabs have changed since then.*
 
 Track individual channel metrics over time. Select any downstream or upstream channel to see its historical performance.
 
-### Downstream Channels
+### Downstream channels
 
 For DS channels, you get:
 - **Power & SNR chart** (dual-axis line chart)
-- **Error History** (correctable + uncorrectable errors as bar chart)
-- **Modulation badge** showing current modulation (e.g. 256QAM)
+- **Error history** (correctable + uncorrectable errors)
+- **Modulation chart** showing modulation changes over time
 
-### Upstream Channels
+### Upstream channels
 
 For US channels, you get:
-- **Power chart** with VFKD reference zones
-- **Modulation timeline** showing modulation changes over time
+- **Power chart** with reference zones
+- **Modulation chart** showing modulation changes over time
 
-> US channels don't report error counters on the Fritz!Box, so no error chart is shown.
+> Upstream channels usually do not report error counters, so no error chart is shown.
 
-### Modulation Timeline
-
-When a channel's modulation changes, the timeline shows each change as a color-coded segment:
-
-| Color | Meaning |
-|-------|---------|
-| 🟢 Green | Upgrade (e.g. 16QAM -> 64QAM) |
-| 🔴 Red | Downgrade (e.g. 64QAM -> 16QAM) |
-| 🔵 Cyan | Stable / initial value |
-
-This makes it easy to spot when your ISP's CMTS is struggling with your return path.
+When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on the timeline and compare charts.
 
 ---
 
-## Compare Mode
+## Compare mode
 
 Compare channels side by side with color-coded overlay charts. Useful for spotting patterns across channels (e.g. all channels dropping power at the same time) or identifying a single problematic channel.
 
-### How to Use
+### How to use
 
 1. **Select direction** -- Choose Downstream or Upstream using the toggle. Only channels of the selected direction are available.
 2. **Add channels** -- Either:
@@ -51,19 +71,17 @@ Compare channels side by side with color-coded overlay charts. Useful for spotti
    - Click **All Downstream** / **All Upstream** to load every channel at once
 3. **Selected channels** appear as colored chips below the controls. When using the all-channel preset, a single summary chip is shown (e.g. "All Downstream (32)"). Click the X to clear.
 4. **Clear** -- Reset the selection and charts.
-5. **Choose time range** -- 1d, 3d, 7d (default), or 30d.
+5. **Choose a time range** (see [Time ranges](#time-ranges)).
 
-### All-Channel Presets
+### All-channel presets
 
-The **All Downstream** and **All Upstream** buttons load every channel of the selected direction in one click. This is useful for getting a full picture of your modem's signal health across all bonded channels.
-
-When many channels are shown, per-point markers are automatically hidden to keep the charts readable. Colors are generated using golden-angle spacing to maximize visual separation between channels.
+The **All Downstream** and **All Upstream** buttons load every channel of the selected direction in one click. When many channels are shown, per-point markers are hidden to keep the charts readable, and colors use golden-angle spacing to maximize visual separation between channels.
 
 ### Charts
 
 **Downstream channels** show:
 - **Power** -- One line per channel with DOCSIS reference zones
-- **SNR** -- One line per channel (dashed) with reference zones
+- **SNR** -- One line per channel with reference zones
 - **Errors** -- Solid lines for uncorrectable errors, dashed for correctable (per channel)
 - **Modulation** -- Stepped lines showing QAM level changes
 
@@ -71,79 +89,70 @@ When many channels are shown, per-point markers are automatically hidden to keep
 - **Power** -- One line per channel with reference zones
 - **Modulation** -- Stepped lines showing QAM level changes
 
-### Direction Memory
+### Direction memory
 
-When switching between Downstream and Upstream, your channel selections are preserved per direction. Selecting three DS channels, switching to US, adding two US channels, then switching back to DS restores your original three DS channels. This avoids having to re-select channels every time you toggle direction.
+When switching between Downstream and Upstream, your channel selections are preserved per direction, so you do not have to re-select channels every time you toggle direction.
 
 ### Limits
 
 - Manual selection: up to **6 channels** via the dropdown
 - All-channel presets: up to **64 channels** (API limit)
-- Error charts use lines (not bars) in Compare mode for readability
 
 ---
 
-## URL Persistence
+## Time ranges
 
-Both Timeline and Compare views store their state in the URL hash, so you can bookmark or share a specific view. The URL updates automatically as you interact with the controls.
+All three modes offer **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, and **90d**.
 
-### Timeline URLs
+## Channel identity
+
+Some modems report the same channel number for more than one channel, or no usable number at all. DOCSight therefore addresses channels with an opaque **selector** derived from the channel number and frequency. Links and the API accept the selector; the plain channel number remains supported where it identifies one channel uniquely.
+
+## URL persistence
+
+All modes store their state in the URL hash, so you can bookmark or share a specific view. The URL updates automatically as you interact with the controls.
 
 ```
-#channels?mode=timeline&dir=ds&channel=42&days=7
+#channels?mode=status&range=1d
+#channels?mode=timeline&dir=ds&channel=42&range=7d
+#channels?mode=timeline&dir=ds&selector=<selector>&range=1d
+#channels?mode=compare&dir=us&range=30d&channels=1,2,3
+#channels?mode=compare&dir=ds&range=7d&selectors=<selector>,<selector>
+#channels?mode=compare&dir=ds&range=7d&preset=all
 ```
 
 | Parameter | Values | Default |
 |-----------|--------|---------|
-| `mode` | `timeline`, `compare` | `timeline` |
+| `mode` | `status` (`main` only), `timeline`, `compare` | `status` on `main`, `timeline` in `v2026-09-16.1` |
 | `dir` | `ds`, `us` | - |
-| `channel` | Channel number | - |
-| `days` | `1`, `3`, `7`, `30` | `7` |
-
-### Compare URLs
-
-```
-#channels?mode=compare&dir=ds&days=7&channels=1,2,3
-#channels?mode=compare&dir=ds&days=7&preset=all
-```
-
-| Parameter | Values | Default |
-|-----------|--------|---------|
-| `channels` | Comma-separated IDs | - |
+| `channel` / `selector` | Channel number / exact channel selector | - |
+| `channels` / `selectors` | Comma-separated channel numbers / selectors | - |
 | `preset` | `all` | - |
-| `days` | `1`, `3`, `7`, `30` | `7` |
+| `range` | `1h`, `6h`, `1d`, `2d`, `3d`, `7d`, `30d`, `90d` | `1d` |
 
-Opening `#channels` without parameters resets all selections to defaults.
+Older links with `days=N` are still accepted. Opening `#channels` without parameters resets all selections to defaults.
 
 ---
 
-## Empty States
+## Empty states
 
-The view shows context-specific messages instead of blank areas:
+The views show context-specific messages instead of blank areas, for example:
 
 | Situation | Message |
 |-----------|---------|
+| **Status, no snapshots in range** | "No channel snapshots in this time range yet." |
 | **Timeline, no channel selected** | "Select a channel above to view its signal history." |
-| **Timeline, no data for range** | "No channel history available for the selected period." |
-| **Compare, no channels added** | "Select channels to compare" |
+| **Timeline, no data for range** | "No data in this period" with an action to show the longest range |
+| **Compare, no channels added** | "Add channels above to see their signal side by side." with **Choose channels** |
 | **Compare, no data for selection** | "No data for the selected channels in this time range." |
 
----
-
-## Time Ranges
-
-Both modes share the same time range options:
-- **1 Day** -- detailed intraday view
-- **3 Days** -- short-term trends
-- **7 Days** -- weekly overview (default)
-- **30 Days** -- monthly perspective
-
-## API Endpoints
+## API endpoints
 
 | Endpoint | Description |
 |----------|-------------|
 | `GET /api/channels` | List all current DS and US channels |
-| `GET /api/channel-history?channel_id=X&direction=ds\|us&days=7` | Per-channel time series data |
-| `GET /api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Multi-channel time series for overlay comparison (max 64) |
+| `GET /api/channel-history?selector=X&direction=ds\|us&range=1d` | Per-channel time series. Legacy `channel_id=N` and `days=N` remain supported. |
+| `GET /api/channel-compare?selectors=X,Y&direction=ds\|us&range=7d` | Multi-channel time series for overlay comparison (max 64). Legacy `channels=1,2,3` and `days=N` remain supported. |
+| `GET /api/channel-status?range=1d` | Status matrix (`main` only). Alternatively `start=` and optional `end=` as local `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS` in the configured time zone; at most 366 days. |
 
-*Timeline added in v2026-02-13.2. Compare added in v2026-02-19.1. All-channel presets added in v2026-03-12. URL persistence, empty states, and direction memory added in v2026-03-13.*
+*Timeline added in v2026-02-13.2. Compare added in v2026-02-19.1. All-channel presets added in v2026-03-12. URL persistence, empty states, and direction memory added in v2026-03-13. The status matrix is available on `main` after v2026-09-16.1.*

@@ -1,56 +1,78 @@
 # Correlation Analysis
 
-The Correlation Analysis view combines modem signal data, speedtest results, BNetzA measurements, and detected events on a single unified timeline. This is your primary tool for proving that speed problems are caused by signal degradation.
+The Correlation Analysis view puts modem signal data, speed tests, detected events, Smart Capture actions, Connection Monitor reachability, cable segment load, and outdoor temperature on one time axis. Use it to see whether a slowdown, outage, or packet-loss window lines up with a signal problem.
 
-![Correlation Analysis](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/correlation.png)
+Correlation appears in the navigation once at least one comparison source is available: [Speedtest Tracker](Features-Speedtest), [BQM](Features-BQM), or the [Connection Monitor](Features-Connection-Monitor).
 
-## How It Works
-
-DOCSight pulls data from up to four sources and aligns them by timestamp:
+## Sources
 
 | Source | Data shown | Requires |
 |---|---|---|
-| **Modem** | Health status, DS power, DS SNR, US power, uncorrectable errors | Always available |
-| **Speedtest** | Download/upload speed, ping, jitter, packet loss | [Speedtest Tracker](Speedtest-Tracker-Setup) |
-| **Events** | Health changes, power shifts, SNR drops, modulation changes, error spikes | Always available |
-| **BNetzA** | Official measurement results with pass/fail verdict | [BNetzA upload](Features-BNetzA) |
+| **Modem** | Signal state, DS power, US (TX) power, DS SNR, uncorrectable errors per interval | Always available with a DOCSIS modem |
+| **Speedtest** | Download/upload speed, ping, jitter | [Speedtest Tracker](Speedtest-Tracker-Setup) |
+| **Events** | Health changes, power shifts, SNR drops, modulation changes, error spikes, and more | Always available |
+| **Smart Capture** | Speed tests triggered by signal events | [Smart Capture](Features-Smart-Capture) |
+| **Reachability** | Observed Connection Monitor coverage per interval: OK, degraded, down, or unknown | [Connection Monitor](Features-Connection-Monitor) |
+| **Segment load** | FRITZ!Box downstream and upstream segment utilization | [Segment Utilization](Features-Segment-Utilization) |
+| **Temperature** | Outdoor temperature | [Weather](Features-Weather) |
 
-For each speedtest result, DOCSight finds the closest modem snapshot within a 2-hour window and enriches it with the signal health at that moment. This creates direct evidence: "At 20:15, my download was 95 Mbit/s while DS SNR had dropped to 28 dB."
+Every source is an **independent observation**. A speed test is a single measurement at its own timestamp; it does not establish availability between tests, and DOCSight does not assign the signal health of a nearby modem snapshot to it. Read the sources side by side and look for overlap in time.
 
-## Time Ranges
+## Time ranges
 
-Select the time range using the dropdown at the top:
+Select **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, or **90d**. Drag across the chart to zoom into a window; use the reset button to return to the full range.
 
-- **Last 24 Hours** (default) -- most detailed view
-- **Last 48 Hours** -- covers two full daily cycles
-- **Last 7 Days** -- weekly patterns (e.g., evening congestion)
+## Chart
 
-## Signal Health Chart
+> **Main branch (`latest`):** each source has its own lane with its own scale below the main signal band. In the `v2026-09-16.1` release, speed tests, errors, segment load, and events are overlaid on the main chart's axes, and only reachability has its own lane.
 
-The main chart shows signal health over time with color-coded zones:
+![Correlation view in the former layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/correlation.png)
 
-- **Green zones**: Signal within good thresholds
-- **Red zones**: Signal degraded (power, SNR, or errors outside acceptable range)
+*Screenshot of the former overlay chart, captured with synthetic demo data. It does not show the lanes described below.*
 
-Speedtest results are plotted as points on the timeline. When a speed drop falls inside a red zone, you have visual proof of correlation.
+The **main band** shows DS power, US power, and SNR, plus the outdoor temperature when weather data exists. Below it, every source with data in the range gets its own lane, in this order:
 
-## Unified Timeline
+| Lane | Shows |
+|---|---|
+| **Signal state** | The modem's health rating over time, as colored segments |
+| **Uncorrectable errors per interval** | New uncorrectable errors between snapshots, with their own scale |
+| **Speedtests (Mbps) · single measurements** | Download and upload as individual points with their own Mbps scale |
+| **Segment load (%)** | FRITZ!Box segment utilization on a 0–100 % scale |
+| **Events · ○ info △ warning ◇ critical** | Event markers by severity; select a marker for details |
+| **Reachability · gaps unknown** | Connection Monitor buckets; activate the lane to open the Connection Monitor details |
 
-Below the chart, a detailed timeline lists all data points from all sources in chronological order:
+Hidden sources take no space. Toggle series and lanes in the legend; the events entry also filters by event type. A shared crosshair and tooltip cover the main band and every lane, so you can read all values at one moment.
 
-- **Modem entries**: Health status badge, DS SNR, power levels, error counts
-- **Speedtest entries**: Download/upload speed, ping, jitter, plus the signal health at the time of the test
-- **Event entries**: Severity badge, type, and message
-- **BNetzA entries**: Official measurement results
+Below the chart, *Channel status in this period* shows the per-channel [status matrix](Features-Channel-Timeline#status-mode) for the same range (`main` only).
 
-## CSV Export
+## Use as evidence
 
-Click the export button to download the correlation data as a CSV file for further analysis in Excel, Google Sheets, or as an attachment to an ISP complaint.
+> **Main branch (`latest`)**
 
-## Typical Patterns
+**Use as evidence** opens the [Evidence Journey](Features-Evidence-Journey) for the visible window: the selected range, or the zoomed window if you zoomed in. The Evidence Journey then checks which evidence is ready for exactly that period.
 
-**Evening congestion**: Speed drops consistently between 18:00 and 23:00, but signal stays green. This suggests ISP-side capacity issues, not a cable problem. A [BNetzA measurement campaign](Features-BNetzA) during these hours strengthens your case.
+## Unified timeline
 
-**Correlated signal + speed drops**: Speed drops that coincide with SNR drops or power shifts point to a physical cable problem (loose connector, water ingress, faulty amplifier). The [Event Log](Features-Event-Log) will show the exact threshold crossings.
+Below the chart, a table lists the data points from all sources in chronological order:
 
-**Isolated speed drops**: Speed issues without any signal changes may indicate ISP-side routing problems or throttling. The [LLM Export](Features-LLM-Export) can help analyze whether the pattern matches known throttling behavior.
+- **Modem entries:** health badge, DS SNR, power levels, error counts
+- **Speedtest entries:** download/upload speed, ping, jitter
+- **Event entries:** severity badge, type, and message
+- **Smart Capture entries:** the triggered speed test
+
+## Export
+
+- **PNG** saves the current chart image.
+- **CSV** downloads the correlation data, including reachability buckets, for further analysis in a spreadsheet or as an attachment to an ISP complaint. Cells that start with formula characters are escaped.
+
+## Typical patterns
+
+**Evening congestion:** Speed drops consistently between 18:00 and 23:00, but the signal state stays green. This suggests ISP-side capacity issues rather than a cable problem. A rising **segment load** lane at the same time supports that reading on FRITZ!Box modems, and a [BNetzA measurement campaign](Features-BNetzA) during these hours strengthens your case.
+
+**Signal problems at the same time as slow speed tests:** Speed tests that coincide with SNR drops, power shifts, or a red signal state point to a physical cable problem (loose connector, water ingress, faulty amplifier). The [Event Log](Features-Event-Log) shows the exact threshold crossings.
+
+**Reachability gaps without signal changes:** Packet loss or outages in the reachability lane while the signal stays good can indicate problems beyond the cable segment, such as routing or peering. Compare the affected [Connection Monitor](Features-Connection-Monitor) targets.
+
+## API
+
+`GET /api/correlation?hours=24&sources=modem,speedtest,events,capture` returns the unified timeline. `hours` is clamped to 1–2160 (90 days). `sources` is a comma-separated subset of `modem`, `speedtest`, `events`, `bnetz`, `capture`, and `segment`; unknown or empty values select all sources. Each entry describes its own source observation.

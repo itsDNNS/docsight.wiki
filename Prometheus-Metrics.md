@@ -8,18 +8,28 @@
 curl -s http://localhost:8765/metrics
 ```
 
-No configuration required. The endpoint is always available and reads from in-memory state -- it never triggers modem queries.
+No configuration required. The endpoint is always available and reads from in-memory state -- it never triggers modem queries. Optional token protection is described below.
 
 ## Endpoint Details
 
 | Property | Value |
 |---|---|
 | **Path** | `GET /metrics` |
-| **Auth** | Not required (same as `/health`) |
+| **Auth** | Not required by default; optional Bearer API token with `METRICS_REQUIRE_TOKEN=true` |
 | **Content-Type** | `text/plain; version=0.0.4; charset=utf-8` |
 | **Response time** | < 5 ms (in-memory only) |
 
-The endpoint works without authentication even when an admin password is configured. POST requests return `405 Method Not Allowed`.
+By default the endpoint works without authentication even when an admin password is configured, for Prometheus compatibility. If metrics are reachable beyond a trusted scrape network, set `METRICS_REQUIRE_TOKEN=true` (or `metrics_require_token` in `config.json`); requests then need an API token as `Authorization: Bearer <token>` and receive `401 Authentication required` otherwise. Create tokens in **Settings > Security**. POST requests return `405 Method Not Allowed`.
+
+```yaml
+scrape_configs:
+  - job_name: docsight
+    authorization:
+      type: Bearer
+      credentials: <api-token>
+    static_configs:
+      - targets: ["docsight:8765"]
+```
 
 ## Metrics Reference
 

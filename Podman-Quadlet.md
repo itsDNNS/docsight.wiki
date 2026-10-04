@@ -8,7 +8,7 @@ This is the recommended approach for running DOCSight on Podman-based systems.
 
 - Podman 4.4 or newer (quadlet support was added in 4.4)
 - systemd as your init system
-- The `ghcr.io/itsdnns/docsight:latest` image (pulled automatically on first start)
+- The `ghcr.io/itsdnns/docsight:stable` image (pulled automatically on first start). Use `:latest` instead for unreleased changes from `main`; see [Image tags](Installation#image-tags-stable-or-latest).
 
 Check your Podman version:
 ```bash
@@ -37,7 +37,7 @@ Description=DOCSight DOCSIS Monitoring
 After=network-online.target
 
 [Container]
-Image=ghcr.io/itsdnns/docsight:latest
+Image=ghcr.io/itsdnns/docsight:stable
 ContainerName=docsight
 PublishPort=8765:8765
 Volume=docsight_data:/data
@@ -97,10 +97,10 @@ Go to **http://localhost:8765** in your browser. On first launch, the setup wiza
 
 ## Updating
 
-Pull the latest image and restart the service:
+Pull the newest image for your tag and restart the service:
 
 ```bash
-podman pull ghcr.io/itsdnns/docsight:latest
+podman pull ghcr.io/itsdnns/docsight:stable
 systemctl --user restart docsight
 ```
 
@@ -155,7 +155,7 @@ Then access DOCSight at `http://localhost:9876`.
 
 Pull it manually first:
 ```bash
-podman pull ghcr.io/itsdnns/docsight:latest
+podman pull ghcr.io/itsdnns/docsight:stable
 ```
 
 **Rootless networking issues**

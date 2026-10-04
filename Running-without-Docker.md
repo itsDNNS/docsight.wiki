@@ -40,11 +40,11 @@ pip install -r requirements.txt
 
 DOCSight ships two small C programs for ICMP-based features (traceroute, connection monitoring). In Docker these are compiled and installed automatically. For bare-metal installs you need to build them yourself.
 
-**Prerequisites:** `gcc` (usually already installed on most Linux systems)
+**Prerequisites:** `gcc` (usually already installed on most Linux systems). On Debian/Ubuntu, the image libraries below are also needed when `pip` has to build Python dependencies from source.
 
 ```bash
 # Install build dependencies if needed (Debian/Ubuntu)
-sudo apt install gcc
+sudo apt install gcc libffi-dev libjpeg62-turbo-dev zlib1g-dev
 
 # Compile the helpers
 sudo gcc -O2 -Wall -o /usr/local/bin/docsight-icmp-helper tools/icmp_probe_helper.c
@@ -128,7 +128,7 @@ journalctl -u docsight -f
 
 ## Updating
 
-To update DOCSight to the latest version:
+A plain `git pull` follows the `main` branch, which matches the `latest` Docker image and can contain unreleased changes:
 
 ```bash
 cd /path/to/docsight
@@ -137,6 +137,16 @@ git pull
 pip install -r requirements.txt
 sudo systemctl restart docsight   # if running as a service
 ```
+
+To stay on tagged releases instead, which matches the `stable` Docker image, check out a release tag from the [releases page](https://github.com/itsDNNS/docsight/releases):
+
+```bash
+git fetch --tags
+git checkout v2026-09-16.1        # replace with the release you want
+pip install -r requirements.txt
+```
+
+Create a [backup](Backup-and-Restore) before switching from `main` back to an older release tag.
 
 ---
 

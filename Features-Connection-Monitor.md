@@ -15,20 +15,22 @@ Cable internet issues are often intermittent -- your connection drops for 30 sec
 
 ## What You See
 
-### Dashboard Card
+### On Home
 
-A compact card on the main dashboard summarizes recent observations from enabled targets:
+> **Main branch (`latest`):** Home shows the Connection Monitor as an entry in the source row instead of a separate card. The `v2026-09-16.1` release shows a dashboard card with average latency and packet loss.
 
-| Metric | Description |
-|---|---|
-| **Avg Latency** | Average of the observed targets' average response times |
-| **Packet Loss** | Average of the observed targets' packet-loss percentages in the last 60 seconds |
+The Home entry summarizes recent observations from enabled targets, for example *2/3 OK · 9.3 ms · 0.5% Packet Loss*:
 
-Targets without recent samples do not count as healthy or dilute packet loss. A healthy badge requires observations for every enabled target. If the summary request fails, the card clears stale readings. The card does not show jitter; latency ranges are not jitter measurements.
+- **OK count:** enabled targets whose recent samples show no packet loss, out of all enabled targets.
+- **Latency:** the average of the observed targets' average response times.
+- **Packet loss:** the average of the observed targets' packet-loss percentages, shown only when there is loss.
+- **State:** *Off · Turn on in Settings* (the entry then opens the Connection Monitor settings), *Starting · Collecting first measurements…*, or the observed summary. A target with 100% loss marks the entry critical, partial loss marks it degraded, and missing observations keep it neutral (*Partial*).
+
+On `main`, the summary window covers at least three probes: it is 60 seconds or three probe intervals, whichever is longer. In Demo Mode, the window ends at the newest seeded sample. Targets without recent samples do not count as healthy or dilute packet loss. If the summary request fails, stale readings are cleared. The summary does not show jitter; latency ranges are not jitter measurements.
 
 ### Detail View
 
-The dedicated Connection Monitor view (sidebar > Connection Monitor) provides:
+The dedicated Connection Monitor view (**Connection > Connection Monitor** on `main`, the sidebar in the `v2026-09-16.1` release) provides:
 
 #### Per-Target Statistics
 
@@ -49,22 +51,24 @@ A PingPlotter-style chart showing latency for all targets on a single timeline w
 
 Timeout markers (red dots) highlight failed probes.
 
+> **Main branch (`latest`):** the latency axis follows typical latency, the 99th percentile of the plotted lines, so a few spikes no longer flatten normal latencies to the bottom of the chart. Values above the axis are marked at the top edge. **Show spikes** scales the axis to the highest value instead; the choice is remembered per browser. The helper series for the min/max band no longer appear in the legend.
+
 #### Outage Log
 
 A table of detected outages with start time, end time, duration, and affected targets. Overlapping outages across targets are automatically grouped (likely same root cause).
 
 ### Time Ranges
 
-| Range | Resolution | Description |
-|---|---|---|
-| **1h** | Raw samples | Last hour (default) |
-| **6h** | Raw samples | Last 6 hours |
-| **24h** | Raw samples | Last 24 hours |
-| **7d** | Raw samples | Last 7 days |
-| **30d** | 1-minute averages | Last 30 days |
-| **90d** | 5-minute averages | Last 90 days |
+| Range | Resolution |
+|---|---|
+| **1h** (default), **6h**, **1d** | Raw samples |
+| **2d**, **3d**, **7d** | Raw samples, blended with aggregated buckets where raw samples were already aggregated |
+| **30d** | 1-minute buckets |
+| **90d** | 5-minute buckets |
 
-Short ranges (up to 24h) refresh every 10 seconds; longer ranges refresh every 60 seconds. A resolution indicator below the chart shows which data granularity is active.
+Ranges up to 1d refresh every 10 seconds; longer ranges refresh every 60 seconds. A resolution indicator below the chart shows which data granularity is active.
+
+When the enabled targets have no samples for the selected period, the view says so and offers a longer range. With no target enabled, it offers **Open Connection Monitor settings**.
 
 ### Sample Aggregation
 
@@ -91,12 +95,14 @@ Go to **Settings** > **Connection Monitor** and toggle **Enable Connection Monit
 
 | Setting | Default | Description |
 |---|---|---|
-| **Probe interval** | 5000 ms | Time between probes per target. Minimum 1000 ms. |
+| **Probe interval** | 5000 ms | Time between probes per target, 1000–300000 ms. |
 | **Probe method** | Auto | Auto tries ICMP first, falls back to TCP. Can be forced to ICMP only or TCP only. |
 | **TCP port** | 443 | Port used for TCP probes |
 | **Keep samples** | 0 (keep all) | Delete samples older than this many days |
 | **Outage threshold** | 5 | Consecutive timeouts before an outage event is triggered |
 | **Loss warning** | 2.0% | Packet loss percentage that triggers a warning event |
+
+> **Main branch (`latest`):** the configured probe interval is applied to every target, and unreadable values fall back to 5000 ms. In the `v2026-09-16.1` release, the setting is saved but targets keep probing every 5 seconds. Integer settings such as the probe interval must be whole numbers; Settings rejects values such as `1500.5`.
 
 ### Targets
 
@@ -211,7 +217,7 @@ The Connection Monitor automatically aggregates older samples to save storage (s
 ### How to Pin
 
 1. Open the Connection Monitor detail view
-2. Select the **24h** time range (the pin button only appears in this view)
+2. Select the **1d** time range (the pin button only appears in this view)
 3. Click **Pin this day** next to the time range buttons
 4. The day is now preserved and appears as a chip below the time range buttons
 

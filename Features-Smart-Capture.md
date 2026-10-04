@@ -4,8 +4,6 @@ Smart Capture automatically triggers speedtests when DOCSight detects signal deg
 
 > **Availability:** Requires [Speedtest Tracker](Features-Speedtest) integration. Enable in Settings > Smart Capture.
 
-![Smart Capture Settings](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/smart-capture-settings.png)
-
 ## Why This Matters
 
 Signal degradation is often fleeting. Your downstream SNR drops for ten minutes during peak hours, or your modem briefly falls back to a lower QAM level. By the time you notice and manually run a speedtest, conditions have already recovered. Smart Capture solves this timing problem by firing a speedtest automatically the moment degradation is detected, so you get performance evidence that matches the signal event.

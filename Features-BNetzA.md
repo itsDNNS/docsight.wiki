@@ -28,7 +28,7 @@ An ordinary browser speed test is not this fixed-line evidence procedure. Mobile
 
 ## Uploading Into DOCSight
 
-1. Open **BNetzA** in the sidebar.
+1. Open **BNetzA** (**Cases > BNetzA** on `main`, the sidebar in the `v2026-09-16.1` release).
 2. Use the upload control to select a PDF protocol or supported CSV file, up to 10 MB.
 3. Review the imported provider, dates, tariff speeds, measured speeds, and any parsed protocol result against the original file.
 
@@ -36,11 +36,11 @@ DOCSight extracts available download and upload measurements and protocol result
 
 ## What Gets Displayed
 
-### Dashboard Card
+### Home and dashboard card
 
-When measured averages are available, the dashboard card shows the latest campaign’s download and upload averages against its maximum tariff speeds, plus the provider, date, and a result badge.
+When measured averages are available, the `v2026-09-16.1` dashboard card shows the latest campaign’s download and upload averages against its maximum tariff speeds, plus the provider, date, and a result badge. On `main`, Home shows the latest campaign in the source row as the measured share of the maximum download speed with its verdict (*No deviation* or *Deviation found*).
 
-### Sidebar Detail View
+### Detail View
 
 The BNetzA table lists imported campaigns and their tariff and measured speeds. Expand a campaign with individual measurements to see dates, times, and speeds. The detail colors are simple tariff comparisons:
 
@@ -48,17 +48,17 @@ The BNetzA table lists imported campaigns and their tariff and measured speeds. 
 - **Warning color:** below the imported normally available speed, unless already marked critical
 - **Normal text color:** neither comparison applies
 
-These colors are not per-measurement legal verdicts. The campaign badge indicates whether DOCSight parsed a deviation for either direction. Currently, an unknown result can also appear with the positive badge, so use the original PDF to check the actual protocol finding. A badge does not confirm compliance with the official procedure.
+These colors are not per-measurement legal verdicts. The verdict column indicates whether DOCSight parsed a deviation for either direction; on `main` it shows the verdict as text (*No deviation* or *Deviation found*) next to its icon, and row actions stay aligned even when a row has no PDF or complaint action. On small screens, campaign rows are compacted. Currently, an unknown result can also appear with the positive verdict, so use the original PDF to check the actual protocol finding. A verdict does not confirm compliance with the official procedure.
 
-## Correlation Timeline
+## Correlation and evidence
 
-BNetzA data appears in the [Correlation Analysis](Features-Correlation-Analysis) timeline. Compare measured speeds with DOCSIS signal observations from the same period as supplemental context for a [complaint](Filing-a-Complaint).
+The [Correlation Analysis](Features-Correlation-Analysis) view does not plot BNetzA campaigns. The correlation API includes them when requested with `sources=bnetz`, and the [Evidence Journey](Features-Evidence-Journey) lists BNetzA measurements in the selected window as optional evidence. Compare measured speeds with DOCSIS signal observations from the same period as supplemental context for a [complaint](Filing-a-Complaint).
 
 ## Complaint Letter
 
 For a campaign with a parsed deviation:
 
-1. Open **BNetzA** in the sidebar.
+1. Open **BNetzA** (**Cases > BNetzA** on `main`, the sidebar in the `v2026-09-16.1` release).
 2. Find the campaign and click its **pencil icon** to open the complaint dialog with that campaign selected.
 3. Check the report period, optional customer details, and selected evidence before generating and editing the letter.
 
@@ -98,7 +98,7 @@ The [Example Compose Stacks](Example-Compose-Stacks#with-bnetza-sidecar) page in
 
 DOCSight accepts supported CSV exports with semicolon or comma separators and German or English decimal notation. Upload them manually or use the file watcher.
 
-CSV imports store the download and upload verdicts as `unknown`; they do not include the official PDF’s finding. The current interface may still show a positive badge for an unknown result. Retain the official protocol for a claim and do not treat the CSV or its badge as a substitute.
+CSV imports store the download and upload verdicts as `unknown`; they do not include the official PDF’s finding. The current interface may still show a positive verdict for an unknown result. Retain the official protocol for a claim and do not treat the CSV or its badge as a substitute.
 
 ## Enabling and Disabling
 

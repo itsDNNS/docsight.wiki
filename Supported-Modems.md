@@ -1,6 +1,8 @@
 # Supported Modems
 
-DOCSight supports multiple built-in cable modem drivers plus a Generic Router mode. Each driver handles the modem's specific authentication protocol and data format.
+DOCSight supports 22 built-in cable modem drivers on `main` (21 in the `v2026-09-16.1` release) plus a Generic Router mode. Each driver handles the modem's specific authentication protocol and data format. [Community driver modules](Modules#driver-modules) can add or override drivers on `main`.
+
+> **Main branch (`latest`):** the setup wizard asks for the connection type first and then offers a searchable modem list grouped by manufacturer, with typical providers or regions as hints. Search for the manufacturer, model, or provider printed on the label of your device, or click **Search my network for the modem** to let DOCSight suggest a model from the start page at a common local address (see [First-Time Setup](Installation#step-1-of-the-wizard-modem-connection)).
 
 ## Driver Overview
 
@@ -18,10 +20,15 @@ DOCSight supports multiple built-in cable modem drivers plus a Generic Router mo
 | [Arris SURFboard](Modem-Arris-SURFboard) | `surfboard` | 3.1 | HNAP1 HMAC (SHA256/MD5 auto-detect) + HTML fallback | HTTPS preferred, HTTP fallback | [Single session per IP](Modem-Arris-SURFboard#single-session-per-ip) |
 | Arris SURFboard SB8200 (CBN firmware) | `sb8200_cbn` | 3.1 | XML + AES-256-CBC login envelope | Yes | `SB8200v3` units serving the CBN web UI instead of HNAP1 |
 | [Arris CM8200A](Modem-Arris-CM8200A) | `cm8200` | 3.1 | Base64 query string | Yes | [Malformed cookies](Modem-Arris-CM8200A#unusual-cookie-authentication) |
+| Arris SB6183 | `sb6183` | 3.0 | None | No | Bonded-channel tables on `/RgConnect.asp`, product info on `/RgSwInfo.asp` |
 | [Arris SB6141](Modem-Arris-SB6141) | `sb6141` | 3.0 | None | No | [Transposed tables](Modem-Arris-SB6141#transposed-html-tables) |
 | [Arris SB6190](Modem-Arris-SB6190) | `sb6190` | 3.0 | Base64 CGI + CSRF nonce | Yes | [Legacy TLS cert](Modem-Arris-SB6190#https-with-legacy-tls-certificate) |
 | [Hitron CODA-56](Modem-Hitron-CODA-56) | `hitron` | 3.1 | None | No | [Clean JSON API](Modem-Hitron-CODA-56#clean-json-api) |
+| Hitron CODA-4680 | `hitron_coda_4680` | 3.1 | Form login | Legacy TLS supported | Backbone endpoints under `/1/Device/CM`; different payloads from the CODA-56 |
 | [Sagemcom F@st 3896](Sagemcom-F@st-3896) | `sagemcom` | 3.1 | SHA-512 (XMO JSON-RPC) | No | [OFDMA power reporting](Sagemcom-F@st-3896#ofdma-upstream-power-reporting) |
+| Sagemcom F3896LG (Virgin Media Hub 5, Ziggo) | `f3896lg` | 3.1 | None (read-only REST) | Yes, self-signed | Liberty Global `/rest/v1` firmware; OFDM/OFDMA power and MER reported ×10; no firmware version in the API |
+| [PYUR FAST3896-15 (experimental)](Modem-PYUR-FAST3896-15) | `pyur_fast3896` | 3.1 | `/api/v1` session, SHA512-crypt challenge, password only | No | `main` only; separate protocol from XMO and Liberty Global REST |
+| Sercom DM1000 | `sercom_dm1000` | 3.1 | Form login (`/setup.cgi`), default user `technician` | No | JSON tables selected by a `todo` query parameter |
 | [Technicolor CGM4981COM](Modem-Technicolor-CGM4981COM) | `cgm4981` | 3.1 | Form POST + DUKSID session cookie | No | Cox Panoramic Gateway PM8/XB8 |
 | Generic (No DOCSIS) | `generic` | - | None | No | Placeholder for standalone features |
 
@@ -31,8 +38,8 @@ Modems expose DOCSIS data in various formats. The driver handles all parsing.
 
 | Method | Modems |
 |---|---|
-| JSON APIs | Ultra Hub 7, Vodafone Station (CGA), SURFboard primary HNAP path, Hitron, Sagemcom |
-| HTML table scraping | TC4400, CM3500B, CM8200A, SB6141, SB6190, CGM4981COM, SURFboard fallback |
+| JSON APIs | Ultra Hub 7, Vodafone Station (CGA), SURFboard primary HNAP path, Hitron CODA-56 and CODA-4680, Sagemcom XMO, F3896LG REST, PYUR `/api/v1`, Sercom DM1000 |
+| HTML table scraping | TC4400, CM3500B, CM8200A, SB6141, SB6183, SB6190, CGM4981COM, SURFboard fallback |
 | XML APIs | CH7465 (both variants), SB8200 (CBN firmware) |
 | JavaScript variable extraction | CM1000, CM3000 |
 | HTML + embedded JS arrays | Vodafone Station (TG) |
@@ -47,7 +54,9 @@ Modems expose DOCSIS data in various formats. The driver handles all parsing.
 | OFDM Downstream | - | All 3.1 modems |
 | OFDMA Upstream | - | All 3.1 modems |
 
-DOCSIS 3.0 only: CH7465 (both variants), SB6141, SB6190
+DOCSIS 3.0 only: CH7465 (both variants), SB6141, SB6183, SB6190
+
+The exact parser profile behind each driver is listed in the [driver-to-profile matrix](Architecture#driver-to-profile-matrix).
 
 No OFDMA upstream: SB8200 (CBN firmware) - the observed firmware reports no active OFDMA rows, so the lane is left unsupported rather than guessed.
 

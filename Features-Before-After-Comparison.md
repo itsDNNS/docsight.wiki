@@ -22,6 +22,8 @@ You can compare:
 
 Each period is analyzed with the same DOCSIS metrics used elsewhere in DOCSight, including downstream power, upstream power, SNR/MER, and error counters.
 
+> **Main branch (`latest`):** opening the view runs the default preset comparison right away, and choosing another preset runs it immediately; custom periods still use **Compare**. The start and end fields show and accept your browser's local time and are converted to UTC for the comparison.
+
 ## Output
 
 The view highlights the differences between both periods with:
@@ -47,6 +49,6 @@ That is useful when you need to document a before/after change instead of just a
 
 ## Related Features
 
-- [Signal Trends](Features-Signal-Trends) for rolling day, week, and month views
+- [Signal Trends](Features-Signal-Trends) for rolling ranges from 1 hour to 90 days
 - [Correlation Analysis](Features-Correlation-Analysis) to line up signal changes with speedtests and event log entries
 - [Filing a Complaint](Filing-a-Complaint) to generate the final ISP letter and PDF evidence package

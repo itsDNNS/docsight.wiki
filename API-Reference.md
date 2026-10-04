@@ -25,9 +25,9 @@ Token management endpoints are **session-only** and cannot be called with a bear
 
 ## Timestamps
 
-- Timestamp fields use UTC ISO format with `Z` suffix, for example `2026-03-10T14:30:00Z`
+- Stored timestamps are UTC ISO format with `Z` suffix, for example `2026-03-10T14:30:00Z`
 - Date-only fields use `YYYY-MM-DD`
-- Some endpoints localize timestamps for browser consumption, so clients should not assume every response is raw UTC storage output
+- Many read endpoints (for example events, trends, channel history, and the channel status matrix) convert timestamps to the configured timezone and return local time **without** `Z`, for example `2026-03-10T15:30:00`. Treat a timestamp without `Z` as local time in the configured timezone, and one with `Z` as UTC.
 
 ## Response Format
 
@@ -47,7 +47,7 @@ Always inspect the endpoint-specific response shape below.
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | GET | `/health` | No | Basic health check with app status, DOCSIS health, and version |
-| GET | `/metrics` | No | Prometheus metrics |
+| GET | `/metrics` | No (optional token with `METRICS_REQUIRE_TOKEN`) | Prometheus metrics, see [Prometheus Metrics](Prometheus-Metrics) |
 | GET | `/api/device` | Yes | Detected modem/router information |
 | GET | `/api/connection` | Yes | ISP name, connection type, and detected provisioned speeds |
 | GET | `/api/collectors/status` | Yes | Collector health, failure counts, and next poll timing |
@@ -57,10 +57,15 @@ Always inspect the endpoint-specific response shape below.
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | POST | `/api/config` | Yes | Save configuration values |
-| POST | `/api/test-modem` | Yes | Test modem connection with submitted credentials |
+| POST | `/api/test-modem` | Yes | Test modem connection with submitted credentials. On failure, `main` returns `success: false`, a generic `error`, a `reason` (`unreachable`, `auth`, or `unexpected`), and a Wiki `help_url` |
 | POST | `/api/test-fritz` | Yes | Deprecated alias for `/api/test-modem` |
+| POST | `/api/setup/detect-modem` | Yes | Opt-in modem search at four fixed local addresses (`main` only); returns `devices` with `host`, `url`, and suggested driver keys. Takes no input |
 | POST | `/api/test-mqtt` | Yes | Test MQTT broker connection |
 | POST | `/api/notifications/test` | Yes | Send a test notification to configured channels |
+| GET | `/api/notifications/pwa/status` | Yes | Web Push configuration state, public key, and subscription count |
+| POST | `/api/notifications/pwa/subscribe` | Yes | Store this browser's push subscription |
+| POST | `/api/notifications/pwa/unsubscribe` | Yes | Remove this browser's push subscription |
+| POST | `/api/demo/start` | Session only | Start the populated local demo on an unconfigured instance (first-run page) |
 | POST | `/api/demo/migrate` | Yes | Convert a demo instance to live mode while keeping user data |
 
 ## Core Data and Analysis
@@ -70,13 +75,15 @@ Always inspect the endpoint-specific response shape below.
 | POST | `/api/poll` | Yes | Trigger an immediate modem poll |
 | GET | `/api/snapshots` | Yes | List available snapshot timestamps |
 | GET | `/api/snapshots/<timestamp>` | Yes | Full stored snapshot payload |
-| GET | `/api/trends?range=day\|week\|month&date=YYYY-MM-DD` | Yes | Trend data for rolling or anchored day/week/month views |
+| GET | `/api/trends?range=1h\|6h\|1d\|2d\|3d\|7d\|30d\|90d` | Yes | Rolling trend data (default `1d`). Legacy `range=day\|week\|month&date=YYYY-MM-DD` remains supported for anchored views |
+| GET | `/api/trends/signal?range=1d` | Yes | Compact rolling signal series (`timestamp`, `ds_power_avg`, `us_power_avg`, `ds_snr_avg`) for the Home trend chart |
 | GET | `/api/channels` | Yes | Current downstream/upstream channels plus aggregated summary |
 | GET | `/api/thresholds` | Yes | Active threshold profile used for analysis |
-| GET | `/api/gaming-score` | Yes | Gaming Quality Index score, grade, components, and genre suitability |
-| GET | `/api/channel-history?channel_id=<id>&direction=ds\|us&days=7` | Yes | Time series for a single channel |
-| GET | `/api/channel-compare?channels=1,2,3&direction=ds\|us&days=7` | Yes | Overlay history for up to 64 channels |
-| GET | `/api/correlation?hours=24&sources=modem,speedtest,events,bnetz` | Yes | Unified cross-source correlation timeline |
+| GET | `/api/gaming-score` | Yes | Gaming Quality Index `enabled`, `score`, `grade`, `has_speedtest`, `components` (score, measured value, unit), and `raw` values; `null` score without a complete Speedtest result |
+| GET | `/api/channel-history?selector=<selector>&direction=ds\|us&range=1d` | Yes | Time series for a single channel. Legacy `channel_id=<id>` and `days=N` remain supported |
+| GET | `/api/channel-compare?selectors=<a>,<b>&direction=ds\|us&range=7d` | Yes | Overlay history for up to 64 channels. Legacy `channels=1,2,3` and `days=N` remain supported |
+| GET | `/api/channel-status?range=1d` | Yes | Channel status matrix (`main` only): 48 cells per current channel with the worst rating per interval. Alternatively `start=` and optional `end=` in local time, at most 366 days |
+| GET | `/api/correlation?hours=24&sources=modem,speedtest,events,capture` | Yes | Unified cross-source correlation timeline. `hours` 1–2160; `sources` from `modem`, `speedtest`, `events`, `bnetz`, `capture`, `segment` (default all) |
 | GET | `/api/export?mode=full\|update` | Yes | AI/LLM-oriented markdown export of current state and context. Browser UI handles preview, scope notes, and local redaction before copy/download |
 
 ## Before/After Comparison
@@ -115,10 +122,18 @@ Each period includes:
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/events?page=1&per_page=50` | Yes | Paginated event list |
-| GET | `/api/events/count` | Yes | Count of unacknowledged events |
+| GET | `/api/events?limit=200&offset=0` | Yes | Event list, newest first. Filters: `severity`, `event_type`, `event_prefix` (for example `device_`), `acknowledged=0\|1`, `exclude_operational=true`. Returns `events` and `unacknowledged_count` |
+| GET | `/api/events/export.csv` | Yes | CSV export of all events matching the same filters, up to 10,000 rows |
+| GET | `/api/events/count` | Yes | Count of unacknowledged events. `scope=attention` (`main`) counts only unacknowledged warning and critical events of the last 24 hours |
 | POST | `/api/events/<id>/acknowledge` | Yes | Acknowledge a single event |
+| POST | `/api/events/acknowledge` | Yes | Acknowledge a list of events, body `{"ids": [1, 2, 3]}` with 1 to 1,000 ids (`main`) |
 | POST | `/api/events/acknowledge-all` | Yes | Acknowledge all events |
+
+## Evidence Journey
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/evidence/checklist?incident_id=N` or `?from=...&to=...` | Yes | Evidence checklist for a case or time window; see [Evidence Journey](Features-Evidence-Journey) |
 
 ## Speedtest
 
@@ -280,6 +295,7 @@ The API still accepts `draft` and `completed` status values, although the assist
 |---|---|---|---|
 | GET | `/api/fritzbox/segment-utilization?range=24h\|7d\|30d\|all` | Yes | Stored FRITZ!Box cable segment utilization samples, latest value, and stats |
 | GET | `/api/fritzbox/segment-utilization/range?start=...&end=...` | Yes | Segment utilization data for a custom time window |
+| GET | `/api/fritzbox/segment-utilization/events?range=7d&threshold=80&min_minutes=3` | Yes | Detected segment saturation events |
 
 These endpoints are only meaningful for FRITZ!Box cable devices.
 
@@ -288,8 +304,9 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | GET | `/api/modules` | Yes | List discovered modules and status |
-| POST | `/api/modules/<module_id>/enable` | Yes | Enable a module, restart required |
-| POST | `/api/modules/<module_id>/disable` | Yes | Disable a module, restart required |
+| POST | `/api/modules/<module_id>/enable` | Yes | Enable a module; restart required except for themes |
+| POST | `/api/modules/<module_id>/disable` | Yes | Disable a module; restart required except for themes |
+| POST | `/api/modules/batch` | Yes | Apply pending module toggles from the Settings form |
 | GET | `/api/themes` | Yes | List installed theme modules including theme data |
 | GET | `/api/themes/registry` | Yes | List available remote themes not yet installed |
 | POST | `/api/themes/install` | Yes | Install a theme from the registry |

@@ -4,20 +4,7 @@ DOCSight supports multiple cable modems through a class-based driver architectur
 
 ## Supported Modems
 
-| Modem | Driver Key | Auth Method |
-|---|---|---|
-| Arris CM3500B | `cm3500` | Form POST (IP-based session, HTTPS required) |
-| Netgear CM1000 | `cm1000` | HTTP Basic, with local Genie form fallback |
-| Netgear CM3000 | `cm3000` | Direct status page, with `Login.htm` form fallback on newer firmware |
-| AVM FRITZ!Box (Cable) | `fritzbox` | SID-based session |
-| Technicolor TC4400 | `tc4400` | HTTP Basic Auth |
-| Unitymedia Connect Box (CH7465) | `ch7465` | Session-based |
-| Vodafone Ultra Hub 7 | `ultrahub7` | AES-CCM + PBKDF2 |
-| Vodafone Station (CGA/TG) | `vodafone_station` | Double PBKDF2 / AES-CCM (auto-detected) |
-| Arris SURFboard (S33/S34/SB8200) | `surfboard` | HNAP1 HMAC-SHA256 (HTTPS required) |
-| Arris Touchstone CM8200A | `cm8200` | Base64 query string (IP-based session, HTTPS required) |
-| Sagemcom F@st 3896 | `sagemcom` | SHA-512 session (XMO JSON-RPC) |
-| Generic Router (No DOCSIS) | `generic` | None (no credentials needed) |
+See [Supported Modems](Supported-Modems) for every built-in driver, its key, authentication method, and quirks.
 
 ## Architecture (v2)
 
@@ -29,6 +16,8 @@ DOCSight v2 uses a class-based driver model:
 4. **Analyzer** (`app/analyzer.py`) -- Transforms raw driver output into standardized format
 
 The analyzer, storage, web UI, MQTT, and all other components work with the standardized output and don't need to know which modem produced the data.
+
+Built-in drivers separate transport from parsing: the driver handles requests, login, sessions, and TLS, then hands the raw payload to a pure **format profile** in `app/drivers/formats/` and declares the profiles it uses in a `FORMAT_FAMILIES` tuple. Format profiles return a `ParseResult(value, diagnostics)` and never depend on sessions, clocks, or Flask. See [Driver architecture](Architecture#driver-architecture) for the dependency rules and the driver-to-profile matrix. New built-in drivers should follow this split; community driver modules may parse inline.
 
 ## Creating a New Driver
 
@@ -163,27 +152,28 @@ driver_registry.register_builtin(
 
 ### 4. Add UI Defaults (optional)
 
-If your modem has a known default IP or username, add defaults to `toggleUsernameField()` in both `app/templates/setup.html` and `app/templates/settings.html`:
+Setup and Settings read the defaults from the `hints` you pass to `register_builtin(...)`; no template or JavaScript changes are needed:
 
-```javascript
-} else if(modemType === 'your_modem') {
-    if(!urlField.value || urlField.value === 'http://192.168.178.1') {
-        urlField.value = 'http://YOUR.DEFAULT.IP';
-    }
-    if(!usernameField.value) {
-        usernameField.value = 'admin';
-    }
-    usernameField.placeholder = 'admin';
-}
-```
+| Hint | Effect |
+|---|---|
+| `default_url` | Prefilled modem URL |
+| `default_user` | Prefilled user name and placeholder |
+| `username_required: False` | Disables the user name field (password-only modems) |
+| `credentials_required: False` | Hides URL, credentials, and the connection test (no-login modems) |
+| `manufacturer`, `region` | Group and hint text in the searchable setup list on `main` |
 
 ### 5. Add Dependencies
 
 If your driver needs additional Python packages (e.g. `beautifulsoup4` for HTML parsing), add them to `requirements.txt`.
 
-### 6. Verify
+### 6. Test and Verify
+
+Add a redacted fixture and parser tests: a format case in `tests/drivers/driver_format_cases.py` for the profile, driver tests for login and session handling with synthetic credentials, and failure cases for missing or malformed rows. The fixture rules are described in [Developer Testing](Developer-Testing#driver-fixtures).
 
 ```bash
+# Driver and format tests
+python -m pytest tests/drivers tests/test_driver_registry.py -q
+
 # Import check
 python -c "from app.drivers.your_modem import YourModemDriver"
 
@@ -230,7 +220,7 @@ See [Driver Modules](Modules#driver-modules) for full documentation.
 
 | Modem | Notes |
 |---|---|
-| Other Sagemcom F@st variants | F@st 3896 is built in; other variants still need samples |
+| Other Sagemcom F@st variants | F@st 3896 (XMO), F3896LG (Liberty Global REST), and PYUR FAST3896-15 (`main`) are built in; other variants still need samples |
 | SNMP generic driver | For modems exposing DOCSIS MIBs via SNMP |
 
 Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!
