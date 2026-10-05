@@ -44,7 +44,8 @@ Every theme has a dark and a light variant. Switch with the **Dark Mode** toggle
 
 - Text colors in all built-in themes meet WCAG 2.2 AA (4.5:1) against their own surfaces in both modes.
 - UI text stays at a 12 px minimum, and navigation badges and chart axis labels use readable sizes and colors.
-- The theme gallery flags themes with **Low text contrast**. A theme is flagged when `--text`, `--text-secondary`, or `--muted` falls below 4.5:1 against any of its opaque `--surface`, `--void`, `--elevated`, or `--void-deep` colors in its dark or light mode. Translucent colors are not judged, because their contrast depends on what is underneath.
+- The theme gallery flags themes with **Low text contrast**. A theme is flagged when `--text`, `--text-secondary`, or `--muted` falls below 4.5:1 against any of its opaque `--bg`, `--surface`, `--void`, `--elevated`, or `--void-deep` colors in its dark or light mode, or when button text (`--text-on-accent`, white if the theme does not set it) falls below 4.5:1 on `--accent`. Translucent colors are not judged, because their contrast depends on what is underneath.
+- Button text on the accent color meets 4.5:1 in every built-in theme, on both ends of the button gradient.
 
 **Use system font** in **Settings > Appearance** replaces the theme font with your operating system's default font. This can improve readability, for example over remote desktop (RDP) connections.
 
@@ -90,6 +91,7 @@ my-theme/
     "--text-secondary": "#cdcfd2",
     "--muted": "#aaadb0",
     "--accent": "#8cb4e8",
+    "--text-on-accent": "#0f1215",
     "--good": "#8ec495",
     "--warn": "#e2a579",
     "--crit": "#f8958d",
@@ -103,6 +105,7 @@ my-theme/
     "--text-secondary": "#3d4044",
     "--muted": "#595c61",
     "--accent": "#34629b",
+    "--text-on-accent": "#fbfcfc",
     "--good": "#32703e",
     "--warn": "#8e4e12",
     "--crit": "#a13735",
@@ -111,7 +114,26 @@ my-theme/
 }
 ```
 
-Tokens you do not set keep DOCSight's defaults. The built-in themes in [`app/theme_registry.py`](https://github.com/itsDNNS/docsight/blob/main/app/theme_registry.py) list the complete token set, including the `-muted` tint variants, `--tolerated`, `--info`, glass, border, and gradient tokens.
+These are the core tokens. Set `--text-on-accent` whenever white text is hard to read on your accent color; DOCSight uses white otherwise, and the gallery warns when it falls below 4.5:1.
+
+Tokens you do not set keep DOCSight's defaults. The built-in themes in [`app/catalogs/builtin_themes.json`](https://github.com/itsDNNS/docsight/blob/main/app/catalogs/builtin_themes.json) list the complete token set, including glass, border, and gradient tokens.
+
+> **Main branch (`latest`):** the remaining tokens derive from the core tokens when a theme does not set them, so a theme that only sets the core tokens colors the whole interface:
+>
+> | Token | Derived from |
+> |---|---|
+> | `--void` (page background), `--void-deep` | `--bg`, `--surface` |
+> | `--card`, `--glass-bg` | `--surface` |
+> | `--hover`, `--hover-bg` | `--elevated`, `--text` |
+> | `--accent-hover`, `--accent-muted`, `--amethyst`, `--amethyst-light`, `--amethyst-muted` | `--accent` |
+> | `--grad-primary` (primary buttons) | `--accent` to `--sapphire` (`--info` unless set) |
+> | `--glass-border`, `--card-border`, `--input-border` | `--text` |
+> | `--good-muted`, `--warn-muted`, `--crit-muted`, `--info-muted` | the matching status color |
+> | `--tolerated` | a mix of `--good` and `--warn` |
+>
+> Setup and login use the active theme as well.
+>
+> **Deprecated tokens:** `--text-primary`, `--text-muted`, `--card-bg`, `--success`, `--warning`, `--danger`, `--primary`, and `--border` are aliases of `--text`, `--muted`, `--card`, `--good`, `--warn`, `--crit`, `--accent`, and `--glass-border`. DOCSight's own styles no longer use them. A theme that still sets one keeps working: DOCSight applies the value to the canonical token unless the theme sets that one too. Use the canonical names in new themes.
 
 Theme rules:
 
