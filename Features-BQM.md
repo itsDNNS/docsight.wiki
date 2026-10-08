@@ -2,9 +2,9 @@
 
 DOCSight can collect ThinkBroadband BQM data from public CSV share URLs and can still archive legacy PNG graph URLs from [ThinkBroadband BQM](https://www.thinkbroadband.com/broadband/monitoring/quality).
 
-![BQM view in the former sidebar layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/bqm.png)
+![BQM view](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/bqm.png)
 
-*Screenshot of the former layout, captured with synthetic demo data.*
+*Captured with synthetic demo data.*
 
 ## What is BQM?
 
@@ -17,7 +17,7 @@ Use a **CSV Yesterday** share URL for daily collection. This gives DOCSight pars
 1. Create a free BQM account at [thinkbroadband.com](https://www.thinkbroadband.com/broadband/monitoring/quality).
 2. Open your BQM share options.
 3. Copy the **CSV Yesterday** share URL.
-4. In DOCSight Settings, expand **ThinkBroadband BQM** (under **Measurement sources** on `main`).
+4. In DOCSight Settings, expand **ThinkBroadband BQM** (under **Measurement sources**).
 5. Paste the CSV Yesterday URL into **Share URL**.
 6. Set the daily collection time.
 7. Save.
@@ -63,7 +63,7 @@ The BQM view shows a month calendar for navigating collected data:
 - Click a day with only legacy PNG data to load the archived image.
 - Use **Today**, **Yesterday**, **7d**, **30d**, and **1y** shortcuts for common ranges. The shortcut that matches the shown range stays highlighted, and multi-day charts label the time axis with dates as well as times.
 
-> **Main branch (`latest`):** the chart or image sits in the same frame as the Smokeping graphs: the title and the day or range it covers above, the graph on a calm surface, and the source below.
+The chart or image sits in the same frame as the Smokeping graphs: the title and the day or range it covers above, the graph on a calm surface, and the source below.
 
 ## Live and cached status
 

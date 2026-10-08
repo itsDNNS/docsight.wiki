@@ -28,7 +28,7 @@ An ordinary browser speed test is not this fixed-line evidence procedure. Mobile
 
 ## Uploading Into DOCSight
 
-1. Open **BNetzA** (**Cases > BNetzA** on `main`, the sidebar in the `v2026-09-16.1` release).
+1. Open **BNetzA** (**Cases > BNetzA**).
 2. Use the upload control to select a PDF protocol or supported CSV file, up to 10 MB.
 3. Review the imported provider, dates, tariff speeds, measured speeds, and any parsed protocol result against the original file.
 
@@ -38,7 +38,7 @@ DOCSight extracts available download and upload measurements and protocol result
 
 ### Home and dashboard card
 
-When measured averages are available, the `v2026-09-16.1` dashboard card shows the latest campaign’s download and upload averages against its maximum tariff speeds, plus the provider, date, and a result badge. On `main`, Home shows the latest campaign in the source row as the measured share of the maximum download speed with its verdict (*No deviation* or *Deviation found*).
+When measured averages are available, Home shows the latest campaign in the source row as the measured share of the maximum download speed with its verdict (*No deviation* or *Deviation found*).
 
 ### Detail View
 
@@ -48,7 +48,7 @@ The BNetzA table lists imported campaigns and their tariff and measured speeds. 
 - **Warning color:** below the imported normally available speed, unless already marked critical
 - **Normal text color:** neither comparison applies
 
-These colors are not per-measurement legal verdicts. The verdict column indicates whether DOCSight parsed a deviation for either direction; on `main` it shows the verdict as text (*No deviation* or *Deviation found*) next to its icon, and row actions stay aligned even when a row has no PDF or complaint action. On small screens, campaign rows are compacted. Currently, an unknown result can also appear with the positive verdict, so use the original PDF to check the actual protocol finding. A verdict does not confirm compliance with the official procedure.
+These colors are not per-measurement legal verdicts. The verdict column indicates whether DOCSight parsed a deviation for either direction and shows the verdict as text (*No deviation* or *Deviation found*) next to its icon, and row actions stay aligned even when a row has no PDF or complaint action. On small screens, campaign rows are compacted. Currently, an unknown result can also appear with the positive verdict, so use the original PDF to check the actual protocol finding. A verdict does not confirm compliance with the official procedure.
 
 ## Correlation and evidence
 
@@ -58,7 +58,7 @@ The [Correlation Analysis](Features-Correlation-Analysis) view does not plot BNe
 
 For a campaign with a parsed deviation:
 
-1. Open **BNetzA** (**Cases > BNetzA** on `main`, the sidebar in the `v2026-09-16.1` release).
+1. Open **BNetzA** (**Cases > BNetzA**).
 2. Find the campaign and click its **pencil icon** to open the complaint dialog with that campaign selected.
 3. Check the report period, optional customer details, and selected evidence before generating and editing the letter.
 
@@ -72,7 +72,7 @@ DOCSight can watch a directory for exported measurement files and import them au
 
 ### Setup
 
-1. Go to **Settings > BNetzA File Watcher** (**Settings > Evidence and reports** on `main`)
+1. Go to **Settings > Evidence and reports**
 2. Enable **File Watcher**
 3. Set the **Watch Directory** (default: `/data/bnetz`)
 4. Save

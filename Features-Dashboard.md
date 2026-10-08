@@ -2,13 +2,13 @@
 
 Home is your primary view into your cable connection's health. It answers three questions in order: is the line within target, which channel deviates and by how much, and what changed recently. The layout adapts from phone screens to wide monitors.
 
-> **Release status:** this page describes Home and navigation on `main` (`latest` image). The newest tagged release, `v2026-09-16.1` (`stable` image), still uses the earlier sidebar layout described in [Tagged release layout](#tagged-release-layout-v2026-09-161).
+![Home with the line status, key figures and the latest speed test](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/dashboard-dark.png)
+
+*Captured with synthetic demo data.*
 
 ## Navigation
 
-> **Main branch (`latest`)**
-
-A task-based top bar replaces the former sidebar. On screens narrower than 1024 px the same entries move into a bottom bar, and groups open as sheets.
+A task-based top bar holds the navigation. On screens narrower than 1024 px the same entries move into a bottom bar, and groups open as sheets.
 
 | Entry | Contains |
 |---|---|
@@ -26,8 +26,6 @@ Entries appear only when the matching module or integration is available. Correl
 The navigation is keyboard accessible: arrow keys move within an open group, `Home`/`End` jump to the first or last entry, and `Escape` closes the group and returns focus. Switching views updates the page title, moves focus to the view heading, and announces the change to screen readers.
 
 ## Home layout
-
-> **Main branch (`latest`)**
 
 From top to bottom, Home shows:
 
@@ -68,6 +66,8 @@ Select any segment to open that channel's **last 24 hours** as a status track di
 | **Errors** | Uncorrectable error share for channels with comparable counters, or the uncorrectable count, plus correctable and uncorrectable totals. Modems that report no counters show *Not reported by this modem*. | Signal Trends |
 | **Last speedtest** | Download/upload, ping, and the share of your booked download speed | Speedtest view, or the setup dialog when Speedtest Tracker is not configured |
 
+When the modem reports no power or SNR value for a channel family, its figure shows a dash (—) instead of a value and a status.
+
 ### Error counter coverage
 
 Modems do not always report both correctable (FEC) and uncorrectable (CRC) counters for every downstream channel. DOCSight therefore keeps two views separate:
@@ -92,8 +92,6 @@ Speed figures compare the latest result with your booked speed (from modem conne
 - Red: < 50% of booked speed
 
 ## Search, shortcuts, and links
-
-> **Main branch (`latest`)**
 
 **Search** in the top bar, or `Ctrl`+`K` (`⌘`+`K` on a Mac), opens one search for views and actions from the navigation, current channels, [Settings](Configuration#settings-sections) sections, and [Glossary](Features-Glossary) terms. Arrow keys move through the results and `Enter` opens one. It works on Home and in Settings.
 
@@ -136,8 +134,6 @@ This lets users on non-cable connections use DOCSight's speed tests, Connection 
 
 ## Empty states
 
-> **Main branch (`latest`)**
-
 Views without content share one empty state: an icon, a title, one sentence on why the view is empty, one primary action, and an optional **What does this view show?** glossary link. The three common cases are:
 
 | Case | Title | Action |
@@ -150,24 +146,7 @@ Module views (Speedtest, BQM, Smokeping, Connection Monitor, Modulation, Segment
 
 ## Dates, times, and numbers
 
-> **Main branch (`latest`)**
-
 Timestamps, chart axes, settings, setup, and event values are formatted in the selected DOCSight UI language. Times are shown and charted in the time zone configured in DOCSight, not the browser's time zone, so a browser in another zone still sees the line's local timeline. See [Configuration](Configuration#timezone).
-
-## Tagged release layout (v2026-09-16.1)
-
-![Former sidebar layout of the dashboard](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/dashboard-dark.png)
-
-*Screenshot of the former sidebar layout used up to the `v2026-09-16.1` release, captured with synthetic demo data. It does not show the `main` navigation or Home described above.*
-
-The `v2026-09-16.1` release (`stable`) still uses:
-
-- a left sidebar with Monitoring, Evidence, Analysis, External, Documentation, and Extensions groups, and a mobile menu;
-- a **hero card** with health status, insights, the context row, and the 24 h signal trend;
-- **metric cards** per channel family (DS power SC-QAM/OFDM, DS SNR SC-QAM, DS MER OFDM, US power SC-QAM/OFDMA), an errors card, a speed card, and a Connection Monitor card;
-- downstream and upstream **channel tables** on the dashboard, grouped by DOCSIS version.
-
-Error counter coverage, speed colors, and Generic Router mode work the same way in both layouts.
 
 ## PWA support
 

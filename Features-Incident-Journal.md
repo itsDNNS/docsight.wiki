@@ -2,9 +2,9 @@
 
 A built-in log to document ISP issues over time. Replaces spreadsheet-based tracking and feeds directly into complaint letters.
 
-![Incident Journal in the former sidebar layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/journal.png)
+![Incident Journal with case cards](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/journal.png)
 
-*Screenshots on this page show the former sidebar layout and were captured with synthetic demo data.*
+*Screenshots on this page were captured with synthetic demo data.*
 
 ## Features at a Glance
 
@@ -21,7 +21,7 @@ A built-in log to document ISP issues over time. Replaces spreadsheet-based trac
 
 ## Creating an Entry
 
-1. Open **Cases > Incident Journal** in the navigation (in the `v2026-09-16.1` release: **Incident Journal** under Documentation in the sidebar)
+1. Open **Cases > Incident Journal** in the navigation
 2. Click **New Entry**
 3. Fill in:
    - **Date**: When the issue occurred
@@ -34,7 +34,7 @@ A built-in log to document ISP issues over time. Replaces spreadsheet-based trac
 
 ## Icon Auto-Detection
 
-DOCSight automatically assigns theme icons based on keywords in the entry title. The examples below are the German keywords the `v2026-09-16.1` release recognizes:
+DOCSight automatically assigns theme icons based on keywords in the entry title. The examples below are German keywords:
 
 | Icon | Category | Example Keywords |
 |---|---|---|
@@ -51,7 +51,7 @@ DOCSight automatically assigns theme icons based on keywords in the entry title.
 | Speech | Documentation | Protokoll, Nachweis, Beweis, Screenshot |
 | Scale | Legal | Anwalt, Klage, Gericht, Mahnung, Frist |
 
-> **Main branch (`latest`):** keywords come from the journal's translations and match in the UI language plus English and German, because entries are often written or imported in another language. English examples: *phone, hotline* (phone calls), *technician, repair* (technician visits), *outage, no internet* (outages), *email, letter* (written communication), *complaint* (complaints), *contract, cancellation* (contract matters), *speed test, bandwidth* (measurements), *regulator, ombudsman* (authorities), *invoice, refund* (billing), *router, modem* (hardware), *screenshot, evidence* (documentation), *lawyer, deadline* (legal). `GET /api/journal/icon-keywords` returns the active keyword lists.
+Keywords come from the journal's translations and match in the UI language plus English and German, because entries are often written or imported in another language. English examples: *phone, hotline* (phone calls), *technician, repair* (technician visits), *outage, no internet* (outages), *email, letter* (written communication), *complaint* (complaints), *contract, cancellation* (contract matters), *speed test, bandwidth* (measurements), *regulator, ombudsman* (authorities), *invoice, refund* (billing), *router, modem* (hardware), *screenshot, evidence* (documentation), *lawyer, deadline* (legal). `GET /api/journal/icon-keywords` returns the active keyword lists.
 
 You can override the auto-detected icon by clicking any icon in the picker. Select **auto** to revert to automatic detection.
 
@@ -102,9 +102,7 @@ When sorted by date (default), entries are grouped under sticky month/year heade
 
 ## Deleting an Entry
 
-> **Main branch (`latest`)**
-
-**Delete** in the entry dialog removes the entry from the list at once and shows a toast with **Undo** for 6 seconds (hovering or focusing it pauses the time). The entry is deleted when the toast runs out or when you leave the page; **Undo** brings it back. In the `v2026-09-16.1` release, a confirmation dialog asks first and the deletion is immediate.
+**Delete** in the entry dialog removes the entry from the list at once and shows a toast with **Undo** for 6 seconds (hovering or focusing it pauses the time). The entry is deleted when the toast runs out or when you leave the page; **Undo** brings it back.
 
 ## Batch Delete
 
@@ -112,7 +110,7 @@ Open the **More actions** menu (⋯) in the journal header and choose **Delete A
 
 This action is irreversible and also removes all attachments.
 
-> **Main branch (`latest`):** **New Entry** is the primary action, **Import** and **Export** are secondary actions, and **Delete All** lives in the **More actions** menu. In the `v2026-09-16.1` release, **Delete All** is a separate button in the header.
+**New Entry** is the primary action, **Import** and **Export** are secondary actions, and **Delete All** lives in the **More actions** menu.
 
 ---
 
@@ -121,8 +119,6 @@ This action is irreversible and also removes all attachments.
 Incident groups let you organize journal entries under named containers. Useful for users with months of monitoring who need to separate distinct issues (e.g., "Upstream Noise 2024" vs. "Firmware Problems 2025").
 
 ### Case Cards and Steps
-
-> **Main branch (`latest`)**
 
 The journal opens with a card per case, open cases first: status, window, number of notes, how many evidence sources are ready, stale, or missing, and the next useful step. **Continue** or **Open** opens the case.
 
@@ -166,7 +162,7 @@ When an incident is selected, a summary panel appears showing:
 
 Select **View Timeline** (or **Build report**) in the incident summary to open the case timeline. It shows the case header, its entries, a signal timeline chart for the case period, and any BNetzA measurements in that period.
 
-> **Main branch (`latest`):** with DOCSIS data, the case timeline also shows **Channel status during this case**, the per-channel [status matrix](Features-Channel-Timeline#status-mode) for the case period. For closed cases, the current-value column shows the state at the end of the period.
+With DOCSIS data, the case timeline also shows **Channel status during this case**, the per-channel [status matrix](Features-Channel-Timeline#status-mode) for the case period. For closed cases, the current-value column shows the state at the end of the period.
 
 The [Evidence Journey](Features-Evidence-Journey) can use a case as its problem window and hand that fixed period to the complaint report.
 

@@ -1,8 +1,8 @@
 # Supported Modems
 
-DOCSight supports 22 built-in cable modem drivers on `main` (21 in the `v2026-09-16.1` release) plus a Generic Router mode. Each driver handles the modem's specific authentication protocol and data format. [Community driver modules](Modules#driver-modules) can add or override drivers on `main`.
+DOCSight supports 22 built-in cable modem drivers plus a Generic Router mode. Each driver handles the modem's specific authentication protocol and data format. [Community driver modules](Modules#driver-modules) can add or override drivers.
 
-> **Main branch (`latest`):** the setup wizard asks for the connection type first and then offers a searchable modem list grouped by manufacturer, with typical providers or regions as hints. Search for the manufacturer, model, or provider printed on the label of your device, or click **Search my network for the modem** to let DOCSight suggest a model from the start page at a common local address (see [First-Time Setup](Installation#step-1-of-the-wizard-modem-connection)).
+The setup wizard asks for the connection type first and then offers a searchable modem list grouped by manufacturer, with typical providers or regions as hints. Search for the manufacturer, model, or provider printed on the label of your device, or click **Search my network for the modem** to let DOCSight suggest a model from the start page at a common local address (see [First-Time Setup](Installation#step-1-of-the-wizard-modem-connection)).
 
 ## Driver Overview
 
@@ -27,7 +27,7 @@ DOCSight supports 22 built-in cable modem drivers on `main` (21 in the `v2026-09
 | Hitron CODA-4680 | `hitron_coda_4680` | 3.1 | Form login | Legacy TLS supported | Backbone endpoints under `/1/Device/CM`; different payloads from the CODA-56 |
 | [Sagemcom F@st 3896](Sagemcom-F@st-3896) | `sagemcom` | 3.1 | SHA-512 (XMO JSON-RPC) | No | [OFDMA power reporting](Sagemcom-F@st-3896#ofdma-upstream-power-reporting) |
 | Sagemcom F3896LG (Virgin Media Hub 5, Ziggo) | `f3896lg` | 3.1 | None (read-only REST) | Yes, self-signed | Liberty Global `/rest/v1` firmware; OFDM/OFDMA power and MER reported ×10; no firmware version in the API |
-| [PYUR FAST3896-15 (experimental)](Modem-PYUR-FAST3896-15) | `pyur_fast3896` | 3.1 | `/api/v1` session, SHA512-crypt challenge, password only | No | `main` only; separate protocol from XMO and Liberty Global REST |
+| [PYUR FAST3896-15 (experimental)](Modem-PYUR-FAST3896-15) | `pyur_fast3896` | 3.1 | `/api/v1` session, SHA512-crypt challenge, password only | No | separate protocol from XMO and Liberty Global REST |
 | Sercom DM1000 | `sercom_dm1000` | 3.1 | Form login (`/setup.cgi`), default user `technician` | No | JSON tables selected by a `todo` query parameter |
 | [Technicolor CGM4981COM](Modem-Technicolor-CGM4981COM) | `cgm4981` | 3.1 | Form POST + DUKSID session cookie | No | Cox Panoramic Gateway PM8/XB8 |
 | Generic (No DOCSIS) | `generic` | - | None | No | Placeholder for standalone features |

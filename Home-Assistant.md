@@ -7,7 +7,7 @@ DOCSight can publish all channel data to Home Assistant via MQTT Auto-Discovery.
 ## Setup
 
 1. Make sure you have an MQTT broker running (e.g., Mosquitto)
-2. In DOCSight Settings, expand the **MQTT Broker** section (under **Access and integrations** on `main`)
+2. In DOCSight Settings, expand the **MQTT Broker** section (under **Access and integrations**)
 3. Enter your broker host, port, and credentials
 4. **Topic Prefix**: This controls where DOCSight publishes measurement data (e.g. `docsight/health`, `docsight/channel/ds_ch1`). The default is `docsight`. You can change it to anything you like, but it has nothing to do with the HA discovery prefix (see below).
 5. Save. DOCSight immediately starts publishing.

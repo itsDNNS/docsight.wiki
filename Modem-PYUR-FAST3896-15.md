@@ -1,7 +1,5 @@
 # PYUR FAST3896-15 (experimental)
 
-> **Main branch (`latest`):** this driver is not part of the `v2026-09-16.1` release. Use an image built from `main` (`latest`) to try it.
-
 ## Overview
 
 PŸUR (Germany) ships a FAST3896-15 firmware with its own `/api/v1` web interface. It is a separate protocol from the Sagemcom XMO `/cgi/json-req` firmware handled by the [`sagemcom` driver](Sagemcom-F@st-3896) and from the Liberty Global `/rest/v1` firmware handled by the `f3896lg` driver. Select the PYUR entry for this firmware.
@@ -16,7 +14,7 @@ PŸUR (Germany) ships a FAST3896-15 firmware with its own `/api/v1` web interfac
 
 ## Setup
 
-1. Select **PYUR FAST3896-15 (experimental)** in the setup wizard or in **Settings > Connection** (on `main`, search for "PYUR" in the modem list; it is grouped under Sagemcom).
+1. Select **PYUR FAST3896-15 (experimental)** in the setup wizard or in **Settings > Connection**; search for "PYUR" in the modem list, it is grouped under Sagemcom.
 2. Use `http://192.168.100.1`, or your modem's configured address.
 3. Enter the modem UI password. The modem UI is password-only; the driver uses the user name `admin`.
 

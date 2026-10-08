@@ -2,7 +2,7 @@
 
 The Evidence Journey turns a problem window into a support-ready checklist. Pick a case or a time range, and DOCSight shows which evidence it already has for exactly that period, which evidence is stale or missing, and what to do next. The checklist is guidance for building a case, not an SLA monitor.
 
-Open it from **Cases > Evidence Journey** on `main`, or from the Evidence section of the sidebar in the `v2026-09-16.1` release.
+Open it from **Cases > Evidence Journey**.
 
 ## Choose the problem window
 
@@ -11,8 +11,6 @@ You can start from:
 - **A case:** pick an incident from the **Case** list. The list shows each case with its status and date range; the case's own dates define the window, and its journal entries count as notes.
 - **A quick range:** **Last 24 hours**, **Yesterday evening (6–11 pm)**, or **Last 7 days**.
 - **A custom range:** enter **From** and **To** in your configured time zone and click **Build checklist**.
-
-> **Main branch (`latest`):** the case list, the quick ranges, and the hand-off from Correlation are new on `main`. The `v2026-09-16.1` release asks for a numeric **Incident ID** or a custom range instead.
 
 You can also arrive with a window already filled in:
 

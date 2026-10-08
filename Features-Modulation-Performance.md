@@ -49,7 +49,7 @@ The capacity cards show current, minimum, average, and maximum calculated Layer-
 
 These estimates are not speedtest throughput or tariff speed. DOCSight does not compare them with booked or modem-reported connection speeds to judge whether a tariff is met.
 
-> **Main branch (`latest`):** these caveats and the capacity explanation appear as one note above the capacity cards instead of separate warning chips and a disclaimer below them.
+These caveats and the capacity explanation appear as one note above the capacity cards instead of separate warning chips and a disclaimer below them.
 
 ## Two Views
 
@@ -84,7 +84,7 @@ Use the back button or switch to 7d/30d to return to the overview.
 
 Selecting "Today" switches directly to the intraday view for the current day.
 
-> **Main branch (`latest`):** direction and range are kept in the address, for example `#modulation?dir=ds&days=30`, and on phones you press and hold a chart to read its values.
+Direction and range are kept in the address, for example `#modulation?dir=ds&days=30`, and on phones you press and hold a chart to read its values.
 
 ## Disclaimer
 

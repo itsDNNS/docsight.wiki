@@ -27,9 +27,9 @@ DOCSight images are published to `ghcr.io/itsdnns/docsight` with three kinds of 
 |---|---|
 | `stable` | The newest tagged DOCSight release. It moves only when a new release is published. |
 | `latest` | The current state of the `main` branch, rebuilt after every merged change. Each new release tag also updates it. |
-| `vYYYY-MM-DD.N` | One specific release, for example `v2026-09-16.1`. It never changes, so it is useful for pinning. |
+| `vYYYY-MM-DD.N` | One specific release, for example `v2026-10-08.1`. It never changes, so it is useful for pinning. |
 
-The examples in this guide use `stable`. Use `latest` only if you want changes before they are released; this Wiki marks such main-only behavior with **Main branch (`latest`)** notes. Switching an existing installation from `latest` back to `stable` can run an older release against data that newer code has already opened, so create a [backup](Backup-and-Restore) first or wait for the next release.
+The examples in this guide use `stable`. Use `latest` only if you want changes before they are released; the [Roadmap](Roadmap#unreleased-on-main) lists them. Switching an existing installation from `latest` back to `stable` can run an older release against data that newer code has already opened, so create a [backup](Backup-and-Restore) first or wait for the next release.
 
 ---
 
@@ -387,11 +387,11 @@ When you open DOCSight for the first time, the first-run page offers three paths
 - **Connect your modem** opens the three-step setup wizard described below.
 - **Restore from backup** uploads a DOCSight `.tar.gz` backup. See [Backup & Restore](Backup-and-Restore).
 
-> **Main branch (`latest`):** **Connect your modem** is the main action, and the demo is offered as **Explore the demo first** next to **Restore from backup**. Setup and login show the DOCSight top bar and the active theme; on the setup page, the bar holds the language selector and a light/dark switch.
+**Connect your modem** is the main action, and the demo is offered as **Explore the demo first** next to **Restore from backup**. Setup and login show the DOCSight top bar and the active theme; on the setup page, the bar holds the language selector and a light/dark switch.
 
 ### Step 1 of the wizard: Modem connection
 
-> **Main branch (`latest`):** the wizard first asks **What kind of internet connection do you have?** Choose **Cable (DOCSIS)** to pick a modem model from a searchable list grouped by manufacturer, with typical providers or regions as hints. Choose **Fiber, DSL, satellite or mobile** to use Generic Router mode without a modem model. The newest tagged release, `v2026-09-16.1` (`stable`), still shows a single modem type dropdown that includes **Generic Router (No DOCSIS)**.
+The wizard first asks **What kind of internet connection do you have?** Choose **Cable (DOCSIS)** to pick a modem model from a searchable list grouped by manufacturer, with typical providers or regions as hints. Choose **Fiber, DSL, satellite or mobile** to use Generic Router mode without a modem model.
 >
 > Above the list, **Search my network for the modem** can suggest your modem. It only runs when you click it: DOCSight asks four common local addresses (`192.168.100.1`, `192.168.0.1`, `192.168.178.1`, and `10.0.0.1`) for their start page, with a 2-second timeout and HTTPS only as a fallback, and looks for model names of the built-in drivers. It sends no credentials, does not log in, stores nothing, and nothing leaves your network. You confirm a suggestion with **Use**, or take just the address with **Use this address**; if the model is not recognized, choose it from the list. The exact boundaries are in the [data contract](https://github.com/itsDNNS/docsight/blob/main/DATA_CONTRACT.md#local-modem-detection).
 
@@ -404,13 +404,13 @@ When you open DOCSight for the first time, the first-run page offers three paths
 
 Click **Test Connection** to verify. If the test fails, check the URL, credentials, and whether DOCSight can reach the modem from its network.
 
-> **Main branch (`latest`):** a failed test names the likely cause instead of echoing modem responses or exception text, and links to the matching help page:
->
-> - **Not reachable:** nothing answers at the address (or the connection timed out). Check the address and that DOCSight runs on the same network as the modem; see [Modem Not Reachable](Bridge-Mode-Compatibility#modem-not-reachable).
-> - **Login rejected:** the modem answers but refused the login. Check the username and password; see [Supported Modems](Supported-Modems) for the expected credentials.
-> - **Unexpected response:** the modem answers, but DOCSight cannot read its pages. Check that the selected model matches the device; its firmware may not be supported yet ([Requesting Modem Support](Requesting-Modem-Support)).
->
-> The cause is derived from a TCP reachability check of the modem address (3-second timeout) when login fails, HTTP 401/403 responses, connection errors, and whether login or reading failed. The `v2026-09-16.1` release still shows a shortened driver error message.
+A failed test names the likely cause instead of echoing modem responses or exception text, and links to the matching help page:
+
+- **Not reachable:** nothing answers at the address (or the connection timed out). Check the address and that DOCSight runs on the same network as the modem; see [Modem Not Reachable](Bridge-Mode-Compatibility#modem-not-reachable).
+- **Login rejected:** the modem answers but refused the login. Check the username and password; see [Supported Modems](Supported-Modems) for the expected credentials.
+- **Unexpected response:** the modem answers, but DOCSight cannot read its pages. Check that the selected model matches the device; its firmware may not be supported yet ([Requesting Modem Support](Requesting-Modem-Support)).
+
+The cause is derived from a TCP reachability check of the modem address (3-second timeout) when login fails, HTTP 401/403 responses, connection errors, and whether login or reading failed.
 
 > **💡 Modem-Specific Tips**
 >
@@ -641,7 +641,7 @@ See [Doctor Diagnostics](Doctor-Diagnostics) for the full checklist and redactio
 <details>
 <summary><strong>"Test Connection fails in setup"</strong></summary>
 
-- **Read the reason (`main`):** the setup wizard says whether the modem was not reachable, rejected the login, or answered with pages DOCSight cannot read, and links to the matching help page.
+- **Read the reason:** the setup wizard says whether the modem was not reachable, rejected the login, or answered with pages DOCSight cannot read, and links to the matching help page.
 - **Can you open the router URL yourself?** Try opening `http://192.168.178.1` (or your modem URL) in your browser. If that doesn't work either, the URL is wrong.
 - **Credentials correct?** Use the exact same username and password you use to log into your router's web interface.
 - **Docker on a different network?** If DOCSight runs on a remote server or VPN, it might not be able to reach your router. DOCSight must be on the same local network as your modem.
@@ -697,9 +697,9 @@ Common causes:
 
 Check [Supported Modems](Supported-Modems) for every built-in driver, its driver key, and its default address. The setup wizard lists the same drivers.
 
-**Not on cable?** Choose **Fiber, DSL, satellite or mobile** on `main`, or select **Generic Router (No DOCSIS)** in the `v2026-09-16.1` release. This works with any router (fiber, DSL, satellite, Starlink) and lets you use speed tests, the Connection Monitor, the incident journal, BNetzA integration, and other features without DOCSIS data. No modem credentials are needed.
+**Not on cable?** Choose **Fiber, DSL, satellite or mobile**. This works with any router (fiber, DSL, satellite, Starlink) and lets you use speed tests, the Connection Monitor, the incident journal, BNetzA integration, and other features without DOCSIS data. No modem credentials are needed.
 
-**Have a DOCSIS modem that's not listed?** Community-contributed driver modules can add support for new hardware on `main`; the `v2026-09-16.1` release does not load community drivers (see [Driver Modules](Modules#driver-modules)). Check the [Community Module Registry](https://github.com/itsDNNS/docsight-modules), [request support](Requesting-Modem-Support), or see [Adding Modem Support](Adding-Modem-Support) to build a driver.
+**Have a DOCSIS modem that's not listed?** Community-contributed driver modules can add support for new hardware (see [Driver Modules](Modules#driver-modules)). Check the [Community Module Registry](https://github.com/itsDNNS/docsight-modules), [request support](Requesting-Modem-Support), or see [Adding Modem Support](Adding-Modem-Support) to build a driver.
 
 </details>
 

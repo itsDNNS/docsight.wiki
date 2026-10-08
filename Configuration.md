@@ -42,7 +42,7 @@ Copy `.env.example` to `.env` and edit:
 | `hitron_coda_4680` | Hitron CODA-4680 | `http://192.168.100.1` | Username + password |
 | `sagemcom` | Sagemcom F@st 3896 | `http://192.168.100.1` | Username + password |
 | `f3896lg` | Sagemcom F3896LG (Virgin Media Hub 5 / Liberty Global) | `https://192.168.100.1` | No auth required |
-| `pyur_fast3896` | PYUR FAST3896-15 (experimental, `main` only) | `http://192.168.100.1` | Password only |
+| `pyur_fast3896` | PYUR FAST3896-15 (experimental) | `http://192.168.100.1` | Password only |
 | `sb6141` | Arris/Motorola SB6141 | `http://192.168.100.1` | No auth required |
 | `sb6183` | Arris SB6183 | `http://192.168.100.1` | No auth required |
 | `sb6190` | Arris SB6190 | `https://192.168.100.1` | Username + password |
@@ -50,7 +50,7 @@ Copy `.env.example` to `.env` and edit:
 | `cgm4981` | Technicolor CGM4981COM / Cox Panoramic Gateway PM8 / XB8 | `http://192.168.0.1` | Username + password |
 | `generic` | Generic Router (no DOCSIS) | -- | No auth required |
 
-Community driver modules add their manifest `id` as an additional modem type on `main`; see [Driver Modules](Modules#driver-modules).
+Community driver modules add their manifest `id` as an additional modem type; see [Driver Modules](Modules#driver-modules).
 
 | `MODEM_URL` | `http://192.168.178.1` | Modem URL |
 | `MODEM_USER` | | Modem username |
@@ -74,7 +74,7 @@ Community driver modules add their manifest `id` as an additional modem type on 
 | `SESSION_LIFETIME_DAYS` | `30` | Rolling admin session lifetime in days (1--365) |
 | `UPDATE_CHECK_ENABLED` | `false` | Opt in to checking GitHub for a newer release |
 
-Integer settings must be whole numbers. Saving a value such as `1500.5` for an integer setting fails with `<setting> must be a whole number` (`main`); a stored value that cannot be read falls back to the setting's default.
+Integer settings must be whole numbers. Saving a value such as `1500.5` for an integer setting fails with `<setting> must be a whole number`; a stored value that cannot be read falls back to the setting's default.
 
 ### Reverse Proxy
 
@@ -164,7 +164,7 @@ Further Smart Capture variables (packet loss trigger, trigger details, Speedtest
 
 ## Settings Sections
 
-> **Main branch (`latest`):** Settings uses the same top bar as the rest of DOCSight and groups its cards by task. The `v2026-09-16.1` release still uses the sidebar layout described under [Tagged release layout](#tagged-release-layout-v2026-09-161).
+Settings uses the same top bar as the rest of DOCSight and groups its cards by task.
 
 | Section | Contains |
 |---|---|
@@ -191,24 +191,6 @@ An instant change saves only itself, so pending edits elsewhere stay in the bar.
 
 Guided setup dialogs for Speedtest, BQM, and Smokeping link to the matching settings cards and use the Settings validation path instead of claiming success inside the setup dialog.
 
-### Tagged release layout (v2026-09-16.1)
-
-The `v2026-09-16.1` release organizes Settings in a sidebar:
-
-| Release section | On `main` |
-|---|---|
-| **Connection** (modem, ISP name) | **Connection** |
-| **General** (poll interval, history retention, time zone, language, temperature unit, update check) | **Connection**, **Data and storage**, **Appearance and language**, **About DOCSight** |
-| **Notifications** (including health hysteresis) | **Notifications**; health hysteresis moved to **Connection** |
-| **Smart Capture** | **Evidence and reports** |
-| **Appearance** | **Appearance and language** |
-| **Security** | **Access and integrations** |
-| **Extensions** | **Extensions** |
-| **About** and **Support** | **About DOCSight** |
-| Module panels below the main sections (Backup & Restore, BNetzA File Watcher, Connection Monitor, MQTT Broker, Speedtest Tracker with booked speeds, BQM, Smokeping, Weather, community modules) | The topic sections above; booked speeds moved to **Connection** |
-
-In the release, most switches and the notification cooldowns save as soon as they change; on `main`, only the controls listed under **Saving** do.
-
 ## Security
 
 - **Secrets at rest:** Modem password, MQTT password, Speedtest Tracker token, Apprise credentials, the VAPID private key, and module-declared secrets are encrypted with Fernet (AES-128-CBC). The encryption key is stored in `.config_key` inside the data volume. Secret fields are masked in Settings.
@@ -222,7 +204,7 @@ DOCSight stores all timestamps internally as UTC with Z-suffix (`YYYY-MM-DDTHH:M
 
 API responses are not uniform: many read endpoints (for example events, trends, channel history, and the channel status matrix) convert timestamps to the configured timezone and return local time **without** a `Z` suffix, while values that end in `Z` are UTC. Treat a timestamp without `Z` as local time in the configured timezone.
 
-> **Main branch (`latest`):** the web UI formats dates and times in the selected UI language and places timestamps and chart data in the configured DOCSight timezone, even when the browser runs in a different timezone. The Before/After Comparison date fields are the exception and use the browser's local time.
+The web UI formats dates and times in the selected UI language and places timestamps and chart data in the configured DOCSight timezone, even when the browser runs in a different timezone. The Before/After Comparison date fields are the exception and use the browser's local time.
 
 DOCSight uses IANA timezones (e.g. `Europe/Berlin`, `America/New_York`) which correctly handle daylight saving time. The timezone dropdown in Setup and Settings only shows IANA names -- POSIX abbreviations like `CET` or `EST` are excluded because they do not support DST transitions.
 

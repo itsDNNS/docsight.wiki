@@ -160,7 +160,7 @@ Setup and Settings read the defaults from the `hints` you pass to `register_buil
 | `default_user` | Prefilled user name and placeholder |
 | `username_required: False` | Disables the user name field (password-only modems) |
 | `credentials_required: False` | Hides URL, credentials, and the connection test (no-login modems) |
-| `manufacturer`, `region` | Group and hint text in the searchable setup list on `main` |
+| `manufacturer`, `region` | Group and hint text in the searchable setup list |
 
 ### 5. Add Dependencies
 
@@ -203,7 +203,7 @@ docker build -t docsight:test .
 
 ## Contributing a Driver via Module
 
-Community modem driver support is restored on main and in images built from this fix. The tagged v2026-09-16.1 release does not include this restoration. You can add modem support without modifying DOCSight core. Use `from app.drivers.base import ModemDriver` in your module; relative imports can load sibling helpers.
+You can add modem support without modifying DOCSight core. Use `from app.drivers.base import ModemDriver` in your module; relative imports can load sibling helpers.
 
 1. Create a Python file with your `ModemDriver` subclass (same interface as above)
 2. Create a `manifest.json` with `"type": "driver"` and `"contributes": {"driver": "yourfile.py:YourClass"}`
@@ -220,7 +220,7 @@ See [Driver Modules](Modules#driver-modules) for full documentation.
 
 | Modem | Notes |
 |---|---|
-| Other Sagemcom F@st variants | F@st 3896 (XMO), F3896LG (Liberty Global REST), and PYUR FAST3896-15 (`main`) are built in; other variants still need samples |
+| Other Sagemcom F@st variants | F@st 3896 (XMO), F3896LG (Liberty Global REST), and PYUR FAST3896-15 are built in; other variants still need samples |
 | SNMP generic driver | For modems exposing DOCSIS MIBs via SNMP |
 
 Want to work on one of these? [Open an issue](https://github.com/itsDNNS/docsight/issues) to discuss the approach first!

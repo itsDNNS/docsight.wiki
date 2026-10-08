@@ -1,6 +1,6 @@
 # Feature Matrix
 
-This page keeps public positioning honest by separating shipped capabilities from intentionally out-of-scope work. **Shipped** means part of the newest tagged release (`stable` image). **Main** means available in images built from `main` (`latest`) and not yet in a tagged release.
+This page keeps public positioning honest by separating shipped capabilities from intentionally out-of-scope work. **Shipped** means part of the newest tagged release (`stable` image). Changes that are on `main` but not released yet are listed in the [Roadmap](Roadmap#unreleased-on-main).
 
 ## What DOCSight is
 
@@ -27,19 +27,12 @@ DOCSight is a self-hosted evidence system for cable internet problems. It combin
 | Community modules and themes | Shipped | Extension path for optional features and themes. |
 | Windows Desktop Preview | Shipped | Unsigned portable tryout build; Docker remains the path for 24/7 monitoring. |
 | AI/LLM export | Shipped | Locally generated, reviewable export with redaction controls. |
-
-## On main, not yet released
-
-| Area | Status | Notes |
-|---|---|---|
-| Task-based navigation and calm Home | Main | Top navigation with a mobile bottom bar; Home with a per-channel line status, key figures, findings, recent events, and sources. See [Dashboard](Features-Dashboard). |
-| Channel status matrix | Main | Every channel over time at a glance. See [Channels](Features-Channel-Timeline#status-mode). |
-| Correlation lanes and evidence hand-off | Main | One lane and scale per source, and **Use as evidence** for the visible window. |
-| Graphite theme and contrast checks | Main | New default theme, system light/dark preference, WCAG AA text contrast in built-in themes. See [Themes](Themes). |
-| Community modem drivers | Main | Driver modules can add or override modem drivers. |
-| Experimental PYUR FAST3896-15 driver | Main | See [PYUR FAST3896-15](Modem-PYUR-FAST3896-15). |
-
-The [Roadmap](Roadmap#unreleased-on-main) lists all unreleased changes.
+| Task-based navigation and calm Home | Shipped | Top navigation with a mobile bottom bar; Home with a per-channel line status, key figures, findings, recent events, and sources. See [Dashboard](Features-Dashboard). |
+| Channel status matrix | Shipped | Every channel over time at a glance. See [Channels](Features-Channel-Timeline#status-mode). |
+| Correlation lanes and evidence hand-off | Shipped | One lane and scale per source, and **Use as evidence** for the visible window. |
+| Graphite theme and contrast checks | Shipped | Default theme, system light/dark preference, WCAG AA text contrast in built-in themes. See [Themes](Themes). |
+| Community modem drivers | Shipped | Driver modules can add or override modem drivers. |
+| Experimental PYUR FAST3896-15 driver | Shipped | See [PYUR FAST3896-15](Modem-PYUR-FAST3896-15). |
 
 ## Intentionally out of scope
 

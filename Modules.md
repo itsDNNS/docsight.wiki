@@ -34,7 +34,7 @@ These ship with every DOCSight installation:
 | **Speedtest** | Speed test history from Speedtest Tracker | Integration |
 | **Modulation Performance** | Per-protocol-group modulation health index with intraday channel drill-down ([details](Features-Modulation-Performance)) | Analysis |
 | **Evidence Journey** | Check which evidence is ready for a case or time window and hand it to the report ([details](Features-Evidence-Journey)) | Analysis |
-| **Built-in themes** | Graphite (default on `main`), Classic, Ocean, Tribu, and 11 more ([details](Themes)) | Theme |
+| **Built-in themes** | Graphite (default), Classic, Ocean, Tribu, and 11 more ([details](Themes)) | Theme |
 | **VFKD Thresholds** | Signal thresholds based on the official [Vodafone pNTP Interface Specification v1.06](https://www.vodafone.de/media/downloads/pdf/VF-DOCSIS-Interface-Specification-v1.06.pdf) ([details](Reference-Values)) | Analysis |
 | **Before/After Comparison** | Compare connection quality before and after a fix or ISP visit | Analysis |
 | **Connection Monitor** | Latency, packet loss, outage, and traceroute monitoring | Monitoring |
@@ -56,16 +56,16 @@ Go to **Settings > Extensions** to see installed modules and their status.
 
 ### Enabling / Disabling
 
-Each module card has an enable/disable toggle. In the `v2026-09-16.1` release, a toggle saves together with the rest of the Settings form; on `main`, it saves at once and only itself, so other unsaved edits stay pending. Changes to non-theme modules require a container restart to take effect; a banner will remind you.
+Each module card has an enable/disable toggle. A toggle saves at once and only itself, so other unsaved edits stay pending. Changes to non-theme modules require a container restart to take effect; a banner will remind you.
 
 **Disabling a module:**
-- Removes its navigation entry, API endpoints, and settings panel (on `main`, a built-in module's settings card stays in place with a link to **Extensions**)
+- Removes its navigation entry, API endpoints, and settings panel (a built-in module's settings card stays in place with a link to **Extensions**)
 - Does **not** delete any stored data (safe to re-enable later)
 - Core features are unaffected
 
 ### Module Settings
 
-Modules that have configuration options get a settings panel. In the `v2026-09-16.1` release, these panels are listed under **Modules** in the Settings sidebar. On `main`, the built-in modules' panels sit in the matching topic section (for example the Connection Monitor under **Measurement sources** and MQTT under **Access and integrations**), and community modules get their own entries under **Modules** in the section index. See [Settings Sections](Configuration#settings-sections).
+Modules that have configuration options get a settings panel. The built-in modules' panels sit in the matching topic section (for example the Connection Monitor under **Measurement sources** and MQTT under **Access and integrations**), and community modules get their own entries under **Modules** in the section index. See [Settings Sections](Configuration#settings-sections).
 
 Not all modules have settings. For example, the Incident Journal, Evidence Journey, and Before/After Comparison work out of the box without any configuration.
 
@@ -210,8 +210,6 @@ The `manifest.json` declares everything:
 
 ## Driver Modules
 
-> Community modem driver support is restored on main and in images built from this fix. The tagged v2026-09-16.1 release does not include this restoration.
-
 Driver modules declare `"contributes": {"driver": "driver.py:ClassName"}` in their manifest. The class must extend `ModemDriver` from `app/drivers/base.py` and implement four methods: `login()`, `get_docsis_data()`, `get_device_info()`, and `get_connection_info()`.
 
 ### How Driver Modules Work
@@ -244,7 +242,7 @@ The `manifest.json` for a driver looks like:
 
 The entry point must use a plain module-local Python filename. Inherit the constructor `(url, user, password)` or provide a compatible one. Relative imports such as `from .helper import parse_channels` work within the module directory.
 
-The manifest `id` is the modem selection key, for example `community.example`. IDs use lowercase letters, digits, dots and underscores, start with a letter and must fit the browser's 128-character driver-key limit. Use a unique community prefix for new modem support. To explicitly override a built-in driver, use its exact key as the module ID, for example `fritzbox`. No separate override field is needed. The enabled module supplies the implementation and displayed name for that key within its application; the global built-in catalog is unchanged. If `hints` is omitted or empty, the built-in hints are inherited. Nonempty module hints replace the complete built-in hint object rather than merging with it. Community constructors receive only `(url, user, password)`, without built-in-specific keyword arguments. Only enabled modules whose complete contribution plan validates are registered. Restart after installing, enabling or disabling a module. The driver then appears in Settings > Extensions with a Community badge and in the setup/settings modem choices. In the searchable setup list on `main`, drivers are grouped by the built-in `manufacturer` hint; community drivers cannot set that hint and therefore appear under **Other**, unless they override a built-in key and inherit its hints. Select it and save the connection settings. If an override is disabled, removed or rejected, a newly started application uses the original built-in implementation, name and hints for that key. If an unavailable module has its own key with no built-in fallback, connection tests and polling fail safely. The saved selection is retained in both cases.
+The manifest `id` is the modem selection key, for example `community.example`. IDs use lowercase letters, digits, dots and underscores, start with a letter and must fit the browser's 128-character driver-key limit. Use a unique community prefix for new modem support. To explicitly override a built-in driver, use its exact key as the module ID, for example `fritzbox`. No separate override field is needed. The enabled module supplies the implementation and displayed name for that key within its application; the global built-in catalog is unchanged. If `hints` is omitted or empty, the built-in hints are inherited. Nonempty module hints replace the complete built-in hint object rather than merging with it. Community constructors receive only `(url, user, password)`, without built-in-specific keyword arguments. Only enabled modules whose complete contribution plan validates are registered. Restart after installing, enabling or disabling a module. The driver then appears in Settings > Extensions with a Community badge and in the setup/settings modem choices. In the searchable setup list, drivers are grouped by the built-in `manufacturer` hint; community drivers cannot set that hint and therefore appear under **Other**, unless they override a built-in key and inherit its hints. Select it and save the connection settings. If an override is disabled, removed or rejected, a newly started application uses the original built-in implementation, name and hints for that key. If an unavailable module has its own key with no built-in fallback, connection tests and polling fail safely. The saved selection is retained in both cases.
 
 Driver contributions cannot be combined with collectors or publishers, even under another module type. Themes cannot contribute drivers. These are contribution rules, not a sandbox: community modules execute trusted Python in the DOCSight process and drivers receive modem credentials. Install only code you trust; these rules do not prevent malicious code from accessing data or the network.
 

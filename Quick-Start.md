@@ -20,7 +20,7 @@ Open `http://localhost:8765` in your browser. The first-run page lets you **view
 - Your modem login credentials (not needed for Generic Router and some no-login modems)
 - The poll interval and your time zone
 
-Click **Test Connection** to verify, then complete the wizard. See [First-Time Setup](Installation#step-3-first-time-setup) for details, including the connection-type question and searchable modem list on `main`.
+Click **Test Connection** to verify, then complete the wizard. See [First-Time Setup](Installation#step-3-first-time-setup) for details, including the connection-type question and searchable modem list.
 
 ## 3. Sit Back
 
@@ -33,8 +33,6 @@ DOCSight monitors your connection around the clock. When something goes wrong, y
 - **Signal Trends** showing your connection quality over time
 - **Event Log** tracking automatic anomaly detection
 
-> **Release note:** this describes Home on `main` (`latest`). The newest tagged release, `v2026-09-16.1` (`stable`), still uses the earlier sidebar layout with a hero card and metric cards; see [Dashboard](Features-Dashboard#tagged-release-layout-v2026-09-161).
-
 ## Optional Extras
 
 | Feature | What it adds | Setup |
@@ -42,7 +40,7 @@ DOCSight monitors your connection around the clock. When something goes wrong, y
 | [Speedtest Tracker](Speedtest-Tracker-Setup) | Speed test history and charts | Connect your STT instance in Settings |
 | [Home Assistant](Home-Assistant) | MQTT sensors for automations | Enter MQTT broker in Settings |
 | [BQM Integration](Features-BQM) | External latency graphs | Enter BQM URL in Settings |
-| Admin Password | Protect the web UI | Set in Settings under Security (Access and integrations on `main`) |
+| Admin Password | Protect the web UI | Set in **Settings > Access and integrations** |
 
 ## Troubleshooting
 

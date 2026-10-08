@@ -1,12 +1,12 @@
 # Themes
 
-DOCSight's look is defined by theme modules: sets of CSS design tokens for a dark and a light mode. Pick a theme in **Settings > Appearance** (**Appearance and language** on `main`); changes apply instantly with a live preview and no restart.
+DOCSight's look is defined by theme modules: sets of CSS design tokens for a dark and a light mode. Pick a theme in **Settings > Appearance and language**; changes apply instantly with a live preview and no restart.
 
 ## Built-in themes
 
 | Theme | Description |
 |---|---|
-| **Graphite** | Calm graphite surfaces with a steel blue accent. Default on `main`. |
+| **Graphite** | Calm graphite surfaces with a steel blue accent. Default since `v2026-10-08.1`. |
 | **Classic** | The original DOCSight charcoal and purple design. Default up to `v2026-09-16.1`. |
 | Amber Terminal | Warm amber on black, classic CRT monitor style |
 | Catppuccin Mocha | Creamy mauves and blue-greens inspired by the Catppuccin palette |
@@ -22,25 +22,23 @@ DOCSight's look is defined by theme modules: sets of CSS design tokens for a dar
 | Tokyo Night | Cool midnight blues with neon highlights |
 | Tribu | Glass-morphism design with a void-dark palette and amethyst accents |
 
-> **Main branch (`latest`):** Graphite is new on `main` and is used whenever no theme has been chosen yet. Installations that already saved a theme keep it. The `v2026-09-16.1` release ships the other 14 themes and falls back to Classic.
+Graphite is used whenever no theme has been chosen yet. Installations that already saved a theme keep it.
 
-Graphite sets DM Sans as its interface font. DM Sans and Bricolage Grotesque ship self-hosted with DOCSight on `main`; like every other DOCSight asset, the fonts are served from your instance and work offline, and their SIL Open Font License texts ship next to the font files in `app/static/fonts/`.
+Graphite sets DM Sans as its interface font. DM Sans and Bricolage Grotesque ship self-hosted with DOCSight; like every other DOCSight asset, the fonts are served from your instance and work offline, and their SIL Open Font License texts ship next to the font files in `app/static/fonts/`.
 
 ## Light, dark, and system mode
 
 Every theme has a dark and a light variant. Switch with the **Dark Mode** toggle in the **More** menu or in **Settings > Appearance**.
 
-> **Main branch (`latest`):** DOCSight resolves the mode before the first paint in this order:
->
-> 1. the choice saved in this browser (the toggle stores it per browser),
-> 2. a `theme` value that was explicitly saved in `config.json`,
-> 3. the operating system preference (`prefers-color-scheme`).
->
-> Without a saved choice, DOCSight follows the system theme. The setup page, login page, Home, and Settings share the same preference.
+DOCSight resolves the mode before the first paint in this order:
+
+1. the choice saved in this browser (the toggle stores it per browser),
+2. a `theme` value that was explicitly saved in `config.json`,
+3. the operating system preference (`prefers-color-scheme`).
+
+Without a saved choice, DOCSight follows the system theme. The setup page, login page, Home, and Settings share the same preference.
 
 ## Readability and contrast
-
-> **Main branch (`latest`):** the contrast work below is not part of the `v2026-09-16.1` release.
 
 - Text colors in all built-in themes meet WCAG 2.2 AA (4.5:1) against their own surfaces in both modes.
 - UI text stays at a 12 px minimum, and navigation badges and chart axis labels use readable sizes and colors.
@@ -115,31 +113,31 @@ my-theme/
 }
 ```
 
-These are the core tokens. Set `--text-on-accent` whenever white text is hard to read on your accent color; DOCSight uses white otherwise, and the gallery warns when it falls below 4.5:1. Choose `--good`, `--warn`, and `--crit` so they stay readable as text on your surfaces, because the gallery checks them as well (`main`).
+These are the core tokens. Set `--text-on-accent` whenever white text is hard to read on your accent color; DOCSight uses white otherwise, and the gallery warns when it falls below 4.5:1. Choose `--good`, `--warn`, and `--crit` so they stay readable as text on your surfaces, because the gallery checks them as well.
 
 Tokens you do not set keep DOCSight's defaults. The built-in themes in [`app/catalogs/builtin_themes.json`](https://github.com/itsDNNS/docsight/blob/main/app/catalogs/builtin_themes.json) list the complete token set, including glass, border, and gradient tokens.
 
-> **Main branch (`latest`):** the remaining tokens derive from the core tokens when a theme does not set them, so a theme that only sets the core tokens colors the whole interface:
->
-> | Token | Derived from |
-> |---|---|
-> | `--void` (page background), `--void-deep` | `--bg`, `--surface` |
-> | `--card`, `--glass-bg` | `--surface` |
-> | `--hover`, `--hover-bg` | `--elevated`, `--text` |
-> | `--accent-hover`, `--accent-muted`, `--amethyst`, `--amethyst-light`, `--amethyst-muted` | `--accent` |
-> | `--grad-primary` (primary buttons) | `--accent` to `--sapphire` (`--info` unless set) |
-> | `--glass-border`, `--card-border`, `--input-border` | `--text` |
-> | `--good-muted`, `--warn-muted`, `--crit-muted`, `--info-muted` | the matching status color |
-> | `--tolerated` | a mix of `--good` and `--warn` |
->
-> Setup and login use the active theme as well.
->
-> **Deprecated tokens:** `--text-primary`, `--text-muted`, `--card-bg`, `--success`, `--warning`, `--danger`, `--primary`, and `--border` are aliases of `--text`, `--muted`, `--card`, `--good`, `--warn`, `--crit`, `--accent`, and `--glass-border`. DOCSight's own styles no longer use them. A theme that still sets one keeps working: DOCSight applies the value to the canonical token unless the theme sets that one too. Use the canonical names in new themes.
+The remaining tokens derive from the core tokens when a theme does not set them, so a theme that only sets the core tokens colors the whole interface:
+
+| Token | Derived from |
+|---|---|
+| `--void` (page background), `--void-deep` | `--bg`, `--surface` |
+| `--card`, `--glass-bg` | `--surface` |
+| `--hover`, `--hover-bg` | `--elevated`, `--text` |
+| `--accent-hover`, `--accent-muted`, `--amethyst`, `--amethyst-light`, `--amethyst-muted` | `--accent` |
+| `--grad-primary` (primary buttons) | `--accent` to `--sapphire` (`--info` unless set) |
+| `--glass-border`, `--card-border`, `--input-border` | `--text` |
+| `--good-muted`, `--warn-muted`, `--crit-muted`, `--info-muted` | the matching status color |
+| `--tolerated` | a mix of `--good` and `--warn` |
+
+Setup and login use the active theme as well.
+
+**Deprecated tokens:** `--text-primary`, `--text-muted`, `--card-bg`, `--success`, `--warning`, `--danger`, `--primary`, and `--border` are aliases of `--text`, `--muted`, `--card`, `--good`, `--warn`, `--crit`, `--accent`, and `--glass-border`. DOCSight's own styles no longer use them. A theme that still sets one keeps working: DOCSight applies the value to the canonical token unless the theme sets that one too. Use the canonical names in new themes.
 
 Theme rules:
 
 - Theme modules may not contribute collectors, routes, publishers, or drivers.
-- Values must be strings. On `main`, only well-formed custom property names (`--name`) are rendered, and values containing `<`, `>`, `{`, `}`, `;`, `\`, line breaks, or comment markers are dropped, because community themes are rendered into the page's `<style>` element. Quoted font names such as `'DM Sans'` stay valid.
+- Values must be strings. Only well-formed custom property names (`--name`) are rendered, and values containing `<`, `>`, `{`, `}`, `;`, `\`, line breaks, or comment markers are dropped, because community themes are rendered into the page's `<style>` element. Quoted font names such as `'DM Sans'` stay valid.
 - Only one theme is active at a time. Activating a theme deactivates the previous one.
 
 To build a theme, copy a built-in theme's tokens as a starting point, change the `id`, `name`, and `author`, and install it as a [community module](Modules#installing-community-modules).

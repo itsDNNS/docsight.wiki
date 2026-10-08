@@ -2,27 +2,27 @@
 
 Interactive charts showing your connection quality over time. Each chart includes colored reference zones based on VFKD (Vodafone Kabel Deutschland) guidelines so you can immediately see when values leave the safe range.
 
-![Signal Trends in the former sidebar layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/trends.png)
+![Signal Trends with target bands](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/trends.png)
 
-*Screenshot of the former layout, captured with synthetic demo data; the range tabs have changed since then.*
+*Captured with synthetic demo data.*
 
 ## Time Ranges
 
-Choose **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, or **90d**. Every range shows the stored polls in that window (every 15 minutes by default). When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on (on `main`, it starts hidden).
+Choose **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, or **90d**. Every range shows the stored polls in that window (every 15 minutes by default). When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on; it starts hidden.
 
 If the selected range has no data, the view explains why and offers the longest range, a modem connection check, or a retry when loading failed.
 
 If you need to compare two distinct periods instead of one rolling range, use [Before/After Comparison](Features-Before-After-Comparison). That view adds presets, side-by-side summaries, and complaint-ready evidence export.
 
-Chart times are placed in the time zone configured in DOCSight and axis labels use the selected UI language (`main`), independent of the browser's time zone.
+Chart times are placed in the time zone configured in DOCSight and axis labels use the selected UI language, independent of the browser's time zone.
 
-> **Main branch (`latest`):** the arrows **‹ ›** next to the range tabs move the window back and forward by its own length, so **1d** steps one day at a time. A window in the past shows a **Past period** line with its span and a **Back to now** button; picking another range keeps the end. The end is part of the link (`#trends?range=1d&end=2026-10-05T20:00`, wall-clock time in DOCSight's zone), so a past window can be bookmarked or shared. On phones, swipe a chart sideways: right for earlier, left for later.
+The arrows **‹ ›** next to the range tabs move the window back and forward by its own length, so **1d** steps one day at a time. A window in the past shows a **Past period** line with its span and a **Back to now** button; picking another range keeps the end. Stepping forward to the present, or past it, returns to the live window. The end is part of the link (`#trends?range=1d&end=2026-10-05T20:00`, wall-clock time in DOCSight's zone), so a past window can be bookmarked or shared. On phones, swipe a chart sideways: right for earlier, left for later.
 
 ## Charts
 
-> **Main branch (`latest`):** points sit on a time axis. When DOCSight did not poll for a while (container stopped, modem unreachable), the line breaks and the pause shows as a hatched **No data** band with its length, instead of a line drawn straight across it. A chart with a single reading shows it as a dot.
+Points sit on a time axis. When DOCSight did not poll for a while (container stopped, modem unreachable), the line breaks and the pause shows as a hatched **No data** band with its length, instead of a line drawn straight across it. A chart with a single reading shows it as a dot.
 
-> **Main branch (`latest`):** power and SNR charts show target bands (good, tolerated, marginal, critical) behind the line instead of single threshold lines, with a legend above the charts. Charts with many points use the full width and move their outer axis labels inward.
+Power and SNR charts show target bands (good, tolerated, marginal, critical) behind the line instead of single threshold lines, with a legend above the charts. Charts with many points use the full width and move their outer axis labels inward.
 
 ### Downstream Power (dBmV)
 
@@ -69,7 +69,7 @@ Correctable (FEC) and uncorrectable error counts as stacked bars. These are raw 
 
 Some modems report only one counter type on particular channel families. DOCSight preserves every reported raw counter, but calculates the dashboard's uncorrectable-error share only from channels that report both counter types. Missing counters remain unknown rather than being treated as zero.
 
-> **Main branch (`latest`):** the errors chart shows **new uncorrectable errors per interval** instead of the cumulative counter: every 5 minutes for 1h, 15 minutes for 6h, hourly for 1d, and up to one bar per day for 30d and 90d. A counter that drops after a modem restart counts its new value. Intervals without readings stay empty.
+The errors chart shows **new uncorrectable errors per interval** instead of the cumulative counter: every 5 minutes for 1h, 15 minutes for 6h, hourly for 1d, and up to one bar per day for 30d and 90d. A counter that drops after a modem restart counts its new value. Intervals without readings stay empty.
 
 **What to do**: If uncorrectable errors consistently appear on the same channel(s), use the [Channel Timeline](Features-Channel-Timeline) to identify the affected frequency. This helps your ISP's technician pinpoint the source of interference.
 
@@ -81,11 +81,9 @@ Click the expand icon in the top-right corner of any chart to open a full-screen
 
 Hover over any data point to see the exact value and timestamp. Useful for finding the precise moment when a threshold was crossed.
 
-> **Main branch (`latest`):** on phones, press and hold a chart to see the tooltip, then slide along the values without scrolling the page. A quick vertical swipe still scrolls; a quick sideways swipe moves the window back or forward (see [Time Ranges](#time-ranges)).
+On phones, press and hold a chart to see the tooltip, then slide along the values without scrolling the page. A quick vertical swipe still scrolls; a quick sideways swipe moves the window back or forward (see [Time Ranges](#time-ranges)).
 
 ## Snapshot of a Point
-
-> **Main branch (`latest`)**
 
 Click a point in any Trends chart (or the channel timeline's power chart) to open the snapshot taken closest to that time, in a side panel (a sheet on phones):
 

@@ -2,7 +2,7 @@
 
 The Cable Segment Utilization feature monitors the shared DOCSIS cable segment load on FRITZ!Box cable modems. It shows both the total segment utilization (across all customers on your cable segment) and your own device's share, in both downstream and upstream directions.
 
-> **Availability:** FRITZ!Box cable modems with FRITZ!OS 8.20 or newer on supported cable firmware. The feature is enabled by default when a FRITZ!Box is configured and can be turned off in **Settings > Extensions** or with `SEGMENT_UTILIZATION_ENABLED=false`. On `main`, [Demo Mode](Features-Demo-Mode) also seeds a week of sample data.
+> **Availability:** FRITZ!Box cable modems with FRITZ!OS 8.20 or newer on supported cable firmware. The feature is enabled by default when a FRITZ!Box is configured and can be turned off in **Settings > Extensions** or with `SEGMENT_UTILIZATION_ENABLED=false`. [Demo Mode](Features-Demo-Mode) also seeds a week of sample data.
 
 ## Why This Matters
 
@@ -44,7 +44,7 @@ Two charts show utilization over time:
 
 Below the charts, **Segment Saturation Events** lists periods where downstream or upstream load stayed at or above the threshold (80% for at least 3 minutes by default). Each event shows its direction, duration, peak total load, your own peak share, the peak load caused by neighbors, and a confidence rating. Events are stored before samples are downsampled, so peaks remain visible after aggregation.
 
-**Open in correlation** switches to [Correlation Analysis](Features-Correlation-Analysis) with the smallest range that still contains the whole event: **1d**, **2d**, **3d**, or **7d**. The action is offered for events from the last seven days. Releases up to `v2026-09-16.1` open the view with the default 1-day range instead, which can cut off older events.
+**Open in correlation** switches to [Correlation Analysis](Features-Correlation-Analysis) with the smallest range that still contains the whole event: **1d**, **2d**, **3d**, or **7d**. The action is offered for events from the last seven days.
 
 ## Correlation Integration
 

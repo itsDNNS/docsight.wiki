@@ -2,17 +2,15 @@
 
 The Channels view has three modes, selected with the tabs at the top:
 
-- **Status** -- a channel status matrix: every current channel over time at a glance (`main` only)
+- **Status** -- a channel status matrix: every current channel over time at a glance
 - **Timeline** -- the history of a single channel
 - **Compare** -- several channels overlaid in one chart
 
-> **Main branch (`latest`):** the Status mode is new on `main`, and Channels opens in it by default. In the `v2026-09-16.1` release, Channels opens in Timeline mode and has only Timeline and Compare.
+Channels opens in Status mode by default.
 
 ---
 
 ## Status mode
-
-> **Main branch (`latest`)**
 
 The status matrix gives every current downstream and upstream channel one row of **48 time cells** across the selected range. Each cell carries the **worst rating** any snapshot in that interval had (good, tolerated, marginal, critical, or no data), so a short dip stays visible even in a 90-day view. The cell length is shown above the matrix, for example *One cell = 30 min*.
 
@@ -34,9 +32,9 @@ The same status track appears elsewhere:
 
 ## Timeline mode
 
-![Channel timeline in the former sidebar layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/channel-timeline.png)
+![Channel timeline](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/channel-timeline.png)
 
-*Screenshot of the former sidebar layout, captured with synthetic demo data; the range tabs have changed since then.*
+*Captured with synthetic demo data.*
 
 Track individual channel metrics over time. Select any downstream or upstream channel to see its historical performance.
 
@@ -55,13 +53,12 @@ For US channels, you get:
 
 > Upstream channels usually do not report error counters, so no error chart is shown.
 
-When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on the timeline and compare charts. On `main`, it starts hidden.
+When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on the timeline and compare charts. It starts hidden.
 
-> **Main branch (`latest`):**
-> - Opening Timeline mode without a channel in the link selects the channel the [line status](Features-Dashboard#line-status) on Home points at, the worst one right now, instead of showing an empty prompt.
-> - The power chart places its points on a time axis, so a pause in polling shows as a gap. Click a point to open the [snapshot](Features-Signal-Trends#snapshot-of-a-point) taken closest to that time.
-> - On FRITZ!Box modems, corrected upstream OFDMA power shows a **+6 dB** hint; see [FRITZ!Box](Modem-FRITZ!Box#docsis-31-upstream-power-6-db-offset).
-> - On phones, press and hold a chart to read its values.
+- Opening Timeline mode without a channel in the link selects the channel the [line status](Features-Dashboard#line-status) on Home points at, the worst one right now, instead of showing an empty prompt.
+- The power chart places its points on a time axis, so a pause in polling shows as a gap. Click a point to open the [snapshot](Features-Signal-Trends#snapshot-of-a-point) taken closest to that time.
+- On FRITZ!Box modems, corrected upstream OFDMA power shows a **+6 dB** hint; see [FRITZ!Box](Modem-FRITZ!Box#docsis-31-upstream-power-6-db-offset).
+- On phones, press and hold a chart to read its values.
 
 ---
 
@@ -129,7 +126,7 @@ All modes store their state in the URL hash, so you can bookmark or share a spec
 
 | Parameter | Values | Default |
 |-----------|--------|---------|
-| `mode` | `status` (`main` only), `timeline`, `compare` | `status` on `main`, `timeline` in `v2026-09-16.1` |
+| `mode` | `status`, `timeline`, `compare` | `status` |
 | `dir` | `ds`, `us` | - |
 | `channel` / `selector` | Channel number / exact channel selector | - |
 | `channels` / `selectors` | Comma-separated channel numbers / selectors | - |
@@ -159,6 +156,6 @@ The views show context-specific messages instead of blank areas, for example:
 | `GET /api/channels` | List all current DS and US channels |
 | `GET /api/channel-history?selector=X&direction=ds\|us&range=1d` | Per-channel time series. Legacy `channel_id=N` and `days=N` remain supported. |
 | `GET /api/channel-compare?selectors=X,Y&direction=ds\|us&range=7d` | Multi-channel time series for overlay comparison (max 64). Legacy `channels=1,2,3` and `days=N` remain supported. |
-| `GET /api/channel-status?range=1d` | Status matrix (`main` only). Alternatively `start=` and optional `end=` as local `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS` in the configured time zone; at most 366 days. |
+| `GET /api/channel-status?range=1d` | Status matrix. Alternatively `start=` and optional `end=` as local `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS` in the configured time zone; at most 366 days. |
 
-*Timeline added in v2026-02-13.2. Compare added in v2026-02-19.1. All-channel presets added in v2026-03-12. URL persistence, empty states, and direction memory added in v2026-03-13. The status matrix is available on `main` after v2026-09-16.1.*
+*Timeline added in v2026-02-13.2. Compare added in v2026-02-19.1. All-channel presets added in v2026-03-12. URL persistence, empty states, and direction memory added in v2026-03-13. Status matrix added in v2026-10-08.1.*

@@ -2,15 +2,15 @@
 
 Connect DOCSight to a self-hosted [Speedtest Tracker](https://github.com/alexjustesen/speedtest-tracker) instance to track your actual internet speed alongside DOCSIS signal data.
 
-![Speedtest view in the former sidebar layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/speedtest.png)
+![Speedtest view](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/speedtest.png)
 
-*Screenshot of the former layout, captured with synthetic demo data.*
+*Captured with synthetic demo data.*
 
 ## What You Get
 
 ### On Home
 
-On `main`, Home shows the latest result as the **Last speedtest** key figure (download/upload, ping, and the share of your booked download speed) and in the source row. The `v2026-09-16.1` release shows a speed card on the dashboard instead. Both use color coding against your booked tariff:
+Home shows the latest result as the **Last speedtest** key figure (download/upload, ping, and the share of your booked download speed) and in the source row. Both use color coding against your booked tariff:
 
 | Download ratio | Color | Meaning |
 |---|---|---|
@@ -24,17 +24,17 @@ The same logic applies to upload. If no booked speed is configured, the values d
 
 A sortable table showing all results with download/upload speed, ping, jitter, packet loss, and the test server. Poor results are automatically highlighted. Expand a row with **Show signal at this time** to see the modem values recorded around that test.
 
-> **Main branch (`latest`):** the server column shows the server name, with the Ookla server ID as a tooltip, and is sortable by name; the row toggles have accessible names. On small screens, each result is stacked into a compact card instead of a wide table row. The `v2026-09-16.1` release shows the server ID with the name as a tooltip.
+The server column shows the server name, with the Ookla server ID as a tooltip, and is sortable by name; the row toggles have accessible names. On small screens, each result is stacked into a compact card instead of a wide table row.
 
 Missing measurements are stored and shown as empty instead of zero. Use the date range filter above the table to narrow down to a specific period.
 
-> **Main branch (`latest`):** a result is highlighted when it is below 80% of your booked speed; without a booked speed, below 80% of the median of the shown results. The range is kept in the address, for example `#speedtest?range=30`.
+A result is highlighted when it is below 80% of your booked speed; without a booked speed, below 80% of the median of the shown results. The range is kept in the address, for example `#speedtest?range=30`.
 
 ### Speed Chart
 
 A line chart showing download and upload speed over time. Useful for spotting patterns like evening slowdowns (congestion) or sustained degradation.
 
-> **Main branch (`latest`):** a dashed line marks your booked download speed, labeled *Booked DL (… Mbps)*. Without a booked speed, it marks 80% of the median download, as in the `v2026-09-16.1` release.
+A dashed line marks your booked download speed, labeled *Booked DL (… Mbps)*. Without a booked speed, it marks 80% of the median download.
 
 ## How Caching Works
 
@@ -67,7 +67,7 @@ For local HTTPS Speedtest Tracker instances with self-signed certificates, keep 
 
 To enable color coding, tell DOCSight your contracted speeds:
 
-- **Settings UI**: Set "Booked Download" and "Booked Upload" (in Mbit/s) under **Settings > Connection > Provider and plan** on `main`, or in the Speedtest Tracker settings panel in the `v2026-09-16.1` release
+- **Settings UI**: Set "Booked Download" and "Booked Upload" (in Mbit/s) under **Settings > Connection > Provider and plan**
 - **Environment variables**: `BOOKED_DOWNLOAD=250` and `BOOKED_UPLOAD=40`
 - **Auto-detection**: Some modems (Fritz!Box, CM3500) report provisioned speeds automatically
 

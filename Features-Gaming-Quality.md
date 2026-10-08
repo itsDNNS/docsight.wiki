@@ -30,7 +30,7 @@ All three measurements must be present, finite, and non-negative, and packet los
 
 ## Where it appears
 
-- **Gaming Quality view** (**Connection > Gaming Quality** on `main`): the grade, the score, the timestamp of the Speedtest result it is based on, and a score breakdown per component with the measured value. Without a usable Speedtest result, the view says *Speedtest data missing* and offers **Set up Speedtest Tracker**.
+- **Gaming Quality view** (**Connection > Gaming Quality**): the grade, the score, the timestamp of the Speedtest result it is based on, and a score breakdown per component with the measured value. Without a usable Speedtest result, the view says *Speedtest data missing* and offers **Set up Speedtest Tracker**.
 - **Home context row:** a **Gaming** badge with the grade. Green for A/B, orange for C, red for D/F; hover to see the numeric score.
 
 ## Enabling the Gaming Quality Index

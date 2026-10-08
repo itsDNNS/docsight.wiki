@@ -1,10 +1,16 @@
 # Roadmap and Release History
 
-This page records what DOCSight has shipped, grouped by release theme, plus the changes that are on `main` but not yet in a tagged release. It does not track future work: ideas and plans are discussed in [GitHub Discussions: Ideas](https://github.com/itsDNNS/docsight/discussions/categories/ideas) and in [issues](https://github.com/itsDNNS/docsight/issues). Detailed notes for every version are in [GitHub Releases](https://github.com/itsDNNS/docsight/releases).
+This page records what DOCSight has shipped, grouped by release theme, plus any changes that are on `main` but not yet in a tagged release. It does not track future work: ideas and plans are discussed in [GitHub Discussions: Ideas](https://github.com/itsDNNS/docsight/discussions/categories/ideas) and in [issues](https://github.com/itsDNNS/docsight/issues). Detailed notes for every version are in [GitHub Releases](https://github.com/itsDNNS/docsight/releases).
 
 ## Unreleased on main
 
-These changes are available in images built from `main` (`latest`) and are not part of the newest tagged release, `v2026-09-16.1` (`stable`). See [Image tags](Installation#image-tags-stable-or-latest).
+Nothing yet. Changes merged into `main` after `v2026-10-08.1` are listed here until the next release. They are available in images built from `main` (`latest`); see [Image tags](Installation#image-tags-stable-or-latest).
+
+## v2026-10-08.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-10-08.1)
+
+An all-new look and feel: task-based navigation, a calm Home, the Graphite theme, time travel in the charts, and guided cases.
 
 **Navigation and Home**
 - Task-based top navigation with a mobile bottom bar replaces the sidebar ([#905](https://github.com/itsDNNS/docsight/pull/905)); view changes are announced with titles, headings, and focus ([#888](https://github.com/itsDNNS/docsight/pull/888))
@@ -14,7 +20,8 @@ These changes are available in images built from `main` (`latest`) and are not p
 - Search with keyboard shortcuts in the top bar ([#1015](https://github.com/itsDNNS/docsight/pull/1015)), a notice center with one slim notice line on Home ([#1013](https://github.com/itsDNNS/docsight/pull/1013)), and a setup checklist for optional sources ([#1011](https://github.com/itsDNNS/docsight/pull/1011)) -- see [Dashboard](Features-Dashboard#search-shortcuts-and-links)
 - The line status names the modulation ([#984](https://github.com/itsDNNS/docsight/pull/984)), and the Channels timeline opens with the channel it points at ([#1003](https://github.com/itsDNNS/docsight/pull/1003))
 - View ranges and filters are kept in the address ([#1000](https://github.com/itsDNNS/docsight/pull/1000))
-- Glossary reference page with an in-context help panel ([#1008](https://github.com/itsDNNS/docsight/pull/1008)) -- see [In-App Glossary](Features-Glossary)
+- Glossary reference page with an in-context help panel ([#1008](https://github.com/itsDNNS/docsight/pull/1008)); metric cards show the help icon in their header ([#1055](https://github.com/itsDNNS/docsight/pull/1055)) -- see [In-App Glossary](Features-Glossary)
+- Power and SNR values the modem does not report show a dash instead of a false status ([#1053](https://github.com/itsDNNS/docsight/pull/1053))
 
 **Settings**
 - Settings in the app shell with a section index, task-based sections, and search ([#966](https://github.com/itsDNNS/docsight/pull/966), [#967](https://github.com/itsDNNS/docsight/pull/967), [#973](https://github.com/itsDNNS/docsight/pull/973)) -- see [Configuration](Configuration#settings-sections)
@@ -24,7 +31,7 @@ These changes are available in images built from `main` (`latest`) and are not p
 **Charts and time ranges**
 - Target bands, new uncorrectable errors per interval, and full-width dense charts in Signal Trends ([#1025](https://github.com/itsDNNS/docsight/pull/1025)) and Before/After ([#1031](https://github.com/itsDNNS/docsight/pull/1031)) -- see [Signal Trends](Features-Signal-Trends)
 - Chart points on a time axis with visible gaps ([#1048](https://github.com/itsDNNS/docsight/pull/1048), [#1050](https://github.com/itsDNNS/docsight/pull/1050)), readable axis labels ([#998](https://github.com/itsDNNS/docsight/pull/998), [#1002](https://github.com/itsDNNS/docsight/pull/1002), [#1047](https://github.com/itsDNNS/docsight/pull/1047)), and press-and-hold values on phones ([#1032](https://github.com/itsDNNS/docsight/pull/1032))
-- Step back and forward in time in Trends, Correlation, and the Connection Monitor ([#1049](https://github.com/itsDNNS/docsight/pull/1049), [#1051](https://github.com/itsDNNS/docsight/pull/1051), [#1052](https://github.com/itsDNNS/docsight/pull/1052))
+- Step back and forward in time in Trends, Correlation, and the Connection Monitor; stepping forward far enough returns to now ([#1049](https://github.com/itsDNNS/docsight/pull/1049), [#1051](https://github.com/itsDNNS/docsight/pull/1051), [#1052](https://github.com/itsDNNS/docsight/pull/1052), [#1061](https://github.com/itsDNNS/docsight/pull/1061))
 - Open the snapshot behind a chart point ([#1046](https://github.com/itsDNNS/docsight/pull/1046))
 
 **Channels, correlation, and evidence**
@@ -67,6 +74,7 @@ These changes are available in images built from `main` (`latest`) and are not p
 - The offline shell precaches its scripts and styles ([#1020](https://github.com/itsDNNS/docsight/pull/1020)) -- see [PWA and Offline Mode](PWA-and-Offline)
 - Windows Desktop Preview waits longer for another instance's runtime state ([#938](https://github.com/itsDNNS/docsight/pull/938), [#962](https://github.com/itsDNNS/docsight/pull/962))
 - Dependency security updates for Werkzeug and multidict ([#1001](https://github.com/itsDNNS/docsight/pull/1001))
+- Browser push sends without `pywebpush`, which removes nine dependencies and makes the image about 16 MB smaller ([#1058](https://github.com/itsDNNS/docsight/pull/1058))
 
 **Release images**
 - The `stable` image tag follows the newest release tag; install examples use it ([#904](https://github.com/itsDNNS/docsight/pull/904), [#909](https://github.com/itsDNNS/docsight/pull/909))

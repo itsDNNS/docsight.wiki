@@ -1,6 +1,6 @@
 # Architecture
 
-This page describes the technical architecture of DOCSight on the `main` branch. Differences to the newest tagged release, `v2026-09-16.1`, are marked where they matter. For the data ownership and sharing boundaries, see the [data contract](https://github.com/itsDNNS/docsight/blob/main/DATA_CONTRACT.md) in the repository.
+This page describes the technical architecture of DOCSight. For the data ownership and sharing boundaries, see the [data contract](https://github.com/itsDNNS/docsight/blob/main/DATA_CONTRACT.md) in the repository.
 
 ## Overview
 
@@ -24,7 +24,7 @@ Internal routes and modules use `app.runtime.current_runtime()` to access the `D
 
 - `app.web_locale` owns request and setup language.
 - `app.tz` owns pure date validation and timestamp localization with explicit time zone input.
-- `app.theme_registry` owns the built-in theme collection and active-theme resolution; on `main` it loads the built-in themes through `app.theme_catalog` from the validated `app/catalogs/builtin_themes.json`. `app.theme_contrast` checks theme text and status color contrast.
+- `app.theme_registry` owns the built-in theme collection and active-theme resolution; it loads the built-in themes through `app.theme_catalog` from the validated `app/catalogs/builtin_themes.json`. `app.theme_contrast` checks theme text and status color contrast.
 - `app.version` owns version lookup.
 - `app.web_auth` owns authentication policy and bootstrap; lower-level owners never import `app.web`.
 
@@ -199,7 +199,7 @@ Generates realistic DOCSIS data for evaluation without a real modem, from `app/f
 
 - 25 downstream channels (24 × DOCSIS 3.0 SC-QAM + 1 × DOCSIS 3.1 OFDM) and 5 upstream channels (4 × SC-QAM + 1 × OFDMA)
 - Per-poll variation: ±0.3 dBmV power, ±0.5 dB SNR, slowly accumulating errors
-- Seeds 270 days of history at 15-minute intervals, plus events (on `main`, derived by the event detector from that history, plus three device events), 12 journal entries in 3 incident groups, speed tests, 30 days of BQM graphs, 9 BNetzA campaigns, 270 days of weather, 7 days of Connection Monitor samples and traceroutes, and 7 days of one-minute FRITZ!Box segment utilization samples
+- Seeds 270 days of history at 15-minute intervals, plus events (derived by the event detector from that history, plus three device events), 12 journal entries in 3 incident groups, speed tests, 30 days of BQM graphs, 9 BNetzA campaigns, 270 days of weather, 7 days of Connection Monitor samples and traceroutes, and 7 days of one-minute FRITZ!Box segment utilization samples
 - All demo rows are marked with `is_demo=1` for clean separation from user data, and purge-before-seed prevents duplicates after a rebuild
 - Device info: "Demo Router", connection 250/40 Mbit/s cable
 - Demo discovery selects only `DemoCollector`; optional module collectors are not started while Demo Mode is active
@@ -287,7 +287,7 @@ class ModemDriver(ABC):
 
 ### Driver-to-profile matrix
 
-Every registered concrete class exposes a non-empty immutable `FORMAT_FAMILIES` tuple. Registry aliases appear together in the first column. On `main` there are 23 keys, 22 concrete classes, and 24 explicit profiles; the `v2026-09-16.1` release does not include `pyur_fast3896` and therefore has 22 keys, 21 classes, and 23 profiles.
+Every registered concrete class exposes a non-empty immutable `FORMAT_FAMILIES` tuple. Registry aliases appear together in the first column. There are 23 keys, 22 concrete classes, and 24 explicit profiles.
 
 | Registry key(s) | Concrete class | Format profile(s) | Cohesive module / entrypoint |
 |---|---|---|---|
@@ -318,11 +318,9 @@ Every registered concrete class exposes a non-empty immutable `FORMAT_FAMILIES` 
 
 Drivers are loaded by name through the registry in `app/drivers/registry.py`. The registry maps type strings to fully qualified class paths for lazy importing. `ch7465` and `ch7465_play` intentionally resolve to the same class; the registry applies the Play firmware selection without creating a second parser profile.
 
-Each built-in registration carries UI hints such as the default URL, default user, and whether a username or credentials are required. On `main`, hints also carry a `manufacturer` and an optional `region`; `get_setup_catalog()` uses them to group the setup wizard's searchable modem list by manufacturer. The generic router driver is offered by the connection-type step instead of the modem list. Community drivers cannot declare `manufacturer` or `region` hints, so they appear under **Other** unless they override a built-in key without hints of their own. See [Driver Modules](Modules#driver-modules).
+Each built-in registration carries UI hints such as the default URL, default user, and whether a username or credentials are required. Hints also carry a `manufacturer` and an optional `region`; `get_setup_catalog()` uses them to group the setup wizard's searchable modem list by manufacturer. The generic router driver is offered by the connection-type step instead of the modem list. Community drivers cannot declare `manufacturer` or `region` hints, so they appear under **Other** unless they override a built-in key without hints of their own. See [Driver Modules](Modules#driver-modules).
 
 ### Experimental PYUR FAST3896-15
-
-> **Main branch (`latest`):** this driver is not part of the `v2026-09-16.1` release.
 
 `pyur_fast3896` owns the `/api/v1` session and form login; `formats.pyur` normalizes connection data and allowlists device model, running firmware (falling back to main firmware), and uptime. This is a separate protocol from Sagemcom XMO and Liberty Global REST. It was developed from a capture; the reporter has since confirmed successful login, data collection, and nominal operation after one day with image `sha-208d8b4` in [#865](https://github.com/itsDNNS/docsight/issues/865). See [setup and limitations](Modem-PYUR-FAST3896-15).
 
@@ -347,7 +345,7 @@ The variant is auto-detected on first login: CGA is tried first, then TG on fail
 
 ### Extension module state
 
-Installed non-theme modules are discovered by `ModuleLoader` and persisted through the comma-separated `disabled_modules` config key. On `main`, a module switch in the Settings Extensions panel saves at once: it queues an instant save that sends only the changed module records through `POST /api/modules/batch` and leaves other pending form edits unsaved. In the `v2026-09-16.1` release, each toggle queues a full-form config save followed by the pending module changes. Built-in themes are registered from the theme catalog (`app/catalogs/builtin_themes.json`, validated by `app/theme_catalog.py` with schema version 1; the static registry in `app/theme_registry.py` in the release). Community theme data is canonicalized on load: a deprecated alias such as `--text-primary` is carried over to its canonical token unless the theme sets that token too. Installed community themes still use their manifest and `theme.json` package format and remain on the dedicated theme APIs because preview and active-theme handling are separate flows. See [Themes](Themes).
+Installed non-theme modules are discovered by `ModuleLoader` and persisted through the comma-separated `disabled_modules` config key. A module switch in the Settings Extensions panel saves at once: it queues an instant save that sends only the changed module records through `POST /api/modules/batch` and leaves other pending form edits unsaved. Built-in themes are registered from the theme catalog (`app/catalogs/builtin_themes.json`, validated by `app/theme_catalog.py` with schema version 1). Community theme data is canonicalized on load: a deprecated alias such as `--text-primary` is carried over to its canonical token unless the theme sets that token too. Installed community themes still use their manifest and `theme.json` package format and remain on the dedicated theme APIs because preview and active-theme handling are separate flows. See [Themes](Themes).
 
 Module manifests can declare module-owned config defaults through the top-level `config` object. Normal module config remains plain local configuration. A community manifest may opt specific declared string-default keys into write-only secret handling with `config_secrets`; the value must be a list of unique strings, every listed key must exist in that manifest's `config`, and each corresponding default must itself be a string so encrypted values never enter scalar coercion paths. The pure-stdlib validator in `app/manifest_contract.py` is the authoritative manifest capability contract used by the runtime loader and can also validate external catalogs without importing Flask.
 
@@ -359,9 +357,9 @@ Threshold profiles are mutually exclusive. The bundled VF/KD profile is register
 
 ### Settings scripts
 
-Settings scripts under `app/static/js/settings/` have explicit component owners: navigation, search (`main`), tokens, connections, notifications, backups, themes, smart capture, and the module catalog. `settings.js` composes these owners and exports the handlers used by templates and module scripts. Bootstrap validation and shared utilities load first; versioned component assets load before the entry point and remain covered by the service worker's runtime cache.
+Settings scripts under `app/static/js/settings/` have explicit component owners: navigation, search, tokens, connections, notifications, backups, themes, smart capture, and the module catalog. `settings.js` composes these owners and exports the handlers used by templates and module scripts. Bootstrap validation and shared utilities load first; versioned component assets load before the entry point and remain covered by the service worker's runtime cache.
 
-`form-state.js` is the pure comparison owner. Records use tuple identities that distinguish hidden inputs, checkboxes, and repeated fields. One baseline supplies both full and manual projections. Secret records contain edit versions only, including initially unsaved secrets. `form.js` owns DOM capture, the separate API payload adapter, and the FIFO save queue. Manual submits save the entire form, captured when each queued job starts. On `main`, instant controls (module switches, controls marked `data-instant` such as the Extensions feature toggles and the font choice, and the dark mode switch) save only their own changed records and acknowledge exactly those, so manual edits stay pending; in the `v2026-09-16.1` release, instant controls save the entire form. Config and module requests acknowledge their sent records independently: a failed module batch leaves config confirmed and modules pending for retry. Later edits remain dirty, including secret reedits; confirmed secrets are cleared only if their edit version still matches. Instant saves stay silent, with a retry footer on failure. Language/timezone reloads require confirmed values, no queued saves, and no unsaved changes when the reload timer runs. Component callbacks use this single save owner and unsaved guard; no component maintains another form baseline.
+`form-state.js` is the pure comparison owner. Records use tuple identities that distinguish hidden inputs, checkboxes, and repeated fields. One baseline supplies both full and manual projections. Secret records contain edit versions only, including initially unsaved secrets. `form.js` owns DOM capture, the separate API payload adapter, and the FIFO save queue. Manual submits save the entire form, captured when each queued job starts. Instant controls (module switches, controls marked `data-instant` such as the Extensions feature toggles and the font choice, and the dark mode switch) save only their own changed records and acknowledge exactly those, so manual edits stay pending. Config and module requests acknowledge their sent records independently: a failed module batch leaves config confirmed and modules pending for retry. Later edits remain dirty, including secret reedits; confirmed secrets are cleared only if their edit version still matches. Instant saves stay silent, with a retry footer on failure. Language/timezone reloads require confirmed values, no queued saves, and no unsaved changes when the reload timer runs. Component callbacks use this single save owner and unsaved guard; no component maintains another form baseline.
 
 Settings receives the active module-secret and saved-secret key sets from the server, so installed templates from before the explicit field-marker contract still preserve masked values safely during a coordinated catalog rollout. Current templates also represent saved secrets locally with empty password inputs plus explicit `data-config-secret` and `data-saved-secret` metadata. Untouched saved fields submit the standard mask, which `ConfigManager` treats as preserve-existing, while edited fields submit the replacement value. Saved plaintext is never rendered into HTML.
 
@@ -531,7 +529,7 @@ CREATE TABLE journal_entries (
 CREATE TABLE segment_utilization (
     timestamp TEXT,
     ds_total REAL, us_total REAL, ds_own REAL, us_own REAL,
-    is_demo INTEGER NOT NULL DEFAULT 0   -- added by migration segment-0002 on main
+    is_demo INTEGER NOT NULL DEFAULT 0   -- added by migration segment-0002
 );
 
 -- User-owned German TKG claim drafts (module-owned migration)
@@ -567,9 +565,7 @@ Further tables hold journal attachments, BQM data and graphs, BNetzA measurement
 
 The browser UI is a single page (`app/templates/index.html`) whose views are switched by hash routes such as `#channels?mode=status&range=1d` or `#evidence?from=…&to=…`. All endpoints are listed in the [API Reference](API-Reference).
 
-### Front-end structure on `main`
-
-> **Main branch (`latest`):** the navigation and Home described here replace the sidebar layout of the `v2026-09-16.1` release.
+### Front-end structure
 
 - **Navigation:** one DOM for both layouts: a top bar with dropdown panels on desktop and a bottom bar with sheets below 1024 px. Groups (Signal, Connection, Cases, More) follow the disclosure pattern with keyboard support. `app/templates/partials/topnav.html` renders it for Home and Settings, together with the command palette (`partials/command_palette.html`, `command-palette.js`) and the notice center (`app.maintainer_notices.get_notice_center()`, `notices.js`). Setup and login share the brand bar, theme variables, and theme bootstrap partials.
 - **Settings:** `app/templates/settings.html` renders the section index from `partials/settings_sections.html`, which the command palette reuses, and places built-in module settings into topic sections; community module settings keep their own sections.

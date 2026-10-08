@@ -142,7 +142,7 @@ To stay on tagged releases instead, which matches the `stable` Docker image, che
 
 ```bash
 git fetch --tags
-git checkout v2026-09-16.1        # replace with the release you want
+git checkout v2026-10-08.1        # replace with the release you want
 pip install -r requirements.txt
 ```
 

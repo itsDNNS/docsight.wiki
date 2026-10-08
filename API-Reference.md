@@ -57,9 +57,9 @@ Always inspect the endpoint-specific response shape below.
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | POST | `/api/config` | Yes | Save configuration values |
-| POST | `/api/test-modem` | Yes | Test modem connection with submitted credentials. On failure, `main` returns `success: false`, a generic `error`, a `reason` (`unreachable`, `auth`, or `unexpected`), and a Wiki `help_url` |
+| POST | `/api/test-modem` | Yes | Test modem connection with submitted credentials. On failure, it returns `success: false`, a generic `error`, a `reason` (`unreachable`, `auth`, or `unexpected`), and a Wiki `help_url` |
 | POST | `/api/test-fritz` | Yes | Deprecated alias for `/api/test-modem` |
-| POST | `/api/setup/detect-modem` | Yes | Opt-in modem search at four fixed local addresses (`main` only); returns `devices` with `host`, `url`, and suggested driver keys. Takes no input |
+| POST | `/api/setup/detect-modem` | Yes | Opt-in modem search at four fixed local addresses; returns `devices` with `host`, `url`, and suggested driver keys. Takes no input |
 | POST | `/api/test-mqtt` | Yes | Test MQTT broker connection |
 | POST | `/api/notifications/test` | Yes | Send a test notification to configured channels |
 | GET | `/api/notifications/pwa/status` | Yes | Web Push configuration state, public key, and subscription count |
@@ -75,16 +75,16 @@ Always inspect the endpoint-specific response shape below.
 | POST | `/api/poll` | Yes | Trigger an immediate modem poll |
 | GET | `/api/snapshots` | Yes | List available snapshot timestamps |
 | GET | `/api/snapshots/<timestamp>` | Yes | Full stored snapshot payload |
-| GET | `/api/snapshots/at?time=<local time>&step=-1\|0\|1` | Yes | Snapshot nearest to a wall-clock time in the configured zone, or the one before/after it, with the previous snapshot's uncorrectable counter (`main`) |
-| GET | `/api/trends?range=1h\|6h\|1d\|2d\|3d\|7d\|30d\|90d` | Yes | Rolling trend data (default `1d`). Legacy `range=day\|week\|month&date=YYYY-MM-DD` remains supported for anchored views. Optional `end=YYYY-MM-DDTHH:MM[:SS]` (wall-clock time in the configured zone) ends the window in the past; an end that is not in the past means now (`main`) |
+| GET | `/api/snapshots/at?time=<local time>&step=-1\|0\|1` | Yes | Snapshot nearest to a wall-clock time in the configured zone, or the one before/after it, with the previous snapshot's uncorrectable counter |
+| GET | `/api/trends?range=1h\|6h\|1d\|2d\|3d\|7d\|30d\|90d` | Yes | Rolling trend data (default `1d`). Legacy `range=day\|week\|month&date=YYYY-MM-DD` remains supported for anchored views. Optional `end=YYYY-MM-DDTHH:MM[:SS]` (wall-clock time in the configured zone) ends the window in the past; an end that is not in the past means now |
 | GET | `/api/trends/signal?range=1d` | Yes | Compact rolling signal series (`timestamp`, `ds_power_avg`, `us_power_avg`, `ds_snr_avg`) for the Home trend chart |
 | GET | `/api/channels` | Yes | Current downstream/upstream channels plus aggregated summary |
 | GET | `/api/thresholds` | Yes | Active threshold profile used for analysis |
 | GET | `/api/gaming-score` | Yes | Gaming Quality Index `enabled`, `score`, `grade`, `has_speedtest`, `components` (score, measured value, unit), and `raw` values; `null` score without a complete Speedtest result |
 | GET | `/api/channel-history?selector=<selector>&direction=ds\|us&range=1d` | Yes | Time series for a single channel. Legacy `channel_id=<id>` and `days=N` remain supported |
 | GET | `/api/channel-compare?selectors=<a>,<b>&direction=ds\|us&range=7d` | Yes | Overlay history for up to 64 channels. Legacy `channels=1,2,3` and `days=N` remain supported |
-| GET | `/api/channel-status?range=1d` | Yes | Channel status matrix (`main` only): 48 cells per current channel with the worst rating per interval. Alternatively `start=` and optional `end=` in local time, at most 366 days |
-| GET | `/api/correlation?hours=24&sources=modem,speedtest,events,capture` | Yes | Unified cross-source correlation timeline. `hours` 1–2160; `sources` from `modem`, `speedtest`, `events`, `bnetz`, `capture`, `segment` (default all). Optional `end` as for `/api/trends` (`main`) |
+| GET | `/api/channel-status?range=1d` | Yes | Channel status matrix: 48 cells per current channel with the worst rating per interval. Alternatively `start=` and optional `end=` in local time, at most 366 days |
+| GET | `/api/correlation?hours=24&sources=modem,speedtest,events,capture` | Yes | Unified cross-source correlation timeline. `hours` 1–2160; `sources` from `modem`, `speedtest`, `events`, `bnetz`, `capture`, `segment` (default all). Optional `end` as for `/api/trends` |
 | GET | `/api/export?mode=full\|update` | Yes | AI/LLM-oriented markdown export of current state and context. Browser UI handles preview, scope notes, and local redaction before copy/download |
 
 ## Before/After Comparison
@@ -125,11 +125,11 @@ Each period includes:
 |---|---|---|---|
 | GET | `/api/events?limit=200&offset=0` | Yes | Event list, newest first. Filters: `severity`, `event_type`, `event_prefix` (for example `device_`), `acknowledged=0\|1`, `exclude_operational=true`. Returns `events` and `unacknowledged_count` |
 | GET | `/api/events/export.csv` | Yes | CSV export of all events matching the same filters, up to 10,000 rows |
-| GET | `/api/events/count` | Yes | Count of unacknowledged events. `scope=attention` (`main`) counts only unacknowledged warning and critical events of the last 24 hours |
+| GET | `/api/events/count` | Yes | Count of unacknowledged events. `scope=attention` counts only unacknowledged warning and critical events of the last 24 hours |
 | POST | `/api/events/<id>/acknowledge` | Yes | Acknowledge a single event |
-| POST | `/api/events/acknowledge` | Yes | Acknowledge a list of events, body `{"ids": [1, 2, 3]}` with 1 to 1,000 ids (`main`) |
+| POST | `/api/events/acknowledge` | Yes | Acknowledge a list of events, body `{"ids": [1, 2, 3]}` with 1 to 1,000 ids |
 | POST | `/api/events/acknowledge-all` | Yes | Acknowledge all events |
-| POST | `/api/events/unacknowledge` | Yes | Mark a list of events as unacknowledged again (Undo), body `{"ids": [1, 2, 3]}` with 1 to 1,000 ids (`main`) |
+| POST | `/api/events/unacknowledge` | Yes | Mark a list of events as unacknowledged again (Undo), body `{"ids": [1, 2, 3]}` with 1 to 1,000 ids |
 
 ## Evidence Journey
 
@@ -163,7 +163,7 @@ Each period includes:
 | GET | `/api/attachments/<id>` | Yes | Download an attachment |
 | DELETE | `/api/attachments/<id>` | Yes | Delete an attachment |
 | GET | `/api/journal/export?format=csv\|json\|markdown` | Yes | Export journal entries |
-| GET | `/api/journal/icon-keywords` | Yes | Keywords for automatic entry icons per category, in the UI language plus English and German (`main`) |
+| GET | `/api/journal/icon-keywords` | Yes | Keywords for automatic entry icons per category, in the UI language plus English and German |
 
 ### Journal Import and Bulk Actions
 
@@ -184,7 +184,7 @@ Each period includes:
 | PUT | `/api/incidents/<id>` | Yes | Update an incident |
 | DELETE | `/api/incidents/<id>` | Yes | Delete an incident |
 | POST | `/api/incidents/<id>/assign` | Yes | Assign journal entries to an incident |
-| POST | `/api/incidents/<id>/extend` | Yes | Grow an incident's window to cover `{"start_date", "end_date"}` (YYYY-MM-DD); never shrinks it, open-ended windows stay open (`main`) |
+| POST | `/api/incidents/<id>/extend` | Yes | Grow an incident's window to cover `{"start_date", "end_date"}` (YYYY-MM-DD); never shrinks it, open-ended windows stay open |
 | GET | `/api/incidents/<id>/timeline` | Yes | Combined incident timeline including journal, correlation, and BNetzA data |
 | GET | `/api/incidents/<id>/report` | Yes | Generate an incident-specific PDF report |
 
@@ -368,7 +368,7 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 
 The `resolution` parameter accepts `auto` (default), `raw`, `1min`, `5min`, or `1hr`. With `auto`, the backend selects the best resolution for the requested time range. When `limit=0`, all matching samples are returned.
 
-> **Main branch (`latest`):** with `auto`, a window of up to a day that starts more than 7 days ago (beyond the raw retention) blends in the aggregated buckets like a long window, instead of returning no samples.
+With `auto`, a window of up to a day that starts more than 7 days ago (beyond the raw retention) blends in the aggregated buckets like a long window, instead of returning no samples.
 
 ### Export Formats
 

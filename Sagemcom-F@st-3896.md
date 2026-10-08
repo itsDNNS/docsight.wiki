@@ -28,7 +28,7 @@ The same hardware ships with firmware that speaks different protocols, so pick t
 |---|---|---|
 | XMO JSON-RPC at `/cgi/json-req` | Tele2, Com Hem, DNA | `sagemcom` (this page) |
 | Liberty Global read-only REST at `/rest/v1` | Virgin Media Hub 5, Ziggo | `f3896lg`, no login, HTTPS with a self-signed certificate |
-| PŸUR `/api/v1` | PŸUR (Germany) | `pyur_fast3896`, experimental and `main` only; see [PYUR FAST3896-15](Modem-PYUR-FAST3896-15) |
+| PŸUR `/api/v1` | PŸUR (Germany) | `pyur_fast3896`, experimental and see [PYUR FAST3896-15](Modem-PYUR-FAST3896-15) |
 
 ## Setup
 

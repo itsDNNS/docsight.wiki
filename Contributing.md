@@ -14,8 +14,8 @@ Small bugfixes and typo corrections are fine without an issue.
 - Keep changes focused and minimal.
 - Follow the pipeline architecture; new functionality integrates into the existing data flow.
 - Add tests for new functionality.
-- When changing core UI strings, update all 24 core language files in `app/i18n/` and run `python scripts/i18n_check.py --validate`. On `main`, every built-in module with strings also ships all 24 languages, so a changed module string needs its `en.json` and every language file of that module; community modules can rely on the English fallback. See [Translating](Translating).
-- Templates keep styling in the stylesheets and behavior in the scripts (`main`): no inline `on…=` handlers (use the delegated `data-action` attributes documented in `app/static/js/actions.js`), no inline styles except CSS custom properties, and only theme tokens that are defined. Buttons, form fields, toggles, cards, badges, segmented controls, data tables, dialogs, toasts, and the save bar are defined once in `app/static/css/components.css`. Tests enforce these rules.
+- When changing core UI strings, update all 24 core language files in `app/i18n/` and run `python scripts/i18n_check.py --validate`. Every built-in module with strings also ships all 24 languages, so a changed module string needs its `en.json` and every language file of that module; community modules can rely on the English fallback. See [Translating](Translating).
+- Templates keep styling in the stylesheets and behavior in the scripts: no inline `on…=` handlers (use the delegated `data-action` attributes documented in `app/static/js/actions.js`), no inline styles except CSS custom properties, and only theme tokens that are defined. Buttons, form fields, toggles, cards, badges, segmented controls, data tables, dialogs, toasts, and the save bar are defined once in `app/static/css/components.css`. Tests enforce these rules.
 - Run the Python and JavaScript test suites before submitting a PR.
 - AI-generated bulk PRs without prior discussion will not be merged.
 
@@ -88,4 +88,4 @@ Browser code in modules must pass every app-owned URL through `docsightUrl(path)
 
 ## Documentation
 
-User and developer documentation lives in this Wiki. The repository keeps only its core documents: README, the security, support, contributing, code of conduct, code signing, and trademark policies, the data contract, the pull request template, and the Windows packaging notes. When a change affects behavior, update the matching Wiki page and mark unreleased behavior as **Main branch (`latest`)** until it ships in a tagged release.
+User and developer documentation lives in this Wiki. The repository keeps only its core documents: README, the security, support, contributing, code of conduct, code signing, and trademark policies, the data contract, the pull request template, and the Windows packaging notes. When a change affects behavior, update the matching Wiki page and note unreleased behavior in the [Roadmap](Roadmap#unreleased-on-main) until it ships in a tagged release.

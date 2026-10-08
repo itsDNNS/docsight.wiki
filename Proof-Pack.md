@@ -44,7 +44,7 @@ See [Filing a Complaint](Filing-a-Complaint) for how reports are generated from 
 | **A speed test alone is not enough.** Speed dips gain meaning next to cable signal health, latency, and events. | `docs/screenshots/bad-day-evidence.png`, `docs/screenshots/speedtest.png`, `docs/screenshots/social-preview.png` |
 | **Local-first evidence workflow.** Connection history stays on the user's machine unless they export it. | The README privacy section, the [data contract](https://github.com/itsDNNS/docsight/blob/main/DATA_CONTRACT.md), [Architecture](Architecture), and the locally generated sample report |
 
-All files are in the [`docs/` folder of the repository](https://github.com/itsDNNS/docsight/tree/main/docs). Product screenshots there were captured with synthetic demo data in the sidebar layout used up to the `v2026-09-16.1` release; they do not show the `main` navigation and Home.
+All files are in the [`docs/` folder of the repository](https://github.com/itsDNNS/docsight/tree/main/docs). Product screenshots there were captured with synthetic demo data.
 
 ## Public screenshot safety checklist
 

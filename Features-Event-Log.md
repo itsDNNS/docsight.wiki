@@ -2,9 +2,9 @@
 
 The Event Log automatically detects and records significant changes in your connection. No configuration needed. Events are stored permanently in the SQLite database and persist across restarts.
 
-![Event Log in the former table layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/events.png)
+![Event Log timeline](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/events.png)
 
-*Screenshot of the former table layout with the sidebar, captured with synthetic demo data. The `main` branch shows the compact timeline described below.*
+*Captured with synthetic demo data.*
 
 ## Event Types and Thresholds
 
@@ -49,8 +49,6 @@ Home lists the three newest non-operational events under **Recent events**, with
 
 ## Full Event Log view
 
-> **Main branch (`latest`):** the compact timeline below replaces the event table of the `v2026-09-16.1` release. The release table offers the same filters, **Acknowledge All**, CSV export, and **Show more** pagination.
-
 Open the Event Log from **Events** in the navigation.
 
 - **Day sections:** events are grouped by calendar day in your configured time zone, labeled **Today**, **Yesterday**, or the date, with the number of events per day.
@@ -61,17 +59,14 @@ Open the Event Log from **Events** in the navigation.
 - **Export CSV** downloads all events matching the current filters (up to 10,000 rows). Cells that start with formula characters are escaped.
 - **Show more** loads the next page; a failed load keeps the already loaded events.
 
-> **Main branch (`latest`):**
-> - **Undo:** acknowledging shows a toast with **Undo** for 6 seconds (hovering or focusing it pauses the time). Undo marks the events as unacknowledged again.
-> - **Add to case:** with the Incident Journal enabled, selected events can be added to a case with **Add to case…**: an existing case grows its window to cover the events' days, or a new case starts with exactly those days. Acknowledged events can be selected for this too.
-> - **Journal notes:** journal entries appear in the timeline at the start of their day, with the case they belong to. Clicking one opens the entry.
-> - **Long messages:** a message that does not fit its row shows a chevron and opens in place, for example a firmware update with both versions, the prior uptime and the reason. All rows of all days share the same columns.
-> - **Language:** event messages are shown in the UI language here, in Correlation Analysis, and in the case timeline of the journal.
-> - **Links:** the filters are part of the address, for example `#events?severity=warning&device=1&operational=shown`, so a bookmark or shared link opens the log with the same filters.
+- **Undo:** acknowledging shows a toast with **Undo** for 6 seconds (hovering or focusing it pauses the time). Undo marks the events as unacknowledged again.
+- **Add to case:** with the Incident Journal enabled, selected events can be added to a case with **Add to case…**: an existing case grows its window to cover the events' days, or a new case starts with exactly those days. Acknowledged events can be selected for this too.
+- **Journal notes:** journal entries appear in the timeline at the start of their day, with the case they belong to. Clicking one opens the entry.
+- **Long messages:** a message that does not fit its row shows a chevron and opens in place, for example a firmware update with both versions, the prior uptime and the reason. All rows of all days share the same columns.
+- **Language:** event messages are shown in the UI language here, in Correlation Analysis, and in the case timeline of the journal.
+- **Links:** the filters are part of the address, for example `#events?severity=warning&device=1&operational=shown`, so a bookmark or shared link opens the log with the same filters.
 
 ### Navigation badge
-
-> **Main branch (`latest`)**
 
 The badge on **Events** counts only what still needs a look: **unacknowledged warning and critical events of the last 24 hours**. Info and operational events never raise it.
 
@@ -85,7 +80,7 @@ If your connection hovers near a threshold boundary (e.g., SNR fluctuating aroun
 
 **How it works:** When enabled, a health state change only triggers after N consecutive polls confirm the new state. If the value bounces back before reaching the threshold count, no event is emitted. This applies to both degradations and recoveries.
 
-**Configuration:** **Settings > Connection > Polling > Health Hysteresis** on `main` (**Settings > Notifications** in the `v2026-09-16.1` release), or via `HEALTH_HYSTERESIS` env var. Set to the number of consecutive polls required (recommended: 3). Default is 0 (instant, no hysteresis).
+**Configuration:** **Settings > Connection > Polling > Health Hysteresis**, or via `HEALTH_HYSTERESIS` env var. Set to the number of consecutive polls required (recommended: 3). Default is 0 (instant, no hysteresis).
 
 **Example with hysteresis=3 at 15-minute polling:**
 

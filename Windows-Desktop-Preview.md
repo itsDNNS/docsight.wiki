@@ -4,7 +4,7 @@ DOCSight Desktop Preview is a portable Windows build for trying DOCSight without
 
 Use it for first contact, demos, and short local tests. For reliable 24/7 monitoring, use the normal Docker deployment described in the [Windows Quick Start](Windows-Quick-Start).
 
-> **Release status:** Desktop Preview ZIPs are attached to published GitHub releases only. Each ZIP contains the same application code as that release (the `stable` image), so features marked **Main branch (`latest`)** in this Wiki are not part of the preview until they are released.
+> **Release status:** Desktop Preview ZIPs are attached to published GitHub releases only. Each ZIP contains the same application code as that release (the `stable` image), so unreleased changes listed in the [Roadmap](Roadmap#unreleased-on-main) are not part of the preview until they are released.
 
 ## Choose the right Windows path
 

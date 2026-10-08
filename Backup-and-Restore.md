@@ -19,7 +19,7 @@ Demo-seeded rows are filtered out for the main demo-populated monitoring tables 
 
 ## Manual Backup (Download)
 
-1. Go to **Settings** > **Backup** (**Settings** > **Data and storage** on `main`)
+1. Go to **Settings** > **Data and storage**
 2. Click **Download Backup**
 3. Save the `.tar.gz` file
 
@@ -31,7 +31,7 @@ DOCSight can automatically create backups on a schedule and store them in a dire
 
 ### Setup
 
-1. Go to **Settings** > **Backup** (**Settings** > **Data and storage** on `main`)
+1. Go to **Settings** > **Data and storage**
 2. Enable **Automatic Backups**
 3. Click **Browse** to select a backup directory (default: `/backup`)
 4. Choose an interval: **Daily** (every 24h) or **Weekly** (every 168h)

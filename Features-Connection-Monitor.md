@@ -2,7 +2,7 @@
 
 The Connection Monitor is a DOCSight-native always-on latency monitor. It continuously probes configured targets and tracks latency, packet loss, and outages -- replacing the need for a separate PingPlotter or Smokeping setup.
 
-> **Availability:** All modem types and Generic Router mode. Enable in **Settings > Connection Monitor** (**Settings > Measurement sources** on `main`).
+> **Availability:** All modem types and Generic Router mode. Enable in **Settings > Measurement sources**.
 
 ## Why This Matters
 
@@ -17,7 +17,7 @@ Cable internet issues are often intermittent -- your connection drops for 30 sec
 
 ### On Home
 
-> **Main branch (`latest`):** Home shows the Connection Monitor as an entry in the source row instead of a separate card. The `v2026-09-16.1` release shows a dashboard card with average latency and packet loss.
+Home shows the Connection Monitor as an entry in the source row.
 
 The Home entry summarizes recent observations from enabled targets, for example *2/3 OK · 9.3 ms · 0.5% Packet Loss*:
 
@@ -26,11 +26,11 @@ The Home entry summarizes recent observations from enabled targets, for example 
 - **Packet loss:** the average of the observed targets' packet-loss percentages, shown only when there is loss.
 - **State:** *Off · Turn on in Settings* (the entry then opens the Connection Monitor settings), *Starting · Collecting first measurements…*, or the observed summary. A target with 100% loss marks the entry critical, partial loss marks it degraded, and missing observations keep it neutral (*Partial*).
 
-On `main`, the summary window covers at least three probes: it is 60 seconds or three probe intervals, whichever is longer. In Demo Mode, the window ends at the newest seeded sample. Targets without recent samples do not count as healthy or dilute packet loss. If the summary request fails, stale readings are cleared. The summary does not show jitter; latency ranges are not jitter measurements.
+The summary window covers at least three probes: it is 60 seconds or three probe intervals, whichever is longer. In Demo Mode, the window ends at the newest seeded sample. Targets without recent samples do not count as healthy or dilute packet loss. If the summary request fails, stale readings are cleared. The summary does not show jitter; latency ranges are not jitter measurements.
 
 ### Detail View
 
-The dedicated Connection Monitor view (**Connection > Connection Monitor** on `main`, the sidebar in the `v2026-09-16.1` release) provides:
+The dedicated Connection Monitor view (**Connection > Connection Monitor**) provides:
 
 #### Per-Target Statistics
 
@@ -51,11 +51,11 @@ A PingPlotter-style chart showing latency for all targets on a single timeline w
 
 Timeout markers (red dots) highlight failed probes.
 
-> **Main branch (`latest`):** the chart uses a time axis. A pause in the monitoring shows as a hatched **No data** band instead of a line across it, and packet loss and spike markers sit at their sample times. While zoomed, the axis labels the range in view. On phones, press and hold the chart to read values.
+The chart uses a time axis. A pause in the monitoring shows as a hatched **No data** band instead of a line across it, and packet loss and spike markers sit at their sample times. While zoomed, the axis labels the range in view. On phones, press and hold the chart to read values.
 
-> **Main branch (`latest`):** the latency axis follows typical latency, the 99th percentile of the plotted lines, so a few spikes no longer flatten normal latencies to the bottom of the chart. Values above the axis are marked at the top edge. **Show spikes** scales the axis to the highest value instead; the choice is remembered per browser. The helper series for the min/max band no longer appear in the legend.
+The latency axis follows typical latency, the 99th percentile of the plotted lines, so a few spikes no longer flatten normal latencies to the bottom of the chart. Values above the axis are marked at the top edge. **Show spikes** scales the axis to the highest value instead; the choice is remembered per browser. The helper series for the min/max band no longer appear in the legend.
 
-> **Main branch (`latest`):** each target is a chip above the chart with its line color, average latency, and packet loss. Press a chip to show or hide the target in the chart; the chips replace the legend. The raw ping log and outage CSV downloads moved from their panels into the **⋯** menu next to the range picker.
+Each target is a chip above the chart with its line color, average latency, and packet loss. Press a chip to show or hide the target in the chart; the chips replace the legend. The raw ping log and outage CSV downloads moved from their panels into the **⋯** menu next to the range picker.
 
 #### Outage Log
 
@@ -72,7 +72,7 @@ A table of detected outages with start time, end time, duration, and affected ta
 
 Ranges up to 1d refresh every 10 seconds; longer ranges refresh every 60 seconds. A resolution indicator below the chart shows which data granularity is active.
 
-> **Main branch (`latest`):** the arrows **‹ ›** next to the range tabs move the window into the past and back, as in [Signal Trends](Features-Signal-Trends#time-ranges). While the window ends in the past, it does not refresh, and **Pin this day** (which pins today) is hidden. Short windows older than the 7 days of raw samples show the aggregated buckets instead of an empty chart.
+The arrows **‹ ›** next to the range tabs move the window into the past and back, as in [Signal Trends](Features-Signal-Trends#time-ranges). While the window ends in the past, it does not refresh, and **Pin this day** (which pins today) is hidden. Short windows older than the 7 days of raw samples show the aggregated buckets instead of an empty chart.
 
 When the enabled targets have no samples for the selected period, the view says so and offers a longer range. With no target enabled, it offers **Open Connection Monitor settings**.
 
@@ -95,7 +95,7 @@ For aggregated time ranges, the latency chart renders a shaded min/max band behi
 
 ### Enable
 
-Go to **Settings** > **Connection Monitor** (**Settings** > **Measurement sources** on `main`) and toggle **Enable Connection Monitor**. On `main`, then click **Save** in the bar at the bottom; in the `v2026-09-16.1` release, the switch saves at once. The settings below are saved with **Save** as well; targets are added and removed directly.
+Go to **Settings** > **Measurement sources**, toggle **Enable Connection Monitor**, and click **Save** in the bar at the bottom. The settings below are saved with **Save** as well; targets are added and removed directly.
 
 ### Settings
 
@@ -108,9 +108,9 @@ Go to **Settings** > **Connection Monitor** (**Settings** > **Measurement source
 | **Outage threshold** | 5 | Consecutive timeouts before an outage event is triggered |
 | **Loss warning** | 2.0% | Packet loss percentage that triggers a warning event |
 
-On `main`, the sample retention setting is in **Settings > Data and storage**, next to the other retention settings.
+The sample retention setting is in **Settings > Data and storage**, next to the other retention settings.
 
-> **Main branch (`latest`):** the configured probe interval is applied to every target, and unreadable values fall back to 5000 ms. In the `v2026-09-16.1` release, the setting is saved but targets keep probing every 5 seconds. Integer settings such as the probe interval must be whole numbers; Settings rejects values such as `1500.5`.
+The configured probe interval is applied to every target, and unreadable values fall back to 5000 ms. Integer settings such as the probe interval must be whole numbers; Settings rejects values such as `1500.5`.
 
 ### Targets
 
@@ -264,7 +264,7 @@ Each target can be exported as CSV from the detail view. The export automaticall
 
 For ISP support cases, DOCSight can export raw per-probe samples as a plain text ping log. This is separate from the CSV export and is intended to be easy to attach to a support ticket or complaint.
 
-The Raw Ping Log download uses the selected time range or pinned day in the Connection Monitor detail view. On `main` it is in the **⋯** menu, under **Download raw log**. It always requests raw samples (`resolution=raw`) and writes one line per probe. The format is:
+The Raw Ping Log download uses the selected time range or pinned day in the Connection Monitor detail view. It is in the **⋯** menu, under **Download raw log**. It always requests raw samples (`resolution=raw`) and writes one line per probe. The format is:
 
 ```text
 YYYY-MM-DD HH:MM:SS.mmm TZ target status latency unit method

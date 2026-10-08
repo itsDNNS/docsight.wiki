@@ -22,15 +22,15 @@ Every source is an **independent observation**. A speed test is a single measure
 
 Select **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, or **90d**. Drag across the chart to zoom into a window; use the reset button to return to the full range.
 
-> **Main branch (`latest`):** the arrows **‹ ›** next to the range tabs move the window into the past and back, as in [Signal Trends](Features-Signal-Trends#time-ranges). Every source, the channel status track, **Use as evidence**, **Save as case** and the CSV export follow the window that is shown. The end is part of the link (`#correlation?range=1d&end=…`), and a sideways swipe on the chart steps the window on phones.
+The arrows **‹ ›** next to the range tabs move the window into the past and back, as in [Signal Trends](Features-Signal-Trends#time-ranges). Every source, the channel status track, **Use as evidence**, **Save as case** and the CSV export follow the window that is shown. The end is part of the link (`#correlation?range=1d&end=…`), and a sideways swipe on the chart steps the window on phones.
 
 ## Chart
 
-> **Main branch (`latest`):** each source has its own lane with its own scale below the main signal band. In the `v2026-09-16.1` release, speed tests, errors, segment load, and events are overlaid on the main chart's axes, and only reachability has its own lane. On phones (`main`), press and hold the chart to read values; a quick sideways swipe moves the window (see [Time ranges](#time-ranges)).
+Each source has its own lane with its own scale below the main signal band. On phones, press and hold the chart to read values; a quick sideways swipe moves the window (see [Time ranges](#time-ranges)).
 
-![Correlation view in the former layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/correlation.png)
+![Correlation view with one lane per source](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/correlation.png)
 
-*Screenshot of the former overlay chart, captured with synthetic demo data. It does not show the lanes described below.*
+*Captured with synthetic demo data.*
 
 The **main band** shows DS power, US power, and SNR, plus the outdoor temperature when weather data exists. Below it, every source with data in the range gets its own lane, in this order:
 
@@ -45,13 +45,11 @@ The **main band** shows DS power, US power, and SNR, plus the outdoor temperatur
 
 Hidden sources take no space. Toggle series and lanes in the legend; the events entry also filters by event type. A shared crosshair and tooltip cover the main band and every lane, so you can read all values at one moment.
 
-Below the chart, *Channel status in this period* shows the per-channel [status matrix](Features-Channel-Timeline#status-mode) for the same range (`main` only).
+Below the chart, *Channel status in this period* shows the per-channel [status matrix](Features-Channel-Timeline#status-mode) for the same range.
 
 ## Use as evidence
 
-> **Main branch (`latest`)**
-
-**Save as case** (`main`) adds the visible window to an existing case or starts a new case with it, using the same dialog as the Event Log.
+**Save as case** adds the visible window to an existing case or starts a new case with it, using the same dialog as the Event Log.
 
 **Use as evidence** opens the [Evidence Journey](Features-Evidence-Journey) for the visible window: the selected range, or the zoomed window if you zoomed in. The Evidence Journey then checks which evidence is ready for exactly that period.
 

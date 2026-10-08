@@ -4,7 +4,7 @@ Generate a structured markdown report of your connection status for analysis by 
 
 ## How to Use
 
-1. Open **Cases** → **AI Export** in the navigation (in the `v2026-09-16.1` release: **Documentation** → **AI Export** in the sidebar)
+1. Open **Cases** → **AI Export** in the navigation
 2. Choose the export scope:
    - **Full**: wider context across data sources, recent events, and journal context
    - **AI analysis**: a smaller package focused on the data most useful for troubleshooting
