@@ -35,7 +35,7 @@ Without a window, the view explains what it does and offers **Check the last 24 
 | **Review before sharing** | — | Optional reminder to check the evidence for personal data. |
 | **Report or summary** | At least one evidence item is ready or stale | Opens the report dialog for this window. |
 
-Every item shows a status (**Ready**, **Stale**, **Missing**, **Optional**, **Not applicable**), the number of samples, the newest timestamp, and a link to the view where you can inspect or add the evidence. A summary line counts the items per status. In Demo Mode, a banner marks the checklist as simulated sample data.
+Every item shows a status (**Ready**, **Stale**, **Missing**, **Optional**, **Not applicable**), the number of data points in the window, the newest timestamp, and a link to the view where you can inspect or add the evidence. A summary line counts the items per status. In Demo Mode, a banner marks the checklist as simulated sample data.
 
 ## Hand the window to the report
 

@@ -19,7 +19,7 @@ No configuration required. The endpoint is always available and reads from in-me
 | **Content-Type** | `text/plain; version=0.0.4; charset=utf-8` |
 | **Response time** | < 5 ms (in-memory only) |
 
-By default the endpoint works without authentication even when an admin password is configured, for Prometheus compatibility. If metrics are reachable beyond a trusted scrape network, set `METRICS_REQUIRE_TOKEN=true` (or `metrics_require_token` in `config.json`); requests then need an API token as `Authorization: Bearer <token>` and receive `401 Authentication required` otherwise. Create tokens in **Settings > Security**. POST requests return `405 Method Not Allowed`.
+By default the endpoint works without authentication even when an admin password is configured, for Prometheus compatibility. If metrics are reachable beyond a trusted scrape network, set `METRICS_REQUIRE_TOKEN=true` (or `metrics_require_token` in `config.json`); requests then need an API token as `Authorization: Bearer <token>` and receive `401 Authentication required` otherwise. Create tokens in **Settings > Security** (**Settings > Access and integrations** on `main`). POST requests return `405 Method Not Allowed`.
 
 ```yaml
 scrape_configs:

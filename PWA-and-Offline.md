@@ -64,6 +64,8 @@ Static assets use a cache-first strategy:
 
 This keeps the installed app responsive and avoids blank screens when the network is temporarily unavailable.
 
+> **Main branch (`latest`):** when the service worker installs, it also caches the scripts and styles the cached shell loads. The offline shell then works even if the browser has dropped them from its own cache since the first visit.
+
 ### Live data and API requests
 
 Live data is not generically cached by the service worker.

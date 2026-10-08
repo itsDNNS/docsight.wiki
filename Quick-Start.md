@@ -42,7 +42,7 @@ DOCSight monitors your connection around the clock. When something goes wrong, y
 | [Speedtest Tracker](Speedtest-Tracker-Setup) | Speed test history and charts | Connect your STT instance in Settings |
 | [Home Assistant](Home-Assistant) | MQTT sensors for automations | Enter MQTT broker in Settings |
 | [BQM Integration](Features-BQM) | External latency graphs | Enter BQM URL in Settings |
-| Admin Password | Protect the web UI | Set in Settings under Security |
+| Admin Password | Protect the web UI | Set in Settings under Security (Access and integrations on `main`) |
 
 ## Troubleshooting
 

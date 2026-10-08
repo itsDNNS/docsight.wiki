@@ -22,7 +22,11 @@ You can compare:
 
 Each period is analyzed with the same DOCSIS metrics used elsewhere in DOCSight, including downstream power, upstream power, SNR/MER, and error counters.
 
-> **Main branch (`latest`):** opening the view runs the default preset comparison right away, and choosing another preset runs it immediately; custom periods still use **Compare**. The start and end fields show and accept your browser's local time and are converted to UTC for the comparison.
+> **Main branch (`latest`):** a row of chips picks the comparison (a list on phones): **Yesterday vs Today**, **Last Week vs This Week**, **Peak vs Off-Peak Today** (18:00 to 22:00 against 02:00 to 06:00), **Around a case**, and **Custom**. Opening the view runs the default comparison right away, and choosing a chip runs it immediately. Below the chips, **Period A** and **Period B** show their dates and times; **Adjust times** switches to **Custom** with the date fields, which use **Compare**. The start and end fields show and accept your browser's local time and are converted to UTC for the comparison.
+>
+> **Around a case** appears when the [Incident Journal](Features-Incident-Journal) has cases with a start date. Pick the case from the list: Period A is the 7 days before the case, Period B the case window (up to now for an open case).
+>
+> The chosen comparison is part of the address, for example `#comparison?preset=last_this_week`, so a link reopens it. **Around a case** is not kept in the link.
 
 ## Output
 

@@ -14,14 +14,16 @@ app/
   glossary_i18n/                 # Translated glossary articles, one file per language
   modules/
     <module>/i18n/en.json        # Module strings (English source catalog)
-    reports/i18n/<lang>.json     # Only reports, modulation, and de_tkg_compensation
-    modulation/i18n/<lang>.json  # ship their own translated catalogs
-    de_tkg_compensation/i18n/<lang>.json
+    <module>/i18n/<lang>.json    # Translated module strings, one file per core language
 ```
 
 - **`app/i18n/en.json`** is the source of truth for core strings; every key must exist there first.
-- **Module strings** live in each module's `en.json` and fall back to English. Only `reports`, `modulation`, and `de_tkg_compensation` intentionally own translated catalogs; other built-in modules must keep `en.json` only.
+- **Module strings** live in each module's `en.json`, with optional `<lang>.json` files next to it. Missing module keys fall back to English.
 - **`template.json`** is not tracked in the repository. Generate it locally when you need an empty skeleton (see below).
+
+> **Main branch (`latest`):** every built-in module with strings ships a complete catalog for all 24 core languages: backup, BNetzA, BQM, Before/After Comparison, Connection Monitor, German TKG compensation, Evidence Journey, Incident Journal, Modulation, MQTT, Reports, Smokeping, Speedtest, and Weather. A contract test requires every key, placeholder, and protected term in each of them. In the `v2026-09-16.1` release, only `reports`, `modulation`, and `de_tkg_compensation` own translated catalogs and the other built-in modules keep `en.json` only.
+>
+> The Incident Journal also reads its icon keywords from these catalogs (`icon_keywords_*`), so translate them as comma-separated words people would actually write in that language.
 
 ## Adding a New Core Language
 
@@ -54,7 +56,7 @@ app/
    ```
 
    If keys are missing or extra compared to `en.json`, the script lists them.
-6. Run DOCSight, switch to your language in **Settings > General > Language**, and walk through the main views to check for truncation, missing strings, or formatting issues.
+6. Run DOCSight, switch to your language in **Settings > Appearance and language > Language** (**Settings > General** in the `v2026-09-16.1` release), and walk through the main views to check for truncation, missing strings, or formatting issues.
 7. Open a PR, for example titled `i18n: add Icelandic translation`, and mention whether you can keep the translation updated when new strings are added.
 
 We prefer new languages to be contributed by people who actually use DOCSight in that language, so the translation sounds natural and stays maintained.
@@ -75,7 +77,7 @@ When new keys are added to `en.json`, existing translations are missing those ke
 python scripts/i18n_check.py --validate
 ```
 
-When you change core UI strings in a pull request, update **all** existing core language files. When you change module strings, update the module's `en.json`; the three modules with translated catalogs also need their language files updated.
+When you change core UI strings in a pull request, update **all** existing core language files. When you change strings of a built-in module, update its `en.json` and all of its language files; `python scripts/i18n_check.py --validate` checks the module catalogs as well. Community modules can ship only `en.json` and fall back to English.
 
 ## Tips
 

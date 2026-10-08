@@ -19,7 +19,7 @@ Demo-seeded rows are filtered out for the main demo-populated monitoring tables 
 
 ## Manual Backup (Download)
 
-1. Go to **Settings** > **Backup**
+1. Go to **Settings** > **Backup** (**Settings** > **Data and storage** on `main`)
 2. Click **Download Backup**
 3. Save the `.tar.gz` file
 
@@ -31,7 +31,7 @@ DOCSight can automatically create backups on a schedule and store them in a dire
 
 ### Setup
 
-1. Go to **Settings** > **Backup**
+1. Go to **Settings** > **Backup** (**Settings** > **Data and storage** on `main`)
 2. Enable **Automatic Backups**
 3. Click **Browse** to select a backup directory (default: `/backup`)
 4. Choose an interval: **Daily** (every 24h) or **Weekly** (every 168h)
@@ -77,10 +77,11 @@ Backups are named `docsight_backup_YYYY-MM-DD_HHMMSS.tar.gz` and appear in the b
 
 ### During Setup (Fresh Instance)
 
-When you open DOCSight for the first time (or after removing the data volume), the setup wizard offers two options:
+When you open DOCSight for the first time (or after removing the data volume), the first-run page offers:
 
-1. **New Setup** -- start fresh with the configuration wizard
-2. **Restore from Backup** -- upload a `.tar.gz` backup file
+1. **Connect your modem** -- start fresh with the setup wizard
+2. The demo -- explore a populated local demo instead (see [Demo Mode](Features-Demo-Mode))
+3. **Restore from backup** -- upload a `.tar.gz` backup file
 
 Choosing restore:
 

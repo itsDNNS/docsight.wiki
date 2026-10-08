@@ -12,6 +12,8 @@ Open `http://localhost:8765`. No setup wizard, no credentials needed.
 
 On a fresh instance without `DEMO_MODE`, the first-run page also offers **View demo – without your own modem data**, which seeds the same demo on that instance.
 
+> **Main branch (`latest`):** this action is labeled **Explore the demo first** and is offered after **Connect your modem**.
+
 ## What Gets Generated
 
 Demo Mode seeds the database with comprehensive synthetic data on first start:

@@ -163,6 +163,7 @@ Each period includes:
 | GET | `/api/attachments/<id>` | Yes | Download an attachment |
 | DELETE | `/api/attachments/<id>` | Yes | Delete an attachment |
 | GET | `/api/journal/export?format=csv\|json\|markdown` | Yes | Export journal entries |
+| GET | `/api/journal/icon-keywords` | Yes | Keywords for automatic entry icons per category, in the UI language plus English and German (`main`) |
 
 ### Journal Import and Bulk Actions
 

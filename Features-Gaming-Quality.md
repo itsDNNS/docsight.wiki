@@ -39,7 +39,7 @@ The Gaming Quality Index is **enabled by default** (always on in Demo Mode). To 
 
 1. Go to **Settings > Extensions**
 2. Turn off **Gaming Quality Index**
-3. Save
+3. The switch saves at once; there is nothing else to save.
 
 Or via environment variable:
 

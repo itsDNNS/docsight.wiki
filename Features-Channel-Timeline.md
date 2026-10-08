@@ -55,7 +55,13 @@ For US channels, you get:
 
 > Upstream channels usually do not report error counters, so no error chart is shown.
 
-When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on the timeline and compare charts.
+When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on the timeline and compare charts. On `main`, it starts hidden.
+
+> **Main branch (`latest`):**
+> - Opening Timeline mode without a channel in the link selects the channel the [line status](Features-Dashboard#line-status) on Home points at, the worst one right now, instead of showing an empty prompt.
+> - The power chart places its points on a time axis, so a pause in polling shows as a gap. Click a point to open the [snapshot](Features-Signal-Trends#snapshot-of-a-point) taken closest to that time.
+> - On FRITZ!Box modems, corrected upstream OFDMA power shows a **+6 dB** hint; see [FRITZ!Box](Modem-FRITZ!Box#docsis-31-upstream-power-6-db-offset).
+> - On phones, press and hold a chart to read its values.
 
 ---
 

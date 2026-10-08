@@ -164,18 +164,50 @@ Further Smart Capture variables (packet loss trigger, trigger details, Speedtest
 
 ## Settings Sections
 
-The settings page is organized into sections:
+> **Main branch (`latest`):** Settings uses the same top bar as the rest of DOCSight and groups its cards by task. The `v2026-09-16.1` release still uses the sidebar layout described under [Tagged release layout](#tagged-release-layout-v2026-09-161).
 
-1. **Connection** -- Modem type, URL, credentials, ISP name
-2. **General** -- Poll interval, history retention, timezone, language, temperature unit, update check
-3. **Notifications** -- Webhook, Discord, Apprise sidecar, PWA Web Push, severity filtering, per-event toggles and cooldowns, health hysteresis
-4. **Smart Capture** -- Trigger events, guardrails, execution history ([details](Features-Smart-Capture))
-5. **Appearance** -- Dark mode, system font, and the theme gallery ([details](Themes))
-6. **Security** -- Admin password, session settings, API tokens
-7. **Extensions** -- Feature toggles (Gaming Quality Index, BNetzA, Segment Utilization) and module management
-8. **About** and **Support**
+| Section | Contains |
+|---|---|
+| **Connection** | Modem type, URL, and credentials; **Provider and plan** (ISP name, booked download and upload speed); **Polling** (poll interval, health hysteresis) |
+| **Measurement sources** | [Connection Monitor](Features-Connection-Monitor), [Speedtest Tracker](Features-Speedtest), [BQM](Features-BQM), [Smokeping](Features-Smokeping), [Weather](Features-Weather) |
+| **Notifications** | Webhook, Discord, Apprise sidecar, PWA Web Push, severity filter, per-event toggles and cooldowns, test notification |
+| **Evidence and reports** | [Smart Capture](Features-Smart-Capture), customer details for reports, [BNetzA](Features-BNetzA) file watcher |
+| **Data and storage** | History retention, snapshot time, Connection Monitor sample retention, [Backup & Restore](Backup-and-Restore) |
+| **Appearance and language** | Theme gallery, dark mode, system font ([details](Themes)); language, time zone, temperature unit |
+| **Access and integrations** | Admin password, API tokens, MQTT for [Home Assistant](Home-Assistant) |
+| **Extensions** | Feature toggles (Gaming Quality Index, BNetzA, Segment Utilization), module switches, community modules ([details](Modules)) |
+| **About DOCSight** | Version, maintainer notices, privacy model, release update checks, support |
 
-Integration tabs (Backup & Restore, BNetzA File Watcher, Connection Monitor, MQTT Broker, Speedtest Tracker, BQM Graphs, Smokeping, Weather, and other modules with settings) appear below the main sections. Guided setup dialogs for Speedtest, BQM, and Smokeping link to the matching module panels and use the Settings validation path instead of claiming success inside the setup dialog.
+A built-in module that is turned off keeps its card in its section with a link to **Extensions**. Community modules with settings get their own entries under **Modules** in the section index.
+
+**Finding a setting:** the search field above the sections finds cards, fields, and switches by their label and opens the section at the match. Each card links to its guide in this Wiki with **Learn more**, and the modem and automatic backup cards show a status line, for example *Last reading 3 min ago · next in about 12 min* or the time of the last backup. Sections can be linked directly, for example `/settings#sources`. Below 768 px, the section index is a list and each section opens as its own page with a back button.
+
+**Saving:** most changes are collected and saved together. A bar at the bottom shows how many changes are pending and in which sections, with **Save** and **Discard**. A note under each section title says how that section saves. These controls apply immediately instead:
+
+- choosing a theme, the **Dark Mode** switch, and **Use system font**;
+- every switch in **Extensions** (features and modules).
+
+An instant change saves only itself, so pending edits elsewhere stay in the bar. Leaving the page or choosing a theme with unsaved changes asks first.
+
+Guided setup dialogs for Speedtest, BQM, and Smokeping link to the matching settings cards and use the Settings validation path instead of claiming success inside the setup dialog.
+
+### Tagged release layout (v2026-09-16.1)
+
+The `v2026-09-16.1` release organizes Settings in a sidebar:
+
+| Release section | On `main` |
+|---|---|
+| **Connection** (modem, ISP name) | **Connection** |
+| **General** (poll interval, history retention, time zone, language, temperature unit, update check) | **Connection**, **Data and storage**, **Appearance and language**, **About DOCSight** |
+| **Notifications** (including health hysteresis) | **Notifications**; health hysteresis moved to **Connection** |
+| **Smart Capture** | **Evidence and reports** |
+| **Appearance** | **Appearance and language** |
+| **Security** | **Access and integrations** |
+| **Extensions** | **Extensions** |
+| **About** and **Support** | **About DOCSight** |
+| Module panels below the main sections (Backup & Restore, BNetzA File Watcher, Connection Monitor, MQTT Broker, Speedtest Tracker with booked speeds, BQM, Smokeping, Weather, community modules) | The topic sections above; booked speeds moved to **Connection** |
+
+In the release, most switches and the notification cooldowns save as soon as they change; on `main`, only the controls listed under **Saving** do.
 
 ## Security
 

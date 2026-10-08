@@ -2,7 +2,7 @@
 
 The Connection Monitor is a DOCSight-native always-on latency monitor. It continuously probes configured targets and tracks latency, packet loss, and outages -- replacing the need for a separate PingPlotter or Smokeping setup.
 
-> **Availability:** All modem types and Generic Router mode. Enable in Settings > Connection Monitor.
+> **Availability:** All modem types and Generic Router mode. Enable in **Settings > Connection Monitor** (**Settings > Measurement sources** on `main`).
 
 ## Why This Matters
 
@@ -51,7 +51,7 @@ A PingPlotter-style chart showing latency for all targets on a single timeline w
 
 Timeout markers (red dots) highlight failed probes.
 
-> **Main branch (`latest`):** the chart uses a time axis. A pause in the monitoring shows as a hatched **No data** band instead of a line across it, and packet loss and spike markers sit at their sample times. While zoomed, the axis labels the range in view.
+> **Main branch (`latest`):** the chart uses a time axis. A pause in the monitoring shows as a hatched **No data** band instead of a line across it, and packet loss and spike markers sit at their sample times. While zoomed, the axis labels the range in view. On phones, press and hold the chart to read values.
 
 > **Main branch (`latest`):** the latency axis follows typical latency, the 99th percentile of the plotted lines, so a few spikes no longer flatten normal latencies to the bottom of the chart. Values above the axis are marked at the top edge. **Show spikes** scales the axis to the highest value instead; the choice is remembered per browser. The helper series for the min/max band no longer appear in the legend.
 
@@ -95,7 +95,7 @@ For aggregated time ranges, the latency chart renders a shaded min/max band behi
 
 ### Enable
 
-Go to **Settings** > **Connection Monitor** and toggle **Enable Connection Monitor**.
+Go to **Settings** > **Connection Monitor** (**Settings** > **Measurement sources** on `main`) and toggle **Enable Connection Monitor**. On `main`, then click **Save** in the bar at the bottom; in the `v2026-09-16.1` release, the switch saves at once. The settings below are saved with **Save** as well; targets are added and removed directly.
 
 ### Settings
 
@@ -107,6 +107,8 @@ Go to **Settings** > **Connection Monitor** and toggle **Enable Connection Monit
 | **Keep samples** | 0 (keep all) | Delete samples older than this many days |
 | **Outage threshold** | 5 | Consecutive timeouts before an outage event is triggered |
 | **Loss warning** | 2.0% | Packet loss percentage that triggers a warning event |
+
+On `main`, the sample retention setting is in **Settings > Data and storage**, next to the other retention settings.
 
 > **Main branch (`latest`):** the configured probe interval is applied to every target, and unreadable values fall back to 5000 ms. In the `v2026-09-16.1` release, the setting is saved but targets keep probing every 5 seconds. Integer settings such as the probe interval must be whole numbers; Settings rejects values such as `1500.5`.
 

@@ -26,7 +26,7 @@ Select **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, or **9
 
 ## Chart
 
-> **Main branch (`latest`):** each source has its own lane with its own scale below the main signal band. In the `v2026-09-16.1` release, speed tests, errors, segment load, and events are overlaid on the main chart's axes, and only reachability has its own lane.
+> **Main branch (`latest`):** each source has its own lane with its own scale below the main signal band. In the `v2026-09-16.1` release, speed tests, errors, segment load, and events are overlaid on the main chart's axes, and only reachability has its own lane. On phones (`main`), press and hold the chart to read values; a quick sideways swipe moves the window (see [Time ranges](#time-ranges)).
 
 ![Correlation view in the former layout](https://raw.githubusercontent.com/itsDNNS/docsight/main/docs/screenshots/correlation.png)
 

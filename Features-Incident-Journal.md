@@ -34,7 +34,7 @@ A built-in log to document ISP issues over time. Replaces spreadsheet-based trac
 
 ## Icon Auto-Detection
 
-DOCSight automatically assigns theme icons based on keywords in the entry title:
+DOCSight automatically assigns theme icons based on keywords in the entry title. The examples below are the German keywords the `v2026-09-16.1` release recognizes:
 
 | Icon | Category | Example Keywords |
 |---|---|---|
@@ -50,6 +50,8 @@ DOCSight automatically assigns theme icons based on keywords in the entry title:
 | Router | Hardware | Router, Modem, Fritz!Box, Geraetetausch |
 | Speech | Documentation | Protokoll, Nachweis, Beweis, Screenshot |
 | Scale | Legal | Anwalt, Klage, Gericht, Mahnung, Frist |
+
+> **Main branch (`latest`):** keywords come from the journal's translations and match in the UI language plus English and German, because entries are often written or imported in another language. English examples: *phone, hotline* (phone calls), *technician, repair* (technician visits), *outage, no internet* (outages), *email, letter* (written communication), *complaint* (complaints), *contract, cancellation* (contract matters), *speed test, bandwidth* (measurements), *regulator, ombudsman* (authorities), *invoice, refund* (billing), *router, modem* (hardware), *screenshot, evidence* (documentation), *lawyer, deadline* (legal). `GET /api/journal/icon-keywords` returns the active keyword lists.
 
 You can override the auto-detected icon by clicking any icon in the picker. Select **auto** to revert to automatic detection.
 
@@ -97,6 +99,12 @@ The search bar filters entries by date, title, and description. Results are high
 ## Month/Year Grouping
 
 When sorted by date (default), entries are grouped under sticky month/year headers (e.g., "February 2026", "January 2026"). The headers stay visible while scrolling through a month's entries.
+
+## Deleting an Entry
+
+> **Main branch (`latest`)**
+
+**Delete** in the entry dialog removes the entry from the list at once and shows a toast with **Undo** for 6 seconds (hovering or focusing it pauses the time). The entry is deleted when the toast runs out or when you leave the page; **Undo** brings it back. In the `v2026-09-16.1` release, a confirmation dialog asks first and the deletion is immediate.
 
 ## Batch Delete
 

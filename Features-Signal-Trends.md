@@ -8,7 +8,7 @@ Interactive charts showing your connection quality over time. Each chart include
 
 ## Time Ranges
 
-Choose **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, or **90d**. Every range shows the stored polls in that window (every 15 minutes by default). When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on.
+Choose **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, or **90d**. Every range shows the stored polls in that window (every 15 minutes by default). When [Weather](Features-Weather) data is available, a temperature overlay can be toggled on (on `main`, it starts hidden).
 
 If the selected range has no data, the view explains why and offers the longest range, a modem connection check, or a retry when loading failed.
 

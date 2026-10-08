@@ -14,7 +14,8 @@ Small bugfixes and typo corrections are fine without an issue.
 - Keep changes focused and minimal.
 - Follow the pipeline architecture; new functionality integrates into the existing data flow.
 - Add tests for new functionality.
-- When changing core UI strings, update all 24 core language files in `app/i18n/` and run `python scripts/i18n_check.py --validate`. Module strings live in the module's `en.json` and fall back to English. See [Translating](Translating).
+- When changing core UI strings, update all 24 core language files in `app/i18n/` and run `python scripts/i18n_check.py --validate`. On `main`, every built-in module with strings also ships all 24 languages, so a changed module string needs its `en.json` and every language file of that module; community modules can rely on the English fallback. See [Translating](Translating).
+- Templates keep styling in the stylesheets and behavior in the scripts (`main`): no inline `on…=` handlers (use the delegated `data-action` attributes documented in `app/static/js/actions.js`), no inline styles except CSS custom properties, and only theme tokens that are defined. Buttons, form fields, toggles, cards, badges, segmented controls, data tables, dialogs, toasts, and the save bar are defined once in `app/static/css/components.css`. Tests enforce these rules.
 - Run the Python and JavaScript test suites before submitting a PR.
 - AI-generated bulk PRs without prior discussion will not be merged.
 

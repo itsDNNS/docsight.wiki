@@ -17,7 +17,9 @@ A task-based top bar replaces the former sidebar. On screens narrower than 1024 
 | **Connection** | [Speedtest](Features-Speedtest), [Connection Monitor](Features-Connection-Monitor), [Gaming Quality](Features-Gaming-Quality), [BQM](Features-BQM), [Smokeping](Features-Smokeping). Unconfigured integrations show a setup entry instead. |
 | **Events** | [Event Log](Features-Event-Log), with a badge for unacknowledged warning and critical events of the last 24 hours |
 | **Cases** | [Incident Journal](Features-Incident-Journal), [Evidence Journey](Features-Evidence-Journey), [Before/After Comparison](Features-Before-After-Comparison), [BNetzA](Features-BNetzA), community module views, the incident report, and [AI Export](Features-LLM-Export) |
-| **More** (menu icon) | [Glossary](Features-Glossary), Settings, Support, bug report, the dark mode toggle, the version and update hint, and logout |
+| **More** (menu icon) | [Glossary](Features-Glossary), Support, bug report, the dark mode toggle, the version and update hint, and logout |
+
+Next to the entries, the top bar has **Search** (see [Search, shortcuts, and links](#search-shortcuts-and-links)), the **Notices** bell, and a gear icon for [Settings](Configuration#settings-sections), which uses the same top bar. On Home, it also shows the poll countdown and the refresh button.
 
 Entries appear only when the matching module or integration is available. Correlation appears once Speedtest Tracker, BQM, or the Connection Monitor is set up. Segment Utilization appears for FRITZ!Box modems with the feature enabled.
 
@@ -29,14 +31,21 @@ The navigation is keyboard accessible: arrow keys move within an open group, `Ho
 
 From top to bottom, Home shows:
 
-1. **Notices:** urgent warnings first. Informational notices, such as the Desktop Preview hint, follow the line status and key figures.
+1. **Notice line:** one slim line for the most important unread notice, with **Open notices**. An urgent warning sits above everything; other notices, such as the Desktop Preview hint, follow the key figures when the line status is shown.
 2. **Context row:** demo badge, ISP name, modem model, hardware and software version, uptime, reboot reason, DOCSIS status, channel count, a **DOCSIS basics** glossary hint, booked speed, WAN addresses when the modem reports them, the [Gaming Quality](Features-Gaming-Quality) grade, the poll countdown, and the refresh button.
 3. **Line status** (see below).
 4. **Key figures.**
-5. **24 h signal trend** for downstream power, upstream power, and SNR.
-6. **Findings & recommendation** next to **Recent events**.
-7. **Source row** for other measurement sources.
-8. Cards contributed by modules.
+5. **Setup checklist** until the optional sources are set up (see below).
+6. **24 h signal trend** for downstream power, upstream power, and SNR.
+7. **Findings & recommendation** next to **Recent events**.
+8. **Source row** for other measurement sources.
+9. Cards contributed by modules.
+
+### Notices and setup checklist
+
+The **Notices** bell in the top bar opens the notice center. It lists every notice bundled with your DOCSight version, unread ones first, and its badge counts the unread ones. **Mark as read** (the check mark) or **Mark all read** clears them; read notices stay listed. Notices are local: DOCSight does not fetch them from a server, and read state is stored in your configuration.
+
+After setup, Home shows **Get more out of DOCSight** with up to four items: speed tests, the [Connection Monitor](Features-Connection-Monitor), [notifications](Notifications), and an automatic [backup](Backup-and-Restore#scheduled-automatic-backups). Each item reflects the saved settings and links to its settings section with **Set up**; items for modules that are turned off are left out. The checklist disappears once every item is done or when you hide it with the close button, and it never shows in Demo Mode.
 
 ### Line status
 
@@ -45,8 +54,8 @@ The line status puts every current channel on one strip per direction:
 - **Headline:** the overall health word (Good, Tolerated, Marginal, Critical) with a four-step scale, and **X / Y channels within target**.
 - **Strips:** one segment per downstream or upstream channel, colored by its own rating. OFDM and OFDMA channels come first, then SC-QAM channels in channel order. The legend below each strip counts channels per state and per channel family (SC-QAM, OFDM, OFDMA).
 - **No OFDMA placeholder:** when the upstream has no DOCSIS 3.1/4.0 OFDMA channel, a dashed, empty placeholder segment and the note *may depend on your plan or equipment* show that the line runs on SC-QAM only.
-- **Callout:** for each direction, the worst deviating channel is explained at its segment: direction, channel number, family, and either the measured value or the modulation. For power and SNR/MER deviations, a ruler shows the good and tolerated target bands, the measured value, the distance to the target (for example *2.3 dB below target*), and the target range. The bands come from the same threshold profile the analyzer used to rate the channel. Further deviating channels are listed as **+N more**.
-- **Actions:** **View DS/US channel N** opens the worst channel in the [Channels](Features-Channel-Timeline) timeline; **All channels** opens the Channels status matrix. With no deviation, the line says *No deviation · all channels within target* and offers Signal Trends instead.
+- **Callout:** for each direction, the worst deviating channel is explained at its segment: direction, channel number, family, and modulation (segment labels name the modulation as well). A rating caused by the modulation itself says *Modulation below target* with the lowest modulation rated good, for example *Target ≥ 1024QAM*. For power and SNR/MER deviations, a ruler shows the good and tolerated target bands, the measured value, the distance to the target (for example *2.3 dB below target*), and the target range. The bands come from the same threshold profile the analyzer used to rate the channel. Further deviating channels are listed as **+N more**.
+- **Actions:** **View DS/US channel N** opens the worst channel in the [Channels](Features-Channel-Timeline) timeline; **All channels** opens the Channels status matrix. The Channels timeline also opens with this channel when you switch to it without picking one. With no deviation, the line says *No deviation · all channels within target* and offers Signal Trends instead.
 
 Select any segment to open that channel's **last 24 hours** as a status track directly below the strip. The arrow buttons in the detail step to the neighboring channel; `Escape` or the close button dismisses it. On the strip itself, the arrow keys, `Home`, and `End` move between segments. A status row in the detail opens the channel's charts.
 
@@ -81,6 +90,39 @@ Speed figures compare the latest result with your booked speed (from modem conne
 - Green: ≥ 80% of booked speed
 - Yellow: 50–80% of booked speed
 - Red: < 50% of booked speed
+
+## Search, shortcuts, and links
+
+> **Main branch (`latest`)**
+
+**Search** in the top bar, or `Ctrl`+`K` (`⌘`+`K` on a Mac), opens one search for views and actions from the navigation, current channels, [Settings](Configuration#settings-sections) sections, and [Glossary](Features-Glossary) terms. Arrow keys move through the results and `Enter` opens one. It works on Home and in Settings.
+
+Keyboard shortcuts work whenever no text field has the focus:
+
+| Keys | Opens |
+|---|---|
+| `Ctrl`+`K` / `⌘`+`K` | Search |
+| `g` then `o` | Home (Overview) |
+| `g` then `s` | The first entry under **Signal** |
+| `g` then `c` | The first entry under **Connection** |
+| `g` then `e` | Event Log |
+| `g` then `v` | The first entry under **Cases** |
+| `?` | The list of shortcuts |
+
+Views keep their range and filters in the address, so a reload, a bookmark, or a shared link reopens the same view. Examples:
+
+| Link | Opens |
+|---|---|
+| `#trends?range=7d` | [Signal Trends](Features-Signal-Trends#time-ranges) for 7 days; `&end=…` for a past window |
+| `#correlation?range=1d` | [Correlation Analysis](Features-Correlation-Analysis) with the same range and window end |
+| `#connection-monitor?range=1d` | [Connection Monitor](Features-Connection-Monitor) with that range tab |
+| `#events?severity=warning&device=1&operational=shown` | [Event Log](Features-Event-Log) with these filters |
+| `#comparison?preset=last_this_week` | [Before/After Comparison](Features-Before-After-Comparison) with that comparison |
+| `#speedtest?range=30` | [Speedtest](Features-Speedtest) history for 30 days |
+| `#modulation?dir=ds&days=30` | [Modulation Performance](Features-Modulation-Performance) for downstream, 30 days |
+| `#segment-utilization?range=7d` | [Segment Utilization](Features-Segment-Utilization) for 7 days |
+| `#smokeping?range=7d` | [Smokeping](Features-Smokeping) graphs for that range |
+| `#glossary?term=snr_mer` | A [Glossary](Features-Glossary) article |
 
 ## Generic Router mode
 

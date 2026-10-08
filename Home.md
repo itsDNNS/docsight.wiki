@@ -21,12 +21,12 @@ DOCSight monitors your DOCSIS cable connection around the clock, detects problem
 
 > **About this Wiki:** pages describe the `main` branch. Behavior that is not yet in the newest tagged release (`v2026-09-16.1`, the `stable` image) is marked **Main branch (`latest`)**, and the [Roadmap](Roadmap#unreleased-on-main) lists all unreleased changes.
 
-After setup: [Configuration](Configuration) for fine-tuning, integrations, and admin password.
+After setup: [Configuration](Configuration) for fine-tuning, integrations, and admin password, including the [settings sections](Configuration#settings-sections) on `main`.
 
 ## Features
 
 ### Monitoring
-- **[Dashboard (Home)](Features-Dashboard)** -- Line status with one segment per channel, key figures, findings, recent events, and sources; task-based navigation with a mobile bottom bar (`main`)
+- **[Dashboard (Home)](Features-Dashboard)** -- Line status with one segment per channel, key figures, findings, recent events, and sources; task-based navigation with a mobile bottom bar, search with keyboard shortcuts, and a notice center (`main`)
 - **[Connection Monitor](Features-Connection-Monitor)** -- Always-on per-target latency, packet loss, outage tracking, traceroute burst capture, raw ping logs, sample aggregation, and pinned days
 - **[Signal Trends](Features-Signal-Trends)** -- Historical charts with DOCSIS reference zones
 - **[Before/After Comparison](Features-Before-After-Comparison)** -- Side-by-side period comparison with presets, deltas, and health distribution
@@ -36,7 +36,7 @@ After setup: [Configuration](Configuration) for fine-tuning, integrations, and a
 - **[Gaming Quality Index](Features-Gaming-Quality)** -- A-F grade from the weakest of latency, jitter, and packet loss in the latest Speedtest result
 - **[Modulation Performance](Features-Modulation-Performance)** -- Per-protocol-group health index with intraday channel drill-down
 - **[Cable Segment Utilization](Features-Segment-Utilization)** -- FRITZ!Box cable segment load monitoring with correlation integration
-- **[In-App Glossary](Features-Glossary)** -- Search and read cable and DOCSIS terms inside DOCSight
+- **[In-App Glossary](Features-Glossary)** -- Search and read cable and DOCSIS terms inside DOCSight, in a help panel over the current view on `main`
 
 ### Documentation & Evidence
 - **[Incident Journal](Features-Incident-Journal)** -- Track ISP issues with attachments and Excel/CSV import

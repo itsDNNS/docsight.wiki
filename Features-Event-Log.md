@@ -66,6 +66,8 @@ Open the Event Log from **Events** in the navigation.
 > - **Add to case:** with the Incident Journal enabled, selected events can be added to a case with **Add to case…**: an existing case grows its window to cover the events' days, or a new case starts with exactly those days. Acknowledged events can be selected for this too.
 > - **Journal notes:** journal entries appear in the timeline at the start of their day, with the case they belong to. Clicking one opens the entry.
 > - **Long messages:** a message that does not fit its row shows a chevron and opens in place, for example a firmware update with both versions, the prior uptime and the reason. All rows of all days share the same columns.
+> - **Language:** event messages are shown in the UI language here, in Correlation Analysis, and in the case timeline of the journal.
+> - **Links:** the filters are part of the address, for example `#events?severity=warning&device=1&operational=shown`, so a bookmark or shared link opens the log with the same filters.
 
 ### Navigation badge
 
@@ -83,7 +85,7 @@ If your connection hovers near a threshold boundary (e.g., SNR fluctuating aroun
 
 **How it works:** When enabled, a health state change only triggers after N consecutive polls confirm the new state. If the value bounces back before reaching the threshold count, no event is emitted. This applies to both degradations and recoveries.
 
-**Configuration:** Settings > Notifications > Health Hysteresis, or via `HEALTH_HYSTERESIS` env var. Set to the number of consecutive polls required (recommended: 3). Default is 0 (instant, no hysteresis).
+**Configuration:** **Settings > Connection > Polling > Health Hysteresis** on `main` (**Settings > Notifications** in the `v2026-09-16.1` release), or via `HEALTH_HYSTERESIS` env var. Set to the number of consecutive polls required (recommended: 3). Default is 0 (instant, no hysteresis).
 
 **Example with hysteresis=3 at 15-minute polling:**
 

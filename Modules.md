@@ -56,18 +56,18 @@ Go to **Settings > Extensions** to see installed modules and their status.
 
 ### Enabling / Disabling
 
-Each module card has an enable/disable toggle. Toggles are saved together with the rest of the Settings form. Changes to non-theme modules require a container restart to take effect — a banner will remind you.
+Each module card has an enable/disable toggle. In the `v2026-09-16.1` release, a toggle saves together with the rest of the Settings form; on `main`, it saves at once and only itself, so other unsaved edits stay pending. Changes to non-theme modules require a container restart to take effect; a banner will remind you.
 
 **Disabling a module:**
-- Removes its navigation entry, API endpoints, and settings panel
+- Removes its navigation entry, API endpoints, and settings panel (on `main`, a built-in module's settings card stays in place with a link to **Extensions**)
 - Does **not** delete any stored data (safe to re-enable later)
 - Core features are unaffected
 
 ### Module Settings
 
-Modules that have configuration options appear under **Settings > Extensions** in the sidebar. Click the module name to open its settings panel.
+Modules that have configuration options get a settings panel. In the `v2026-09-16.1` release, these panels are listed under **Modules** in the Settings sidebar. On `main`, the built-in modules' panels sit in the matching topic section (for example the Connection Monitor under **Measurement sources** and MQTT under **Access and integrations**), and community modules get their own entries under **Modules** in the section index. See [Settings Sections](Configuration#settings-sections).
 
-Not all modules have settings — for example, Journal and Reports work out of the box without any configuration.
+Not all modules have settings. For example, the Incident Journal, Evidence Journey, and Before/After Comparison work out of the box without any configuration.
 
 ## Installing Community Modules
 
@@ -199,8 +199,8 @@ The `manifest.json` declares everything:
 | `routes` | Flask Blueprint with API endpoints and pages |
 | `collector` | Scheduled data collection (runs in polling loop) |
 | `publisher` | Data export to external services (e.g., MQTT) |
-| `settings` | Configuration panel in Settings > Extensions |
-| `i18n` | Translation files (EN/DE/FR/ES) |
+| `settings` | Configuration panel in Settings (see [Module Settings](#module-settings)) |
+| `i18n` | Translation files: `en.json` plus optional `<lang>.json` per language, with English as the fallback |
 | `static` | CSS and JavaScript (auto-loaded if named `style.css` / `main.js`) |
 | `tab` | Dashboard tab |
 | `card` | Dashboard card widget |

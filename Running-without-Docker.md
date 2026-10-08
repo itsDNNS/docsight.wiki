@@ -82,7 +82,7 @@ python3 -m app.main
 
 Then open `http://localhost:8765` in your browser and follow the setup wizard.
 
-> **Port:** DOCSight listens on port `8765` by default. You can change this in the setup wizard (Settings → Web Port).
+> **Port:** DOCSight listens on port `8765` by default. To use another port, set the `WEB_PORT` environment variable (or `web_port` in `config.json`) and restart DOCSight; the setup wizard and Settings have no port field.
 
 ---
 

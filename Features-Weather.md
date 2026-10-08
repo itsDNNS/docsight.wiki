@@ -2,7 +2,7 @@
 
 The Weather module overlays outdoor temperature data onto DOCSight's analysis views, helping you spot correlations between weather conditions and connection quality. Temperature extremes can affect coaxial cable signal levels, and this module makes it easy to check whether a signal change lines up with a heat wave or cold snap.
 
-> **Availability:** All modem types and Generic Router mode. Enable in Settings > Weather.
+> **Availability:** All modem types and Generic Router mode. Enable in **Settings > Weather** (**Settings > Measurement sources** on `main`).
 
 ## Data Source
 
@@ -21,6 +21,7 @@ On first enable, DOCSight automatically backfills 90 days of historical temperat
 
 - **Hourly temperature readings** stored locally in DOCSight's database
 - **Correlation Analysis** can include temperature as an overlay alongside signal quality, speedtest results, and events
+- **Signal Trends** and the **Channels** timeline and compare charts offer a temperature button that adds the outdoor temperature to the chart. On `main`, the overlay starts hidden and appears once you press the button; in the `v2026-09-16.1` release it is shown by default.
 - **Current temperature** available via API for dashboards or automation
 
 ## Configuration

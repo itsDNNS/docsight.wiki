@@ -387,6 +387,8 @@ When you open DOCSight for the first time, the first-run page offers three paths
 - **Connect your modem** opens the three-step setup wizard described below.
 - **Restore from backup** uploads a DOCSight `.tar.gz` backup. See [Backup & Restore](Backup-and-Restore).
 
+> **Main branch (`latest`):** **Connect your modem** is the main action, and the demo is offered as **Explore the demo first** next to **Restore from backup**. Setup and login show the DOCSight top bar and the active theme; on the setup page, the bar holds the language selector and a light/dark switch.
+
 ### Step 1 of the wizard: Modem connection
 
 > **Main branch (`latest`):** the wizard first asks **What kind of internet connection do you have?** Choose **Cable (DOCSIS)** to pick a modem model from a searchable list grouped by manufacturer, with typical providers or regions as hints. Choose **Fiber, DSL, satellite or mobile** to use Generic Router mode without a modem model. The newest tagged release, `v2026-09-16.1` (`stable`), still shows a single modem type dropdown that includes **Generic Router (No DOCSIS)**.

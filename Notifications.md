@@ -77,7 +77,8 @@ volumes:
    - **Config key:** the Apprise persistent configuration key, if you created one
    - **API token:** optional Bearer token if your Apprise API deployment requires one
    - **Tags:** optional comma-separated Apprise tags for route selection
-5. Use the DOCSight test notification button to verify delivery.
+5. Click **Save**. The test notification uses the saved settings, not unsaved edits in the form.
+6. Use the DOCSight test notification button to verify delivery.
 
 If you publish the Apprise API port beyond a trusted host, bind it to localhost behind a reverse proxy or protect it with an API token.
 

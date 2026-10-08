@@ -14,7 +14,7 @@ You need a running [Speedtest Tracker](https://github.com/alexjustesen/speedtest
 ## Connecting to DOCSight
 
 1. Open DOCSight Settings (`/settings`)
-2. Expand the **Speedtest Tracker** section
+2. Expand the **Speedtest Tracker** section (under **Measurement sources** on `main`)
 3. Enter:
    - **URL**: Your Speedtest Tracker URL (for example `http://192.168.1.10:8999` or `https://192.168.1.10:8443`)
    - **API Token**: The token you copied

@@ -49,6 +49,8 @@ The capacity cards show current, minimum, average, and maximum calculated Layer-
 
 These estimates are not speedtest throughput or tariff speed. DOCSight does not compare them with booked or modem-reported connection speeds to judge whether a tariff is met.
 
+> **Main branch (`latest`):** these caveats and the capacity explanation appear as one note above the capacity cards instead of separate warning chips and a disclaimer below them.
+
 ## Two Views
 
 ### Multi-Day Overview (7d / 30d)
@@ -69,7 +71,7 @@ Shows every channel in the selected protocol group with:
 - **Timeline chart**: Stepped-line chart showing modulation level over the day
 - **Summary text**: e.g., "4.5h (30%) at 16QAM between 14:00--18:30"
 
-Channels without degradation show "No degradation observed." Degraded channels are highlighted with a red border.
+Channels without degradation show "No degradation observed." Degraded channels are highlighted in red.
 
 Use the back button or switch to 7d/30d to return to the overview.
 
@@ -81,6 +83,8 @@ Use the back button or switch to 7d/30d to return to the overview.
 | Range | Today / 7 Days / 30 Days | 7 Days |
 
 Selecting "Today" switches directly to the intraday view for the current day.
+
+> **Main branch (`latest`):** direction and range are kept in the address, for example `#modulation?dir=ds&days=30`, and on phones you press and hold a chart to read its values.
 
 ## Disclaimer
 

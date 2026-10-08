@@ -17,7 +17,7 @@ Use a **CSV Yesterday** share URL for daily collection. This gives DOCSight pars
 1. Create a free BQM account at [thinkbroadband.com](https://www.thinkbroadband.com/broadband/monitoring/quality).
 2. Open your BQM share options.
 3. Copy the **CSV Yesterday** share URL.
-4. In DOCSight Settings, expand **ThinkBroadband BQM**.
+4. In DOCSight Settings, expand **ThinkBroadband BQM** (under **Measurement sources** on `main`).
 5. Paste the CSV Yesterday URL into **Share URL**.
 6. Set the daily collection time.
 7. Save.

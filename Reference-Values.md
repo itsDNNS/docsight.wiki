@@ -48,7 +48,7 @@ Since v2026-02-28.6, thresholds are managed through the **module system**. The b
 2. Mount it into DOCSight: `-v ./your-profile:/data/modules/your-profile` (or set `MODULES_DIR` for another module path)
 3. Restart and select it in Settings > Extensions — the previous profile is deactivated
 
-Only one threshold profile can be active at a time. The active profile shows an "Active Profile" badge in Settings > Modules.
+Only one threshold profile can be active at a time. In **Settings > Extensions**, threshold profiles are radio buttons, and the selected one is the active profile.
 
 **Contributing regional profiles:** If your ISP uses different thresholds (e.g., Vodafone NRW/BW, Comcast, Virgin Media), consider contributing a profile to the [Community Module Registry](https://github.com/itsDNNS/docsight-modules). See [#121](https://github.com/itsDNNS/docsight/issues/121) for ongoing discussion about regional values.
 

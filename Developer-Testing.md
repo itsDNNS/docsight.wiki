@@ -7,12 +7,19 @@ This page collects test guidance for contributors: the main test suites, reprodu
 | Suite | Command | Notes |
 |---|---|---|
 | Python | `python -m pytest tests/ -n auto --ignore=tests/e2e -m "not wiki"` | Analyzer, drivers, collectors, storage, web, config, MQTT, i18n, PDF generation. `-n auto` uses `pytest-xdist`; drop it to debug serially. |
-| JavaScript | `npm ci && npm test` | Node 22's built-in test runner for pure browser modules such as `correlation-data.js`, `event-log-data.js`, and `empty-state.js`. |
-| Browser (E2E) | `TZ=UTC python -m pytest -q tests/e2e --tb=short` | Needs `pytest-playwright==0.7.2 playwright==1.58.0` and `python -m playwright install chromium`. CI splits the full run into five shards. |
+| JavaScript | `npm ci && npm test` | Node 22's built-in test runner for pure browser modules such as `correlation-data.js`, `event-log-data.js`, and `empty-state.js`, plus render and contract checks for scripts such as `events.js`, the settings form, and the module views. |
+| Browser (E2E) | `TZ=UTC python -m pytest -q tests/e2e --tb=short` | Needs `pytest-playwright==0.7.2 playwright==1.58.0` and `python -m playwright install chromium`. CI splits the full run into six shards (five in the `v2026-09-16.1` release). |
 | Mobile quality gate | `TZ=UTC python -m pytest -q tests/e2e/test_mobile_quality_gate.py --tb=short` | Runs in CI when browser-facing files change. |
 | Wiki documentation checks | see [below](#documentation-checks-against-the-wiki) | Needs a checkout of this Wiki. |
 
 CI routes each job by the paths a change touches, and a summary job fails closed when a routed job did not succeed.
+
+> **Main branch (`latest`):**
+> - **E2E shards:** `tests/e2e/shards.json` assigns every E2E file to exactly one shard; `python scripts/e2e_shards.py validate` fails when a new test file is missing from it. CI validates only the latest attempt of each shard and checks the summed CPU time against a per-test budget from a measured baseline, normalized for the runner's speed.
+> - **Browser installs:** CI restores Chromium and its system packages from the Actions cache and installs them with `scripts/install_playwright_chromium.sh`, which only asks an Ubuntu mirror when the cache is cold. Every test job has a time limit.
+> - **Workflow lint:** workflow files are checked with actionlint.
+> - **Visual review:** for pull requests that touch the interface, `scripts/visual_review.py` renders every navigation view and settings section of the base branch and the pull request from the same demo data, in dark and light mode at desktop and phone size, and reports pixel and style differences in the job summary with screenshots as an artifact. It is informational and never fails the job.
+> - **Template rules:** `tests/test_dashboard_templates_inline.py` rejects inline event handlers and inline styles other than custom properties in every template, and `tests/test_css_ownership.py` keeps shared components in `app/static/css/components.css` and flags undefined theme tokens.
 
 ---
 

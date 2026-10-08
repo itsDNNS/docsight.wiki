@@ -72,7 +72,7 @@ DOCSight can watch a directory for exported measurement files and import them au
 
 ### Setup
 
-1. Go to **Settings > BNetzA File Watcher**
+1. Go to **Settings > BNetzA File Watcher** (**Settings > Evidence and reports** on `main`)
 2. Enable **File Watcher**
 3. Set the **Watch Directory** (default: `/data/bnetz`)
 4. Save

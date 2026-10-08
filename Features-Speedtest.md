@@ -28,9 +28,13 @@ A sortable table showing all results with download/upload speed, ping, jitter, p
 
 Missing measurements are stored and shown as empty instead of zero. Use the date range filter above the table to narrow down to a specific period.
 
+> **Main branch (`latest`):** a result is highlighted when it is below 80% of your booked speed; without a booked speed, below 80% of the median of the shown results. The range is kept in the address, for example `#speedtest?range=30`.
+
 ### Speed Chart
 
 A line chart showing download and upload speed over time. Useful for spotting patterns like evening slowdowns (congestion) or sustained degradation.
+
+> **Main branch (`latest`):** a dashed line marks your booked download speed, labeled *Booked DL (… Mbps)*. Without a booked speed, it marks 80% of the median download, as in the `v2026-09-16.1` release.
 
 ## How Caching Works
 
@@ -63,7 +67,7 @@ For local HTTPS Speedtest Tracker instances with self-signed certificates, keep 
 
 To enable color coding, tell DOCSight your contracted speeds:
 
-- **Settings UI**: Set "Booked Download" and "Booked Upload" (in Mbit/s) in the Speedtest Tracker settings panel
+- **Settings UI**: Set "Booked Download" and "Booked Upload" (in Mbit/s) under **Settings > Connection > Provider and plan** on `main`, or in the Speedtest Tracker settings panel in the `v2026-09-16.1` release
 - **Environment variables**: `BOOKED_DOWNLOAD=250` and `BOOKED_UPLOAD=40`
 - **Auto-detection**: Some modems (Fritz!Box, CM3500) report provisioned speeds automatically
 

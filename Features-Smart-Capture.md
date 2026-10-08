@@ -2,7 +2,7 @@
 
 Smart Capture automatically triggers speedtests when DOCSight detects signal degradation, capturing real performance data at the exact moment problems occur.
 
-> **Availability:** Requires [Speedtest Tracker](Features-Speedtest) integration. Enable in Settings > Smart Capture.
+> **Availability:** Requires [Speedtest Tracker](Features-Speedtest) integration. Enable in **Settings > Smart Capture** (**Settings > Evidence and reports** on `main`).
 
 ## Why This Matters
 
@@ -86,9 +86,10 @@ Smart Capture enriches existing DOCSight views rather than adding a separate pag
 ## Setup
 
 1. **Configure Speedtest Tracker** -- Smart Capture needs a working [Speedtest Tracker integration](Speedtest-Tracker-Setup) to fire speedtests
-2. **Enable Smart Capture** -- Go to Settings > Smart Capture and toggle "Enable Smart Capture"
+2. **Enable Smart Capture** -- Go to Settings > Smart Capture (Evidence and reports on `main`) and toggle "Enable Smart Capture"
 3. **Choose triggers** -- Enable the signal events you want to react to and adjust their sub-settings
 4. **Adjust guardrails** -- The defaults work well for most setups. Lower the cooldowns if you want more aggressive capture, raise them if your line is noisy.
+5. **Save** -- Click **Save** in the bar at the bottom. On `main`, the enable switch, triggers, and guardrails all wait for **Save**; in the `v2026-09-16.1` release, the switches save at once, but the other fields still need **Save**.
 
 ## Environment Variables
 
