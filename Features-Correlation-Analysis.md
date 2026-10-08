@@ -22,6 +22,8 @@ Every source is an **independent observation**. A speed test is a single measure
 
 Select **1h**, **6h**, **1d** (default), **2d**, **3d**, **7d**, **30d**, or **90d**. Drag across the chart to zoom into a window; use the reset button to return to the full range.
 
+> **Main branch (`latest`):** the arrows **‹ ›** next to the range tabs move the window into the past and back, as in [Signal Trends](Features-Signal-Trends#time-ranges). Every source, the channel status track, **Use as evidence**, **Save as case** and the CSV export follow the window that is shown. The end is part of the link (`#correlation?range=1d&end=…`), and a sideways swipe on the chart steps the window on phones.
+
 ## Chart
 
 > **Main branch (`latest`):** each source has its own lane with its own scale below the main signal band. In the `v2026-09-16.1` release, speed tests, errors, segment load, and events are overlaid on the main chart's axes, and only reachability has its own lane.

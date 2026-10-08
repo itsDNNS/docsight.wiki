@@ -76,7 +76,7 @@ Always inspect the endpoint-specific response shape below.
 | GET | `/api/snapshots` | Yes | List available snapshot timestamps |
 | GET | `/api/snapshots/<timestamp>` | Yes | Full stored snapshot payload |
 | GET | `/api/snapshots/at?time=<local time>&step=-1\|0\|1` | Yes | Snapshot nearest to a wall-clock time in the configured zone, or the one before/after it, with the previous snapshot's uncorrectable counter (`main`) |
-| GET | `/api/trends?range=1h\|6h\|1d\|2d\|3d\|7d\|30d\|90d` | Yes | Rolling trend data (default `1d`). Legacy `range=day\|week\|month&date=YYYY-MM-DD` remains supported for anchored views |
+| GET | `/api/trends?range=1h\|6h\|1d\|2d\|3d\|7d\|30d\|90d` | Yes | Rolling trend data (default `1d`). Legacy `range=day\|week\|month&date=YYYY-MM-DD` remains supported for anchored views. Optional `end=YYYY-MM-DDTHH:MM[:SS]` (wall-clock time in the configured zone) ends the window in the past; an end that is not in the past means now (`main`) |
 | GET | `/api/trends/signal?range=1d` | Yes | Compact rolling signal series (`timestamp`, `ds_power_avg`, `us_power_avg`, `ds_snr_avg`) for the Home trend chart |
 | GET | `/api/channels` | Yes | Current downstream/upstream channels plus aggregated summary |
 | GET | `/api/thresholds` | Yes | Active threshold profile used for analysis |
@@ -84,7 +84,7 @@ Always inspect the endpoint-specific response shape below.
 | GET | `/api/channel-history?selector=<selector>&direction=ds\|us&range=1d` | Yes | Time series for a single channel. Legacy `channel_id=<id>` and `days=N` remain supported |
 | GET | `/api/channel-compare?selectors=<a>,<b>&direction=ds\|us&range=7d` | Yes | Overlay history for up to 64 channels. Legacy `channels=1,2,3` and `days=N` remain supported |
 | GET | `/api/channel-status?range=1d` | Yes | Channel status matrix (`main` only): 48 cells per current channel with the worst rating per interval. Alternatively `start=` and optional `end=` in local time, at most 366 days |
-| GET | `/api/correlation?hours=24&sources=modem,speedtest,events,capture` | Yes | Unified cross-source correlation timeline. `hours` 1–2160; `sources` from `modem`, `speedtest`, `events`, `bnetz`, `capture`, `segment` (default all) |
+| GET | `/api/correlation?hours=24&sources=modem,speedtest,events,capture` | Yes | Unified cross-source correlation timeline. `hours` 1–2160; `sources` from `modem`, `speedtest`, `events`, `bnetz`, `capture`, `segment` (default all). Optional `end` as for `/api/trends` (`main`) |
 | GET | `/api/export?mode=full\|update` | Yes | AI/LLM-oriented markdown export of current state and context. Browser UI handles preview, scope notes, and local redaction before copy/download |
 
 ## Before/After Comparison
@@ -366,6 +366,8 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 ```
 
 The `resolution` parameter accepts `auto` (default), `raw`, `1min`, `5min`, or `1hr`. With `auto`, the backend selects the best resolution for the requested time range. When `limit=0`, all matching samples are returned.
+
+> **Main branch (`latest`):** with `auto`, a window of up to a day that starts more than 7 days ago (beyond the raw retention) blends in the aggregated buckets like a long window, instead of returning no samples.
 
 ### Export Formats
 

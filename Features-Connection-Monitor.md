@@ -51,6 +51,8 @@ A PingPlotter-style chart showing latency for all targets on a single timeline w
 
 Timeout markers (red dots) highlight failed probes.
 
+> **Main branch (`latest`):** the chart uses a time axis. A pause in the monitoring shows as a hatched **No data** band instead of a line across it, and packet loss and spike markers sit at their sample times. While zoomed, the axis labels the range in view.
+
 > **Main branch (`latest`):** the latency axis follows typical latency, the 99th percentile of the plotted lines, so a few spikes no longer flatten normal latencies to the bottom of the chart. Values above the axis are marked at the top edge. **Show spikes** scales the axis to the highest value instead; the choice is remembered per browser. The helper series for the min/max band no longer appear in the legend.
 
 > **Main branch (`latest`):** each target is a chip above the chart with its line color, average latency, and packet loss. Press a chip to show or hide the target in the chart; the chips replace the legend. The raw ping log and outage CSV downloads moved from their panels into the **⋯** menu next to the range picker.
@@ -69,6 +71,8 @@ A table of detected outages with start time, end time, duration, and affected ta
 | **90d** | 5-minute buckets |
 
 Ranges up to 1d refresh every 10 seconds; longer ranges refresh every 60 seconds. A resolution indicator below the chart shows which data granularity is active.
+
+> **Main branch (`latest`):** the arrows **‹ ›** next to the range tabs move the window into the past and back, as in [Signal Trends](Features-Signal-Trends#time-ranges). While the window ends in the past, it does not refresh, and **Pin this day** (which pins today) is hidden. Short windows older than the 7 days of raw samples show the aggregated buckets instead of an empty chart.
 
 When the enabled targets have no samples for the selected period, the view says so and offers a longer range. With no target enabled, it offers **Open Connection Monitor settings**.
 

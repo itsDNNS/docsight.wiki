@@ -16,7 +16,11 @@ If you need to compare two distinct periods instead of one rolling range, use [B
 
 Chart times are placed in the time zone configured in DOCSight and axis labels use the selected UI language (`main`), independent of the browser's time zone.
 
+> **Main branch (`latest`):** the arrows **‹ ›** next to the range tabs move the window back and forward by its own length, so **1d** steps one day at a time. A window in the past shows a **Past period** line with its span and a **Back to now** button; picking another range keeps the end. The end is part of the link (`#trends?range=1d&end=2026-10-05T20:00`, wall-clock time in DOCSight's zone), so a past window can be bookmarked or shared. On phones, swipe a chart sideways: right for earlier, left for later.
+
 ## Charts
+
+> **Main branch (`latest`):** points sit on a time axis. When DOCSight did not poll for a while (container stopped, modem unreachable), the line breaks and the pause shows as a hatched **No data** band with its length, instead of a line drawn straight across it. A chart with a single reading shows it as a dot.
 
 > **Main branch (`latest`):** power and SNR charts show target bands (good, tolerated, marginal, critical) behind the line instead of single threshold lines, with a legend above the charts. Charts with many points use the full width and move their outer axis labels inward.
 
@@ -77,7 +81,7 @@ Click the expand icon in the top-right corner of any chart to open a full-screen
 
 Hover over any data point to see the exact value and timestamp. Useful for finding the precise moment when a threshold was crossed.
 
-> **Main branch (`latest`):** on phones, press and hold a chart to see the tooltip, then slide along the values without scrolling the page. A quick swipe still scrolls.
+> **Main branch (`latest`):** on phones, press and hold a chart to see the tooltip, then slide along the values without scrolling the page. A quick vertical swipe still scrolls; a quick sideways swipe moves the window back or forward (see [Time Ranges](#time-ranges)).
 
 ## Snapshot of a Point
 
