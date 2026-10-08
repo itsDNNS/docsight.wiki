@@ -4,7 +4,11 @@ This page records what DOCSight has shipped, grouped by release theme, plus any 
 
 ## Unreleased on main
 
-Nothing yet. Changes merged into `main` after `v2026-10-08.1` are listed here until the next release. They are available in images built from `main` (`latest`); see [Image tags](Installation#image-tags-stable-or-latest).
+Changes merged into `main` after `v2026-10-08.1` are listed here until the next release. They are available in images built from `main` (`latest`); see [Image tags](Installation#image-tags-stable-or-latest).
+
+- The Speedtest history uses the shared chart engine: points on a time axis with readable labels, *No data* bands for long pauses, ping on its own axis, and press-and-hold values on phones ([#1063](https://github.com/itsDNNS/docsight/pull/1063)) -- see [Speedtest](Features-Speedtest)
+- README, screenshots, and the product page show the current interface; the product page follows the system's light or dark mode ([#1062](https://github.com/itsDNNS/docsight/pull/1062), [#1068](https://github.com/itsDNNS/docsight/pull/1068))
+- Under the hood, the correlation chart and the Incident Journal script are split into smaller modules with Node tests; behavior is unchanged ([#1064](https://github.com/itsDNNS/docsight/pull/1064), [#1065](https://github.com/itsDNNS/docsight/pull/1065), [#1066](https://github.com/itsDNNS/docsight/pull/1066), [#1067](https://github.com/itsDNNS/docsight/pull/1067), [#1069](https://github.com/itsDNNS/docsight/pull/1069), [#1070](https://github.com/itsDNNS/docsight/pull/1070))
 
 ## v2026-10-08.1
 
