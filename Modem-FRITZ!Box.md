@@ -36,6 +36,8 @@ This is a FRITZ!Box-specific interpretation quirk documented in the Vodafone Kab
 
 **How to verify:** Compare DOCSight's upstream power reading for OFDMA channels with the raw value shown in the FRITZ!Box web interface. With the current FRITZ!Box handling, DOCSight should show approximately 6 dB higher.
 
+> **Main branch (`latest`):** DOCSight says so next to the value. Corrected channels show a **+6 dB** hint in the upstream channel table and in the channel timeline; it opens an explanation with the value the FRITZ!Box itself displays.
+
 ### MSE vs SNR
 
 The FRITZ!Box reports signal quality as MSE (Modulation Error Ratio) using negative dB values. DOCSight uses the absolute value for comparison with standard SNR/MER thresholds.

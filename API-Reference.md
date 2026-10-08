@@ -75,6 +75,7 @@ Always inspect the endpoint-specific response shape below.
 | POST | `/api/poll` | Yes | Trigger an immediate modem poll |
 | GET | `/api/snapshots` | Yes | List available snapshot timestamps |
 | GET | `/api/snapshots/<timestamp>` | Yes | Full stored snapshot payload |
+| GET | `/api/snapshots/at?time=<local time>&step=-1\|0\|1` | Yes | Snapshot nearest to a wall-clock time in the configured zone, or the one before/after it, with the previous snapshot's uncorrectable counter (`main`) |
 | GET | `/api/trends?range=1h\|6h\|1d\|2d\|3d\|7d\|30d\|90d` | Yes | Rolling trend data (default `1d`). Legacy `range=day\|week\|month&date=YYYY-MM-DD` remains supported for anchored views |
 | GET | `/api/trends/signal?range=1d` | Yes | Compact rolling signal series (`timestamp`, `ds_power_avg`, `us_power_avg`, `ds_snr_avg`) for the Home trend chart |
 | GET | `/api/channels` | Yes | Current downstream/upstream channels plus aggregated summary |
@@ -128,6 +129,7 @@ Each period includes:
 | POST | `/api/events/<id>/acknowledge` | Yes | Acknowledge a single event |
 | POST | `/api/events/acknowledge` | Yes | Acknowledge a list of events, body `{"ids": [1, 2, 3]}` with 1 to 1,000 ids (`main`) |
 | POST | `/api/events/acknowledge-all` | Yes | Acknowledge all events |
+| POST | `/api/events/unacknowledge` | Yes | Mark a list of events as unacknowledged again (Undo), body `{"ids": [1, 2, 3]}` with 1 to 1,000 ids (`main`) |
 
 ## Evidence Journey
 
@@ -181,6 +183,7 @@ Each period includes:
 | PUT | `/api/incidents/<id>` | Yes | Update an incident |
 | DELETE | `/api/incidents/<id>` | Yes | Delete an incident |
 | POST | `/api/incidents/<id>/assign` | Yes | Assign journal entries to an incident |
+| POST | `/api/incidents/<id>/extend` | Yes | Grow an incident's window to cover `{"start_date", "end_date"}` (YYYY-MM-DD); never shrinks it, open-ended windows stay open (`main`) |
 | GET | `/api/incidents/<id>/timeline` | Yes | Combined incident timeline including journal, correlation, and BNetzA data |
 | GET | `/api/incidents/<id>/report` | Yes | Generate an incident-specific PDF report |
 

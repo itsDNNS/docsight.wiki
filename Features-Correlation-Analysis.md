@@ -49,6 +49,8 @@ Below the chart, *Channel status in this period* shows the per-channel [status m
 
 > **Main branch (`latest`)**
 
+**Save as case** (`main`) adds the visible window to an existing case or starts a new case with it, using the same dialog as the Event Log.
+
 **Use as evidence** opens the [Evidence Journey](Features-Evidence-Journey) for the visible window: the selected range, or the zoomed window if you zoomed in. The Evidence Journey then checks which evidence is ready for exactly that period.
 
 ## Unified timeline

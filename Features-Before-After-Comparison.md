@@ -35,6 +35,8 @@ The view highlights the differences between both periods with:
 
 This makes it easier to show that a problem is persistent, time-bound, or clearly worse than before.
 
+> **Main branch (`latest`):** the uncorrectable-error chart shows new errors per interval for both periods, counted from each period's start so the bars line up, instead of the cumulative counter. The delta table still compares the totals.
+
 ## Use It as Evidence
 
 The comparison view is directly integrated with the complaint workflow.

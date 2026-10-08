@@ -38,6 +38,17 @@ The Smokeping view (**Connection > Smokeping** on `main`, the sidebar in the `v2
 | **10d** | Last 10 days -- weekly trends |
 | **1y** | Last year -- seasonal overview |
 
+> **Main branch (`latest`):** the view uses the app's time ranges (1h to 90d) instead of Smokeping's four tabs. Each range shows Smokeping's closest graph and says so, for example *last 30 hours · closest to 1d*:
+>
+> | Range | Smokeping graph |
+> |---|---|
+> | 1h, 6h | 3 hours |
+> | 1d, 2d | 30 hours |
+> | 3d, 7d | 10 days |
+> | 30d, 90d | 1 year |
+>
+> Each graph sits in the same frame as BQM, with **Open in SmokePing** when a Smokeping address is configured. The range is kept in the URL (`#smokeping?range=7d`).
+
 ## How It Differs from BQM
 
 | | Smokeping | BQM |

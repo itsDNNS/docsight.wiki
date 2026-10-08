@@ -112,6 +112,20 @@ This action is irreversible and also removes all attachments.
 
 Incident groups let you organize journal entries under named containers. Useful for users with months of monitoring who need to separate distinct issues (e.g., "Upstream Noise 2024" vs. "Firmware Problems 2025").
 
+### Case Cards and Steps
+
+> **Main branch (`latest`)**
+
+The journal opens with a card per case, open cases first: status, window, number of notes, how many evidence sources are ready, stale, or missing, and the next useful step. **Continue** or **Open** opens the case.
+
+Inside a case, three steps show what is done and what comes next:
+
+1. **Window**: done once the case has dates; otherwise **Set window**.
+2. **Evidence**: for example *Evidence · 4 of 6 ready*. Missing and stale sources list their action right in the row, such as *Open speed tests* or *Add note* (the note goes straight into the case). With every source ready, the list folds away.
+3. **Export**: the report or PDF.
+
+Cases can also be built from the [Event Log](Features-Event-Log) (**Add to case…**), from a [Correlation](Features-Correlation-Analysis) range (**Save as case**), and from a chart [snapshot](Features-Signal-Trends#snapshot-of-a-point).
+
 ### Filter Bar
 
 A pill-based filter bar appears above the journal table:

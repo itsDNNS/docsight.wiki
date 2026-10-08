@@ -61,6 +61,12 @@ Open the Event Log from **Events** in the navigation.
 - **Export CSV** downloads all events matching the current filters (up to 10,000 rows). Cells that start with formula characters are escaped.
 - **Show more** loads the next page; a failed load keeps the already loaded events.
 
+> **Main branch (`latest`):**
+> - **Undo:** acknowledging shows a toast with **Undo** for 6 seconds (hovering or focusing it pauses the time). Undo marks the events as unacknowledged again.
+> - **Add to case:** with the Incident Journal enabled, selected events can be added to a case with **Add to case…**: an existing case grows its window to cover the events' days, or a new case starts with exactly those days. Acknowledged events can be selected for this too.
+> - **Journal notes:** journal entries appear in the timeline at the start of their day, with the case they belong to. Clicking one opens the entry.
+> - **Long messages:** a message that does not fit its row shows a chevron and opens in place, for example a firmware update with both versions, the prior uptime and the reason. All rows of all days share the same columns.
+
 ### Navigation badge
 
 > **Main branch (`latest`)**

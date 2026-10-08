@@ -63,6 +63,8 @@ The BQM view shows a month calendar for navigating collected data:
 - Click a day with only legacy PNG data to load the archived image.
 - Use **Today**, **Yesterday**, **7d**, **30d**, and **1y** shortcuts for common ranges. The shortcut that matches the shown range stays highlighted, and multi-day charts label the time axis with dates as well as times.
 
+> **Main branch (`latest`):** the chart or image sits in the same frame as the Smokeping graphs: the title and the day or range it covers above, the graph on a calm surface, and the source below.
+
 ## Live and cached status
 
 When viewing today's date, DOCSight can fetch a live PNG directly from ThinkBroadband. The live image:

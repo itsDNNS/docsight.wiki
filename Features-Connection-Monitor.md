@@ -53,6 +53,8 @@ Timeout markers (red dots) highlight failed probes.
 
 > **Main branch (`latest`):** the latency axis follows typical latency, the 99th percentile of the plotted lines, so a few spikes no longer flatten normal latencies to the bottom of the chart. Values above the axis are marked at the top edge. **Show spikes** scales the axis to the highest value instead; the choice is remembered per browser. The helper series for the min/max band no longer appear in the legend.
 
+> **Main branch (`latest`):** each target is a chip above the chart with its line color, average latency, and packet loss. Press a chip to show or hide the target in the chart; the chips replace the legend. The raw ping log and outage CSV downloads moved from their panels into the **⋯** menu next to the range picker.
+
 #### Outage Log
 
 A table of detected outages with start time, end time, duration, and affected targets. Overlapping outages across targets are automatically grouped (likely same root cause).
@@ -256,7 +258,7 @@ Each target can be exported as CSV from the detail view. The export automaticall
 
 For ISP support cases, DOCSight can export raw per-probe samples as a plain text ping log. This is separate from the CSV export and is intended to be easy to attach to a support ticket or complaint.
 
-The Raw Ping Log download uses the selected time range or pinned day in the Connection Monitor detail view. It always requests raw samples (`resolution=raw`) and writes one line per probe. The format is:
+The Raw Ping Log download uses the selected time range or pinned day in the Connection Monitor detail view. On `main` it is in the **⋯** menu, under **Download raw log**. It always requests raw samples (`resolution=raw`) and writes one line per probe. The format is:
 
 ```text
 YYYY-MM-DD HH:MM:SS.mmm TZ target status latency unit method

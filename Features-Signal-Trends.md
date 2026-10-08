@@ -18,6 +18,8 @@ Chart times are placed in the time zone configured in DOCSight and axis labels u
 
 ## Charts
 
+> **Main branch (`latest`):** power and SNR charts show target bands (good, tolerated, marginal, critical) behind the line instead of single threshold lines, with a legend above the charts. Charts with many points use the full width and move their outer axis labels inward.
+
 ### Downstream Power (dBmV)
 
 Shows your received signal level. Too low means weak signal, too high means overload.
@@ -63,6 +65,8 @@ Correctable (FEC) and uncorrectable error counts as stacked bars. These are raw 
 
 Some modems report only one counter type on particular channel families. DOCSight preserves every reported raw counter, but calculates the dashboard's uncorrectable-error share only from channels that report both counter types. Missing counters remain unknown rather than being treated as zero.
 
+> **Main branch (`latest`):** the errors chart shows **new uncorrectable errors per interval** instead of the cumulative counter: every 5 minutes for 1h, 15 minutes for 6h, hourly for 1d, and up to one bar per day for 30d and 90d. A counter that drops after a modem restart counts its new value. Intervals without readings stay empty.
+
 **What to do**: If uncorrectable errors consistently appear on the same channel(s), use the [Channel Timeline](Features-Channel-Timeline) to identify the affected frequency. This helps your ISP's technician pinpoint the source of interference.
 
 ## Chart Zoom
@@ -72,3 +76,17 @@ Click the expand icon in the top-right corner of any chart to open a full-screen
 ## Hover Tooltips
 
 Hover over any data point to see the exact value and timestamp. Useful for finding the precise moment when a threshold was crossed.
+
+> **Main branch (`latest`):** on phones, press and hold a chart to see the tooltip, then slide along the values without scrolling the page. A quick swipe still scrolls.
+
+## Snapshot of a Point
+
+> **Main branch (`latest`)**
+
+Click a point in any Trends chart (or the channel timeline's power chart) to open the snapshot taken closest to that time, in a side panel (a sheet on phones):
+
+- time and health of the snapshot, and the reasons for any health other than good
+- DS power, DS SNR, US power, and the **new uncorrectable errors** since the snapshot before
+- the four weakest downstream channels
+
+**‹ ›** step to the previous or next snapshot. **Open channel N** opens the weakest channel's timeline, **Add to case…** adds the snapshot's day to a case, and **Copy as text** copies a short summary for a support ticket.
