@@ -28,7 +28,7 @@ The FRITZ!Box displays DOCSIS 3.1 (OFDMA) upstream `Power Level` approximately *
 
 This is a FRITZ!Box-specific interpretation quirk documented in the Vodafone Kabel community reference values: for DOCSIS 3.1 upstream, FRITZ!Box readings need to be interpreted against a scale shifted down by 6 dB. In practice, a FRITZ!Box value around `38-41 dBmV` can correspond to the normal VFKD DOCSIS 3.1 upstream range around `44-47 dBmV`.
 
-**Why this matters:** DOCSight evaluates channels against one shared threshold profile. If the FRITZ!Box value were used unchanged, DOCSight would often mark healthy OFDMA upstream channels as too low, while non-FRITZ!Box modems would need a different threshold profile for the same physical line condition.
+**Why this matters:** DOCSight evaluates channels against one shared threshold profile. Low OFDMA upstream power is not rated, but the high side is (warning above 48 dBmV, critical above 50 dBmV), so the offset decides when a FRITZ!Box value reaches those limits.
 
 **DOCSight handling:** The `fritzbox` driver applies a **+6.0 dB correction** to DOCSIS 3.1 upstream channels before analysis. The built-in VFKD thresholds therefore stay on the real interpretation scale and can also be used by other modem drivers without a global FRITZ!Box-only shift.
 

@@ -42,9 +42,11 @@ Shows your modem's transmit power. Higher values mean the modem is compensating 
 
 | Zone | EuroDOCSIS 3.0 | DOCSIS 3.1 |
 |---|---|---|
-| **Green** (good) | 41.1 to 47.0 dBmV | 44.1 to 47.0 dBmV |
-| **Amber** (tolerated) | 37.1 to 51.0 dBmV | 40.1 to 48.0 dBmV |
-| **Red** (critical) | below 35.0 or above 53.0 | below 38.0 or above 50.0 |
+| **Green** (good) | 41.1 to 47.0 dBmV | 17.0 to 47.0 dBmV |
+| **Amber** (tolerated) | 37.1 to 51.0 dBmV | 47.1 to 48.0 dBmV |
+| **Red** (critical) | above 53.0 | above 50.0 |
+
+Low upstream power is never critical. Low OFDMA power is not rated at all, because the specification defines no OFDM level range. See [Reference Values](Reference-Values#upstream-power-level-dbmv).
 
 **What to do**: Upstream power creeping upward over days or weeks suggests increasing cable attenuation, often caused by corroding connectors or water ingress. Sudden jumps may indicate a splitter or amplifier failure.
 

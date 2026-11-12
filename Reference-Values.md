@@ -20,11 +20,16 @@ Since v2026-02-28.6, thresholds are managed as **[modules](#regional-threshold-p
 
 | Tier | SC-QAM (EuroDOCSIS 3.0) | OFDMA (DOCSIS 3.1) |
 |---|---|---|
-| ✅ Good | 41.1 to 47.0 | 44.1 to 47.0 |
-| ⚠️ Warning | 37.1 to 41.0 / 47.1 to 51.0 | 40.1 to 44.0 / 47.1 to 48.0 |
-| 🔴 Critical | < 35.0 / > 53.0 | < 38.0 / > 50.0 |
+| ✅ Good | 41.1 to 47.0 | 17.0 to 47.0 |
+| 🟡 Tolerated | 37.1 to 41.0 / 47.1 to 51.0 | 47.1 to 48.0 |
+| ⚠️ Warning | below 37.1 / 51.1 to 53.0 | below 17.0 / 48.1 to 50.0 |
+| 🔴 Critical | above 53.0 | above 50.0 |
 
-> ⚠️ **Fritz!Box DOCSIS 3.1 Upstream Bug**: Fritz!Box displays DOCSIS 3.1 upstream power 6 dB lower than the actual value. DOCSight's FritzBox driver automatically compensates for this (+6 dB) so that the same real VFKD thresholds work correctly for all modems.
+> **Low upstream power is never critical.** The Vodafone specification defines no absolute lower upstream limit, so low SC-QAM power is rated at most as a warning.
+>
+> **Low OFDMA power is not rated.** The specification gives no OFDM level range (table 9: "N/A"), and DOCSIS 3.1 only defines what a modem can transmit. On OFDMA, line quality shows through the OFDMA profile modulation and through sudden power changes in the event log. Values below 17.0 dBmV (DOCSIS 3.1 P1.6min) are rated as a warning because no modem transmits that low. The OFDMA upper limits are DOCSight conventions.
+>
+> **FRITZ!Box DOCSIS 3.1 upstream:** the FRITZ!Box shows DOCSIS 3.1 upstream power about 6 dB lower than other modems. DOCSight's FRITZ!Box driver adds 6 dB, see [FRITZ!Box](Modem-FRITZ!Box#docsis-31-upstream-power-6-db-offset).
 
 ### SNR / MER (dB)
 
