@@ -28,9 +28,11 @@ The discovery prefix defaults to `homeassistant` (the HA default). If you change
 
 DOCSight uses MQTT Last Will and Testament (LWT) so that sensors show as **unavailable** in Home Assistant when DOCSight is offline:
 
-- On connect: publishes `online` to `{topic_prefix}/status` (retained)
+- On every connect and reconnect: publishes `online` to `{topic_prefix}/status` (retained)
 - On clean shutdown: publishes `offline` before disconnecting
 - On unexpected disconnect: the broker automatically publishes `offline` via LWT
+
+If the broker is not reachable, for example because DOCSight starts first after a host reboot, DOCSight keeps running and retries in the background, at least once a minute. Once connected, it publishes discovery and data on the next poll. Discovery is also sent again after every reconnect, so a broker restarted without persistence gets its sensors back.
 
 All sensors reference this status topic. No manual configuration needed.
 
@@ -117,7 +119,7 @@ Each DOCSIS channel gets its own set of sensors (all disabled by default):
 ### Sensors appear but show "unavailable"
 - DOCSight may not be running. Check `docker ps` and `docker logs docsight`.
 - If DOCSight just started, wait for the first poll cycle or trigger a manual poll from the dashboard.
-- Check DOCSight logs for MQTT connection errors.
+- Check DOCSight logs for MQTT connection errors. `MQTT broker ... not reachable, retrying in the background` means DOCSight connects on its own once the broker is up; no restart is needed.
 
 ## Example Automations
 
