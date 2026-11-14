@@ -208,6 +208,8 @@ The `manifest.json` declares everything:
 | `thresholds` | Signal threshold profile (only one active at a time — see [Reference Values](Reference-Values#regional-threshold-profiles)) |
 | `driver` | Modem/router hardware driver (extends `ModemDriver`) — see [Driver Modules](#driver-modules) |
 
+**Scripts in modules:** put a module's JavaScript in `static/main.js`. DOCSight loads it with `defer` on the dashboard and on the settings page, so check which page's elements exist before using them. Pass server-side values (translations, settings) in a `<script type="application/json">` block or in `data-*` attributes. Templates should not contain inline `<script>` code or event attributes such as `onclick`. DOCSight's Content-Security-Policy still allows them, but a later release will stop allowing `'unsafe-inline'` scripts.
+
 ## Driver Modules
 
 Driver modules declare `"contributes": {"driver": "driver.py:ClassName"}` in their manifest. The class must extend `ModemDriver` from `app/drivers/base.py` and implement four methods: `login()`, `get_docsis_data()`, `get_device_info()`, and `get_connection_info()`.

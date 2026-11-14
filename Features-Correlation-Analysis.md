@@ -43,7 +43,7 @@ The **main band** shows DS power, US power, and SNR, plus the outdoor temperatur
 | **Events · ○ info △ warning ◇ critical** | Event markers by severity; select a marker for details |
 | **Reachability · gaps unknown** | Connection Monitor buckets; activate the lane to open the Connection Monitor details |
 
-Hidden sources take no space. Toggle series and lanes in the legend; the events entry also filters by event type. A shared crosshair and tooltip cover the main band and every lane, so you can read all values at one moment.
+Hidden sources take no space. Toggle series and lanes in the legend. The filter button next to the events entry opens a filter by event type and severity, which also works from the keyboard and stays open while you change it. A shared crosshair and tooltip cover the main band and every lane, so you can read all values at one moment.
 
 Below the chart, *Channel status in this period* shows the per-channel [status matrix](Features-Channel-Timeline#status-mode) for the same range.
 
