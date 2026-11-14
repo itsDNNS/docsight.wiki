@@ -41,6 +41,7 @@ Without a saved choice, DOCSight follows the system theme. The setup page, login
 ## Readability and contrast
 
 - Text colors in all built-in themes meet WCAG 2.2 AA (4.5:1) against their own surfaces in both modes.
+- Native controls (date pickers, option lists, autofill) and scrollbars follow the active light or dark mode. The scrollbar thumb is derived from `--muted`, so a theme that sets `--muted` also sets a visible scrollbar.
 - UI text stays at a 12 px minimum, and navigation badges and chart axis labels use readable sizes and colors.
 - The theme gallery flags themes with **Low text contrast**. A theme is flagged when `--text`, `--text-secondary`, `--muted`, or a status color (`--good`, `--tolerated`, `--warn`, `--crit`) falls below 4.5:1 against any of its opaque `--bg`, `--surface`, `--card`, `--void`, `--elevated`, or `--void-deep` colors in its dark or light mode, or when button text (`--text-on-accent`, white if the theme does not set it) falls below 4.5:1 on `--accent`. Status colors count because callouts, verdicts, and badges use them as text; `--tolerated` is checked as derived when the theme does not set it. Translucent colors are not judged, because their contrast depends on what is underneath.
 - Status colors meet 4.5:1 on their surfaces in every built-in theme.
