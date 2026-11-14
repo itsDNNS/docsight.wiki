@@ -6,6 +6,8 @@ DOCSight listens on port **8765** by default. A reverse proxy adds TLS encryptio
 
 DOCSight does not use WebSockets, so no special upgrade configuration is needed.
 
+DOCSight compresses its pages, scripts and API responses with gzip when the browser asks for it. Proxy compression is optional; a proxy that compresses on its own leaves already-encoded responses as they are.
+
 ---
 
 ## Cloudflare Tunnel (Recommended)
