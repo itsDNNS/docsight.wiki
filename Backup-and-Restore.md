@@ -154,8 +154,13 @@ chown 1000:1000 /path/to/backups
 
 If the backup is only a few KB, the database may be empty or contain only demo data (which is excluded). Check that DOCSight has been running and collecting real data.
 
-### "Invalid backup file" during restore
+### "Invalid backup file" or "Invalid or damaged backup file" during restore
 
 - Make sure you're uploading the `.tar.gz` file directly, not a renamed or re-compressed version
 - The file must contain `backup_meta.json` with the correct magic value
 - Corrupt downloads can cause this -- try downloading the backup again
+- The DOCSight log shows the exact reason (for example `docker logs docsight`)
+
+### "Restore failed. See the DOCSight log for details."
+
+Restoring failed for a reason outside the backup file itself, for example missing write permissions on the data folder. The DOCSight log contains the full error.
