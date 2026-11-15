@@ -43,6 +43,7 @@ The default command is passive and local. It checks:
 - data directory presence, type, permissions, and available disk space
 - `config.json` presence and parseability
 - setup/demo state and known environment overrides
+- whether an admin password protects the installation (`auth.admin_password`). It warns when none is set yet or when `AUTH_DISABLED=true` keeps DOCSight open.
 - local secret-file presence and non-empty state
 - SQLite database readability, `PRAGMA quick_check`, journal mode, and table counts
 - optional integration configuration state for Speedtest Tracker, BQM, Smokeping, MQTT/Home Assistant, Apprise, and PWA Web Push

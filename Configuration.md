@@ -65,7 +65,8 @@ Community driver modules add their manifest `id` as an additional modem type; se
 | `POLL_INTERVAL` | `900` | Polling interval in seconds (60--14400) |
 | `HISTORY_DAYS` | `0` | Snapshot retention in days (0 = unlimited) |
 | `WEB_PORT` | `8765` | Internal web UI port. For Docker, usually leave this at `8765` and change the host-side port mapping, for example `9876:8765`. |
-| `ADMIN_PASSWORD` | | Web UI password protection (hashed with scrypt, optional) |
+| `ADMIN_PASSWORD` | | Web UI password (hashed with scrypt). Without it, DOCSight asks you to set one in the browser within 15 minutes after start. |
+| `AUTH_DISABLED` | `false` | `true` runs DOCSight without an admin password on purpose: everyone who can reach it can see and change everything, including stored credentials. |
 | `LOG_LEVEL` | `INFO` | Logging verbosity (`DEBUG`, `INFO`, `WARNING`, `ERROR`) |
 | `DOCSIGHT_AUDIT_JSON` | | Set to `1` to emit audit log entries as structured JSON instead of plain text |
 | `DEMO_MODE` | `false` | Enable demo mode with synthetic data (no real modem needed) |
@@ -194,7 +195,8 @@ Guided setup dialogs for Speedtest, BQM, and Smokeping link to the matching sett
 ## Security
 
 - **Secrets at rest:** Modem password, MQTT password, Speedtest Tracker token, Apprise credentials, the VAPID private key, and module-declared secrets are encrypted with Fernet (AES-128-CBC). The encryption key is stored in `.config_key` inside the data volume. Secret fields are masked in Settings.
-- **Admin password:** Hashed with scrypt (via Werkzeug). The plaintext is never stored.
+- **Admin password:** Required. Until one exists, DOCSight only shows the "Set an admin password" step, which works within 15 minutes after start; later, restart DOCSight first. It is hashed with scrypt (via Werkzeug); the plaintext is never stored. Clearing it in Settings is only possible with `AUTH_DISABLED=true` or in the Windows desktop app.
+- **Running without a password:** `AUTH_DISABLED=true` keeps DOCSight open on purpose and shows a warning in the log, in Settings and in Doctor. Only use it when access is protected elsewhere, for example by a login proxy.
 - **Session:** HTTPOnly cookies with a rolling 30-day lifetime (`SESSION_LIFETIME_DAYS`, 1--365 days) and `SameSite=Lax`. Behind `REVERSE_PROXY`, cookies are also marked Secure. Changing the admin password invalidates existing sessions.
 - **Legacy migration:** Old `fritz_*` config keys and `FRITZ_*` environment variables are automatically migrated to `modem_*` on startup.
 

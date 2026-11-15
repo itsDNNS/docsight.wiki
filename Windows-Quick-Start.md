@@ -57,7 +57,7 @@ Open this URL in your browser:
 http://localhost:8765
 ```
 
-The first-run page lets you open a populated local demo in one click, connect a supported DOCSIS modem or Generic Router, or restore a backup. See [First-Time Setup](Installation#step-3-first-time-setup) for the wizard steps.
+DOCSight first asks you to set an admin password; this works within 15 minutes after the container starts, so restart it in Docker Desktop if you open DOCSight later. The first-run page then lets you open a populated local demo in one click, connect a supported DOCSIS modem or Generic Router, or restore a backup. See [First-Time Setup](Installation#step-3-first-time-setup) for the wizard steps.
 
 ## Optional: try Demo Mode first
 

@@ -381,7 +381,17 @@ volumes:
 
 ## Step 3: First-Time Setup
 
-When you open DOCSight for the first time, the first-run page offers three paths:
+### Set the admin password
+
+Open DOCSight in your browser within 15 minutes after it starts. DOCSight first asks you to **set an admin password** (at least 8 characters). Everyone who opens DOCSight later must sign in with it. Until the password is set, every page and API shows only this step.
+
+If you open DOCSight later than 15 minutes after the start, the page asks you to restart DOCSight. This protects an installation that nobody has claimed yet from being taken over by someone else on your network. Restart the container (for example `docker restart docsight`, or the restart button in Portainer, Unraid or Synology) and open DOCSight again.
+
+To run DOCSight without a password on purpose, for example behind your own login proxy, set `AUTH_DISABLED=true`. DOCSight then shows a warning in the log, in Settings and in Doctor. Demo mode and the Windows desktop app, which only listens on your own computer, need no password.
+
+### Choose how to start
+
+After the password, the first-run page offers three paths:
 
 - **View demo – without your own modem data** starts a populated local demo on this instance. No modem, credentials, or network access are needed. See [Demo Mode](Features-Demo-Mode).
 - **Connect your modem** opens the three-step setup wizard described below.

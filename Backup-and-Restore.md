@@ -77,7 +77,7 @@ Backups are named `docsight_backup_YYYY-MM-DD_HHMMSS.tar.gz` and appear in the b
 
 ### During Setup (Fresh Instance)
 
-When you open DOCSight for the first time (or after removing the data volume), the first-run page offers:
+When you open DOCSight for the first time (or after removing the data volume), you first set an admin password (see [First-Time Setup](Installation#step-3-first-time-setup)). Restoring a backup always requires this sign-in. The first-run page then offers:
 
 1. **Connect your modem** -- start fresh with the setup wizard
 2. The demo -- explore a populated local demo instead (see [Demo Mode](Features-Demo-Mode))
@@ -88,7 +88,7 @@ Choosing restore:
 1. Select your backup `.tar.gz` file
 2. DOCSight validates the archive and shows metadata (creation date, version, table row counts)
 3. Click **Restore**
-4. If the backup contains a complete configuration, DOCSight redirects to the dashboard
+4. If the backup contains a complete configuration, DOCSight redirects to the dashboard. The backup also restores its admin password, so sign in with that one; if the backup comes from an installation without a password, DOCSight asks you to set one again
 5. If the backup has no configuration (e.g., from demo mode), the setup wizard continues so you can configure your modem
 
 ### On an Existing Instance
@@ -97,7 +97,7 @@ Restoring on an existing instance overwrites all data. To do this:
 
 1. Stop DOCSight
 2. Remove the data volume contents
-3. Start DOCSight (it will show the setup wizard)
+3. Start DOCSight, set an admin password and open the setup wizard
 4. Choose **Restore from Backup** and upload your file
 
 ## Backup Settings

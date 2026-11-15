@@ -14,7 +14,7 @@ docker run -d --name docsight --restart unless-stopped -p 8765:8765 -v docsight_
 
 ## 2. Connect Your Modem
 
-Open `http://localhost:8765` in your browser. The first-run page lets you **view a demo**, **connect your modem**, or **restore from backup**. To connect your modem, the setup wizard asks for:
+Open `http://localhost:8765` in your browser within 15 minutes after starting DOCSight and set an admin password (if you are later, restart DOCSight first). The first-run page then lets you **view a demo**, **connect your modem**, or **restore from backup**. To connect your modem, the setup wizard asks for:
 - Your modem type (FRITZ!Box, Vodafone Station, Technicolor, Arris/SURFboard, Sagemcom, Hitron, Compal, Netgear, Sercom DM1000, or Generic Router for fiber/DSL/satellite). See [Supported Modems](Supported-Modems) for the full list.
 - Your modem's address (defaults are filled in per modem type)
 - Your modem login credentials (not needed for Generic Router and some no-login modems)
@@ -40,7 +40,6 @@ DOCSight monitors your connection around the clock. When something goes wrong, y
 | [Speedtest Tracker](Speedtest-Tracker-Setup) | Speed test history and charts | Connect your STT instance in Settings |
 | [Home Assistant](Home-Assistant) | MQTT sensors for automations | Enter MQTT broker in Settings |
 | [BQM Integration](Features-BQM) | External latency graphs | Enter BQM URL in Settings |
-| Admin Password | Protect the web UI | Set in **Settings > Access and integrations** |
 
 ## Troubleshooting
 
