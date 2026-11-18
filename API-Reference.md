@@ -13,15 +13,21 @@ Two auth modes are supported:
 - **Session auth** via `/login` for browser clients
 - **Bearer token auth** via `Authorization: Bearer dsk_...` for programmatic access
 
-Token management endpoints are **session-only** and cannot be called with a bearer token:
+Bearer tokens are meant for integrations and only work on `/api/` routes. Pages such as the dashboard and Settings need a session. A token can read from `/api/` routes, and it can change data only on these routes:
 
-- `POST /api/tokens`
-- `DELETE /api/tokens/<id>`
+- `POST /api/poll` and `POST /api/speedtest/run`
+- `POST /api/events/<id>/acknowledge`, `/api/events/acknowledge`, `/api/events/unacknowledge` and `/api/events/acknowledge-all`
+- `POST /api/journal`, `PUT /api/journal/<id>` and `POST /api/journal/unassign`
+- `POST /api/incidents`, `PUT /api/incidents/<id>`, `POST /api/incidents/<id>/extend` and `POST /api/incidents/<id>/assign`
+- `POST /api/connection-monitor/pinned-days`
+- `POST /api/bqm/fetch-now`
+
+Every other write needs a session and answers `403` with `{"error": "Session authentication required"}` to a token. Routes marked **Session only** below refuse tokens even for reading.
 
 ### Exceptions
 
 - `GET /health` does not require auth
-- `/api/restore/validate` and `/api/restore` can be used without auth during initial setup before the instance is configured
+- `GET /metrics` has its own optional token check, see [Prometheus Metrics](Prometheus-Metrics)
 
 ## Timestamps
 
@@ -233,15 +239,15 @@ These authenticated module endpoints manage local claim drafts and the calculati
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/de-tkg/context` | Yes | Return optional-module capabilities, configured local date, and available customer defaults; no outage discovery |
-| GET | `/api/de-tkg/claims` | Yes | List local German TKG claim drafts |
-| POST | `/api/de-tkg/claims` | Yes | Create a local claim draft |
-| GET | `/api/de-tkg/claims/<id>` | Yes | Read one claim draft |
-| PUT | `/api/de-tkg/claims/<id>` | Yes | Update facts, letter text, or status; fact changes invalidate derived output |
-| DELETE | `/api/de-tkg/claims/<id>` | Yes | Explicitly delete a claim draft |
-| POST | `/api/de-tkg/claims/<id>/calculate` | Yes | Calculate confirmed complete-outage days and missed appointments with the stored rules version |
-| GET | `/api/de-tkg/claims/<id>/letter` | Yes | Retrieve the current generated letter; add `?download=1` to download it as `.txt` |
-| POST | `/api/de-tkg/claims/<id>/letter` | Yes | Generate or update the editable German provider letter |
+| GET | `/api/de-tkg/context` | Session only | Return optional-module capabilities, configured local date, and available customer defaults; no outage discovery |
+| GET | `/api/de-tkg/claims` | Session only | List local German TKG claim drafts |
+| POST | `/api/de-tkg/claims` | Session only | Create a local claim draft |
+| GET | `/api/de-tkg/claims/<id>` | Session only | Read one claim draft |
+| PUT | `/api/de-tkg/claims/<id>` | Session only | Update facts, letter text, or status; fact changes invalidate derived output |
+| DELETE | `/api/de-tkg/claims/<id>` | Session only | Explicitly delete a claim draft |
+| POST | `/api/de-tkg/claims/<id>/calculate` | Session only | Calculate confirmed complete-outage days and missed appointments with the stored rules version |
+| GET | `/api/de-tkg/claims/<id>/letter` | Session only | Retrieve the current generated letter; add `?download=1` to download it as `.txt` |
+| POST | `/api/de-tkg/claims/<id>/letter` | Session only | Generate or update the editable German provider letter |
 
 The four-step assistant uses manually entered facts, confirmed days and details, a calculation, and letter editing with copy or `.txt` export. The core flow remains available without optional supporting modules. Customer defaults are empty when Reports is disabled or demo mode is active.
 
@@ -322,13 +328,13 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| POST | `/api/backup` | Yes | Create and download a `.tar.gz` backup |
-| POST | `/api/backup/scheduled` | Yes | Create a backup in the configured backup directory |
-| GET | `/api/backup/list` | Yes | List stored backups |
-| DELETE | `/api/backup/<filename>` | Yes | Delete a backup file |
-| POST | `/api/restore/validate` | Setup exception | Validate a backup archive before restore |
-| POST | `/api/restore` | Setup exception | Restore a backup archive |
-| GET | `/api/browse?path=/backup` | Yes | Browse server-side directories for backup path selection |
+| POST | `/api/backup` | Session only | Create and download a `.tar.gz` backup |
+| POST | `/api/backup/scheduled` | Session only | Create a backup in the configured backup directory |
+| GET | `/api/backup/list` | Session only | List stored backups |
+| DELETE | `/api/backup/<filename>` | Session only | Delete a backup file |
+| POST | `/api/restore/validate` | Session only | Validate a backup archive before restore |
+| POST | `/api/restore` | Session only | Restore a backup archive |
+| GET | `/api/browse?path=/backup` | Session only | Browse server-side directories for backup path selection |
 
 ## Connection Monitor
 
@@ -432,7 +438,7 @@ Each record includes:
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/tokens` | Yes | List API tokens |
+| GET | `/api/tokens` | Session only | List API tokens |
 | POST | `/api/tokens` | Session only | Create a new token |
 | DELETE | `/api/tokens/<id>` | Session only | Revoke a token |
 

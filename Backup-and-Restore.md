@@ -11,9 +11,10 @@ A DOCSight backup is a `.tar.gz` archive containing:
 | `docsis_history.db` | The full DOCSight SQLite database, including signal history, events, speedtest data, journal entries, attachments metadata, incidents, BQM data, BNetzA measurements, weather history, API tokens, segment utilization, and internal app metadata |
 | `config.json` | All settings (modem type, URLs, credentials, integrations) |
 | `.config_key` | Fernet encryption key for credential decryption |
-| `.session_key` | Flask session signing key |
 | `connection_monitor.db` | Connection Monitor targets, latency samples, and outage history |
 | `backup_meta.json` | Backup metadata (timestamp, version, table row counts) |
+
+The archive contains the key that decrypts the stored passwords, so keep backups as safe as a password. It does not contain the session signing key, so a backup cannot be used to sign in.
 
 Demo-seeded rows are filtered out for the main demo-populated monitoring tables before the archive is created. User-created data remains in the backup. The exact filtered table list is implementation-defined, so this should be treated as "demo content is reduced where supported", not as a blanket guarantee that every future `is_demo=1` row in every table is removed.
 
@@ -90,6 +91,8 @@ Choosing restore:
 3. Click **Restore**
 4. If the backup contains a complete configuration, DOCSight redirects to the dashboard. The backup also restores its admin password, so sign in with that one; if the backup comes from an installation without a password, DOCSight asks you to set one again
 5. If the backup has no configuration (e.g., from demo mode), the setup wizard continues so you can configure your modem
+
+A restore keeps the API tokens of the running installation instead of the ones in the backup, so a revoked token cannot come back. On a fresh instance that means: create new API tokens for your integrations after the restore.
 
 ### On an Existing Instance
 
