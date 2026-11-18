@@ -66,7 +66,7 @@ Always inspect the endpoint-specific response shape below.
 | POST | `/api/test-modem` | Yes | Test modem connection with submitted credentials. On failure, it returns `success: false`, a generic `error`, a `reason` (`unreachable`, `auth`, or `unexpected`), and a Wiki `help_url` |
 | POST | `/api/test-fritz` | Yes | Deprecated alias for `/api/test-modem` |
 | POST | `/api/setup/detect-modem` | Yes | Opt-in modem search at four fixed local addresses; returns `devices` with `host`, `url`, and suggested driver keys. Takes no input |
-| POST | `/api/test-mqtt` | Yes | Test MQTT broker connection |
+| POST | `/api/test-mqtt` | Yes | Test MQTT broker connection and wait for the broker to accept the login; uses TLS on port 8883 like the publisher |
 | POST | `/api/notifications/test` | Yes | Send a test notification to configured channels |
 | GET | `/api/notifications/pwa/status` | Yes | Web Push configuration state, public key, and subscription count |
 | POST | `/api/notifications/pwa/subscribe` | Yes | Store this browser's push subscription |

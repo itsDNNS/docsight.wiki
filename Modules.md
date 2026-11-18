@@ -196,7 +196,7 @@ The `manifest.json` declares everything:
 
 | Contribution | What It Does |
 |-------------|-------------|
-| `routes` | Flask Blueprint with API endpoints and pages |
+| `routes` | Flask Blueprint with API endpoints and pages; protect each route with `@require_auth`, otherwise DOCSight requires a sign-in for it |
 | `collector` | Scheduled data collection (runs in polling loop) |
 | `publisher` | Data export to external services (e.g., MQTT) |
 | `settings` | Configuration panel in Settings (see [Module Settings](#module-settings)) |
