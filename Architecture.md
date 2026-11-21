@@ -264,7 +264,7 @@ collector -> concrete driver -> named format profile -> parser primitives/types
 
 Format modules never depend on a concrete driver, session, request client, Flask, clocks, randomness, or cryptography. They return an immutable `ParseResult(value, diagnostics)`. Diagnostics contain only the finite safe fields `family`, `profile`, `code`, `direction`, `row`, `index`, and `field`. Public driver methods unwrap the result and retain the established `DocsisData`/channel-list contracts.
 
-`app/drivers/format_compat.py` is a finite compatibility boundary for legacy warning messages. `app/drivers/arris_html.py` remains an import-compatible shim for the established bonded 8/7-column parser. Existing private parser seams that are covered by integrations remain one-statement delegations; format grammar is not implemented in concrete drivers.
+`app/drivers/format_compat.py` is a finite compatibility boundary for legacy warning messages. The bonded 8/7-column parser is `parse_arris_html` in `app/drivers/formats/html_rows.py`. Existing private parser seams that are covered by integrations remain one-statement delegations; format grammar is not implemented in concrete drivers.
 
 The base interface is:
 
