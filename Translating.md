@@ -81,7 +81,7 @@ When you change core UI strings in a pull request, update **all** existing core 
 
 ## Tips
 
-- **Partial translations work.** Missing keys fall back to English at runtime.
+- **Core languages need every key.** Core catalogs have no per-key English fallback, and the test suite rejects missing or empty keys. Module catalogs fall back to their `en.json` per key.
 - **`en.json` is always the source of truth.** Never add a key to a translation file that does not exist in `en.json`.
 - **Use a JSON-aware editor** to catch syntax errors (trailing commas, missing quotes) before committing.
 - Dates, times, and numbers are formatted with the selected language's locale conventions; you do not translate date formats.
