@@ -64,6 +64,8 @@ Static assets use a cache-first strategy:
 
 This keeps the installed app responsive and avoids blank screens when the network is temporarily unavailable.
 
+Module files are cache-first only when their URL carries the module version (`m`), as the URLs DOCSight builds for module templates, `main.js` and `style.css` do. A module update then gets new URLs. Module files without it, such as a module's own imports, come from the network first and from the cache only offline.
+
 When the service worker installs, it also caches the scripts and styles the cached shell loads. The offline shell then works even if the browser has dropped them from its own cache since the first visit.
 
 ### Live data and API requests

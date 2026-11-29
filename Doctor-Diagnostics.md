@@ -48,6 +48,7 @@ The default command is passive and local. It checks:
 - SQLite database readability, `PRAGMA quick_check`, journal mode, and table counts
 - optional integration configuration state for Speedtest Tracker, BQM, Smokeping, MQTT/Home Assistant, Apprise, and PWA Web Push
 - enabled community modules whose templates still contain inline JavaScript (`modules.inline_scripts`). While one is installed and enabled, DOCSight keeps allowing inline scripts in its Content-Security-Policy. Updating the module removes the warning and the exception.
+- enabled community modules that run JavaScript or serve their own routes without declaring `"trustedTypes": true` in their manifest (`modules.trusted_types`). While one is installed and enabled, DOCSight only reports Trusted Types violations instead of blocking them. Updating the module removes the warning and the exception.
 
 The doctor separates core installation failures from optional integration warnings so support can tell whether DOCSight itself is unhealthy or only an add-on needs configuration.
 
