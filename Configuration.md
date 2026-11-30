@@ -196,7 +196,7 @@ Guided setup dialogs for Speedtest, BQM, and Smokeping link to the matching sett
 
 - **Secrets at rest:** Modem password, MQTT password, Speedtest Tracker token, Apprise credentials, the VAPID private key, and module-declared secrets are encrypted with Fernet (AES-128-CBC). The encryption key is stored in `.config_key` inside the data volume. Secret fields are masked in Settings.
 - **Admin password:** Required. Until one exists, DOCSight only shows the "Set an admin password" step, which works within 15 minutes after start; later, restart DOCSight first. It is hashed with scrypt (via Werkzeug); the plaintext is never stored. Clearing it in Settings is only possible with `AUTH_DISABLED=true` or in the Windows desktop app.
-- **Running without a password:** `AUTH_DISABLED=true` keeps DOCSight open on purpose and shows a warning in the log, in Settings and in Doctor. Only use it when access is protected elsewhere, for example by a login proxy.
+- **Running without a password:** `AUTH_DISABLED=true` keeps DOCSight open on purpose and shows a warning in the log, in Settings and in Doctor. Only use it when access is protected elsewhere, for example by a login proxy. Changes that another website tries to make through your browser are refused when DOCSight is reached over HTTPS or on this computer; over plain HTTP in your LAN, browsers do not say where a request comes from.
 - **Session:** HTTPOnly cookies with a rolling 30-day lifetime (`SESSION_LIFETIME_DAYS`, 1--365 days) and `SameSite=Lax`. Behind `REVERSE_PROXY`, cookies are also marked Secure. Changing the admin password invalidates existing sessions.
 - **Legacy migration:** Old `fritz_*` config keys and `FRITZ_*` environment variables are automatically migrated to `modem_*` on startup.
 

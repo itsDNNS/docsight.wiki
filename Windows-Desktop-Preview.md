@@ -100,7 +100,7 @@ Desktop Preview is intentionally not full Windows service support yet:
 - **No Windows service or autostart setup.** It does not install a background service that starts before login.
 - **No auto-update channel.** Download a newer ZIP from GitHub releases when you want to update.
 - **No installer, MSIX, or Store package.** The preview is a portable ZIP.
-- **Local-only browser app.** It binds to loopback for tryout use, not to your LAN, so Windows does not ask for a firewall exception.
+- **Local-only browser app.** It binds to loopback for tryout use, not to your LAN, so Windows does not ask for a firewall exception. It only answers requests addressed to `127.0.0.1` or `localhost`, and other websites open in your browser cannot change anything in it.
 
 For continuous monitoring, use Docker on an always-on machine instead.
 
