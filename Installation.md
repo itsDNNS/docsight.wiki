@@ -160,6 +160,7 @@ Run this command:
 docker run -d \
   --name docsight \
   --restart unless-stopped \
+  --cap-add NET_RAW \
   -p 8765:8765 \
   -v docsight_data:/data \
   ghcr.io/itsdnns/docsight:stable
@@ -167,7 +168,7 @@ docker run -d \
 
 > **Windows PowerShell?** Replace the backslashes `\` with backticks `` ` `` or put everything on one line:
 > ```
-> docker run -d --name docsight --restart unless-stopped -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
+> docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
 > ```
 
 What these flags mean:
@@ -480,7 +481,7 @@ Your configuration and history are stored in the named volume or bind mount atta
 docker pull ghcr.io/itsdnns/docsight:stable
 docker stop docsight
 docker rm docsight
-docker run -d --name docsight --restart unless-stopped -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
+docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
 ```
 
 ### Docker Compose

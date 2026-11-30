@@ -4,11 +4,69 @@ This page records what DOCSight has shipped, grouped by release theme, plus any 
 
 ## Unreleased on main
 
-Changes merged into `main` after `v2026-10-08.1` are listed here until the next release. They are available in images built from `main` (`latest`); see [Image tags](Installation#image-tags-stable-or-latest).
+Changes merged into `main` after `v2026-11-29.1` are listed here until the next release. They are available in images built from `main` (`latest`); see [Image tags](Installation#image-tags-stable-or-latest).
 
-- The Speedtest history uses the shared chart engine: points on a time axis with readable labels, *No data* bands for long pauses, ping on its own axis, and press-and-hold values on phones ([#1063](https://github.com/itsDNNS/docsight/pull/1063)) -- see [Speedtest](Features-Speedtest)
-- README, screenshots, and the product page show the current interface; the product page follows the system's light or dark mode ([#1062](https://github.com/itsDNNS/docsight/pull/1062), [#1068](https://github.com/itsDNNS/docsight/pull/1068))
-- Under the hood, the correlation chart and the Incident Journal script are split into smaller modules with Node tests; behavior is unchanged ([#1064](https://github.com/itsDNNS/docsight/pull/1064), [#1065](https://github.com/itsDNNS/docsight/pull/1065), [#1066](https://github.com/itsDNNS/docsight/pull/1066), [#1067](https://github.com/itsDNNS/docsight/pull/1067), [#1069](https://github.com/itsDNNS/docsight/pull/1069), [#1070](https://github.com/itsDNNS/docsight/pull/1070))
+- The Windows desktop app lets you type the backup folder or pick any folder on a local drive; the folder browser lists subfolders by name again ([#1255](https://github.com/itsDNNS/docsight/pull/1255)) -- see [Backup & Restore](Backup-and-Restore)
+- The password-free desktop app only answers requests addressed to this computer, and other websites can no longer change DOCSight through your browser ([#1256](https://github.com/itsDNNS/docsight/pull/1256)) -- see [Windows Desktop Preview](Windows-Desktop-Preview)
+- Each Connection Monitor target has its own TCP port in Settings; the global TCP port setting, which had no effect, is gone ([#1259](https://github.com/itsDNNS/docsight/pull/1259)) -- see [Connection Monitor](Features-Connection-Monitor#targets)
+- BNetzA measurements without a verdict in the protocol, such as CSV imports, show *Not assessed* instead of *No deviation*, and the PDF link only appears when a protocol PDF is stored ([#1260](https://github.com/itsDNNS/docsight/pull/1260)) -- see [BNetzA](Features-BNetzA)
+- On phones the offline notice is one short line, and the top bar and toasts no longer cover it ([#1257](https://github.com/itsDNNS/docsight/pull/1257))
+- Under the hood, the test suite is about 1,450 cases smaller without losing coverage, and logout is listed as an intentionally public route ([#1257](https://github.com/itsDNNS/docsight/pull/1257), [#1258](https://github.com/itsDNNS/docsight/pull/1258))
+
+## v2026-11-29.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-11-29.1)
+
+- Trusted Types are enforced; community modules that run JavaScript or serve routes without declaring `"trustedTypes": true` keep report-only mode, and Doctor names them ([#1252](https://github.com/itsDNNS/docsight/pull/1252))
+- Community module updates show up right away instead of the copies cached for offline use ([#1253](https://github.com/itsDNNS/docsight/pull/1253))
+
+## v2026-11-22.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-11-22.1)
+
+- Missing readings stay missing: unreported power, SNR or error counters show a dash instead of 0, MQTT sends "unknown" and the API returns `null`
+- On/off values in `config.json` and environment variables are read by their meaning (`on`, `true`, `yes`, `1`)
+- Community modules need a sign-in for their routes unless they declare `require_auth`, and connection tests ask for the password again after an address change ([#1148](https://github.com/itsDNNS/docsight/pull/1148))
+- BNetzA protocols imported from now on can get different verdicts than before; a CSV measurement imported earlier keeps a false 0 for a direction that was not measured until it is imported again
+- The one-click demo opens within a few seconds ([#1235](https://github.com/itsDNNS/docsight/pull/1235))
+
+## v2026-11-18.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-11-18.1)
+
+- API tokens are limited to what integrations need: reading data, triggering a poll or speedtest, acknowledging events and writing journal entries; backups, restores, settings and module management need a browser sign-in -- see [API Reference](API-Reference#authentication)
+- A restore keeps the API tokens of the running installation, so revoked tokens cannot return with an old backup
+
+## v2026-11-15.2
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-11-15.2)
+
+- DOCSight always asks for an admin password; it can be set within 15 minutes after start, and `AUTH_DISABLED=true` keeps an installation open on purpose -- see [Configuration](Configuration)
+- Restoring a backup always requires signing in, also during the first setup
+
+## v2026-11-15.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-11-15.1)
+
+- Low upstream transmit power alone is rated at most Marginal instead of Critical
+- Stricter Content Security Policy, deferred scripts, a layout that no longer jumps, and gzip-compressed responses
+- Better keyboard, touch and screen reader access to explanations, dialogs and forms
+- Hitron CODA-4582/4680 detection and login errors, and the Vodafone Station TG login are fixed
+
+## v2026-11-02.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-11-02.1)
+
+- Security updates for PDF handling (pypdf) and image processing (Pillow)
+- The setup wizard asks for the poll interval in seconds, as DOCSight always used it
+- DOCSIS terms are translated correctly in all languages
+
+## v2026-10-14.1
+
+[Release notes](https://github.com/itsDNNS/docsight/releases/tag/v2026-10-14.1)
+
+- The Speedtest history uses the shared chart engine: points on a time axis, *No data* bands for long pauses, ping on its own axis, and press-and-hold values on phones ([#1063](https://github.com/itsDNNS/docsight/pull/1063)) -- see [Speedtest](Features-Speedtest)
+- README, screenshots and the product page show the current interface ([#1062](https://github.com/itsDNNS/docsight/pull/1062), [#1068](https://github.com/itsDNNS/docsight/pull/1068))
 
 ## v2026-10-08.1
 

@@ -4,6 +4,8 @@ DOCSight Desktop Preview is a portable Windows build for trying DOCSight without
 
 Use it for first contact, demos, and short local tests. For reliable 24/7 monitoring, use the normal Docker deployment described in the [Windows Quick Start](Windows-Quick-Start).
 
+> **Scope:** the Desktop Preview stays a tryout build. It receives the same fixes and security updates as every release, but no further Windows-specific features are planned: no Windows service, autostart, installer, Store package, or auto-updater.
+
 > **Release status:** Desktop Preview ZIPs are attached to published GitHub releases only. Each ZIP contains the same application code as that release (the `stable` image), so unreleased changes listed in the [Roadmap](Roadmap#unreleased-on-main) are not part of the preview until they are released.
 
 ## Choose the right Windows path
@@ -92,7 +94,7 @@ While the app runs in Desktop Preview mode, Home shows a dismissible **Desktop P
 
 ## Known v0 limitations
 
-Desktop Preview is intentionally not full Windows service support yet:
+Desktop Preview intentionally stays a tryout build and will not become a Windows service product:
 
 - **Not an always-on monitor.** It runs only while your Windows user session and the DOCSight process are running.
 - **Sleep and hibernate pause collection.** If the laptop or PC sleeps, DOCSight cannot poll the modem or record connection samples during that time.

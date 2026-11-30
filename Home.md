@@ -19,7 +19,7 @@ DOCSight monitors your DOCSIS cable connection around the clock, detects problem
 | **Want to try it first** | `docker run -d -p 8765:8765 -e DEMO_MODE=true ghcr.io/itsdnns/docsight:stable` |
 | **Want to know what is released** | [Releases](https://github.com/itsDNNS/docsight/releases) and [Image tags: stable or latest](Installation#image-tags-stable-or-latest) |
 
-> **About this Wiki:** pages describe the newest release, `v2026-10-08.1` (the `stable` image). Changes on the `main` branch that are not released yet are listed in the [Roadmap](Roadmap#unreleased-on-main).
+> **About this Wiki:** pages describe the newest [release](https://github.com/itsDNNS/docsight/releases/latest) (the `stable` image). Changes on the `main` branch that are not released yet are listed in the [Roadmap](Roadmap#unreleased-on-main).
 
 After setup: [Configuration](Configuration) for fine-tuning, integrations, and admin password, including the [settings sections](Configuration#settings-sections).
 

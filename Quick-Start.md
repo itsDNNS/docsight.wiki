@@ -5,7 +5,7 @@ From zero to monitoring in 5 minutes.
 ## 1. Start DOCSight
 
 ```bash
-docker run -d --name docsight --restart unless-stopped -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
+docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
 ```
 
 > New to Docker? See the **[Installation Guide](Installation)** for step-by-step instructions. On Windows, start with the **[Windows Quick Start](Windows-Quick-Start)**.

@@ -48,7 +48,7 @@ The BNetzA table lists imported campaigns and their tariff and measured speeds. 
 - **Warning color:** below the imported normally available speed, unless already marked critical
 - **Normal text color:** neither comparison applies
 
-These colors are not per-measurement legal verdicts. The verdict column indicates whether DOCSight parsed a deviation for either direction and shows the verdict as text (*No deviation* or *Deviation found*) next to its icon, and row actions stay aligned even when a row has no PDF or complaint action. On small screens, campaign rows are compacted. Currently, an unknown result can also appear with the positive verdict, so use the original PDF to check the actual protocol finding. A verdict does not confirm compliance with the official procedure.
+These colors are not per-measurement legal verdicts. The verdict column shows *Deviation found* when either direction deviates, *No deviation* only when the protocol states that for both directions, and *Not assessed* when it states no verdict, as with CSV imports. Row actions stay aligned even when a row has no PDF or complaint action, and the PDF link only appears when the protocol PDF is stored. On small screens, campaign rows are compacted. A verdict does not confirm compliance with the official procedure.
 
 ## Correlation and evidence
 
@@ -98,7 +98,7 @@ The [Example Compose Stacks](Example-Compose-Stacks#with-bnetza-sidecar) page in
 
 DOCSight accepts supported CSV exports with semicolon or comma separators and German or English decimal notation. Upload them manually or use the file watcher.
 
-CSV imports store the download and upload verdicts as `unknown`; they do not include the official PDF’s finding. The current interface may still show a positive verdict for an unknown result. Retain the official protocol for a claim and do not treat the CSV or its badge as a substitute.
+CSV imports store the download and upload verdicts as `unknown`; they do not include the official PDF’s finding, so DOCSight shows them as *Not assessed*. Retain the official protocol for a claim and do not treat the CSV as a substitute.
 
 ## Enabling and Disabling
 
