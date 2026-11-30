@@ -103,7 +103,6 @@ Go to **Settings** > **Measurement sources**, toggle **Enable Connection Monitor
 |---|---|---|
 | **Probe interval** | 5000 ms | Time between probes per target, 1000–300000 ms. |
 | **Probe method** | Auto | Auto tries ICMP first, falls back to TCP. Can be forced to ICMP only or TCP only. |
-| **TCP port** | 443 | Port used for TCP probes |
 | **Keep samples** | 0 (keep all) | Delete samples older than this many days |
 | **Outage threshold** | 5 | Consecutive timeouts before an outage event is triggered |
 | **Loss warning** | 2.0% | Packet loss percentage that triggers a warning event |
@@ -116,7 +115,7 @@ The configured probe interval is applied to every target, and unreadable values 
 
 Add targets in the same settings section. Default targets (Cloudflare DNS 1.1.1.1, Google DNS 8.8.8.8) are seeded on first enable.
 
-Each target has a **label** (display name) and a **host** (IP or hostname). New targets are disabled until a host is provided, then automatically enabled.
+Each target has a **label** (display name), a **host** (IP or hostname) and a **TCP port** (default 443), which TCP probes connect to. Changes are saved when you leave a field; a port outside 1–65535 goes back to the saved one. New targets are disabled until a host is provided, then automatically enabled.
 
 **Recommended targets:**
 
@@ -148,7 +147,7 @@ DOCSight now scopes raw-socket access to a small dedicated ICMP helper instead o
 
 ### TCP
 
-TCP connect probe to port 443. Works everywhere without special permissions. Slightly higher latency than ICMP due to TCP handshake overhead.
+TCP connect probe to the target's TCP port (443 by default). Works everywhere without special permissions. Slightly higher latency than ICMP due to TCP handshake overhead.
 
 ### Auto Mode
 
