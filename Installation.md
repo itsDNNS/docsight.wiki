@@ -666,7 +666,7 @@ Change the host port to any free port (e.g. 9876):
 
 **Docker CLI:**
 ```bash
-docker run -d --name docsight --restart unless-stopped -p 9876:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
+docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 9876:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
 ```
 
 **Docker Compose / Portainer:**

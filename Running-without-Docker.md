@@ -1,12 +1,12 @@
 # Running without Docker
 
-DOCSight can be run directly on any system with Python 3.12+, without Docker or containers. This is useful for home servers, Raspberry Pis, or setups where Docker is not available or desired.
+DOCSight can be run directly on any system with Python 3.13+, without Docker or containers. This is useful for home servers, Raspberry Pis, or setups where Docker is not available or desired.
 
 > **Note:** The Docker-based installation is recommended for most users as it handles dependencies and updates automatically. This guide is for advanced users who prefer a native setup.
 
 ## Prerequisites
 
-- Python **3.12 or newer** (`python3 --version`)
+- Python **3.13 or newer** (`python3 --version`)
 - `pip` (usually bundled with Python)
 - `git`
 - Network access to your modem (FritzBox, Vodafone Station, etc.)
