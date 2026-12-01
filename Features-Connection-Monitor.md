@@ -30,36 +30,33 @@ The summary window covers at least three probes: it is 60 seconds or three probe
 
 ### Detail View
 
-The dedicated Connection Monitor view (**Connection > Connection Monitor**) provides:
+The dedicated Connection Monitor view (**Connection > Connection Monitor**) keeps to three things: one number per target, one chart and the outages. Traceroutes are one switch away in **Expert mode**.
 
-#### Per-Target Statistics
+#### Numbers per Target
 
-A comparison table showing each target's average latency, P95 latency, packet loss, and sample count for the selected range. Values come from the backend range statistics, not from recomputing percentiles over chart buckets. Missing measurements appear as dashes rather than healthy readings.
+Each target shows its average latency for the shown period in large type, with P95 latency and packet loss below it. Values come from the backend range statistics, not from recomputing percentiles over chart buckets. Missing measurements appear as dashes rather than healthy readings. Click a target to hide or show its line in the chart; the choice stays across refreshes and range changes.
 
-The detail view does not combine targets into top-level KPI cards or infer internal/external faults from private IP addresses. Compare observations for each target; an address alone does not establish its network role or the cause of a failure.
+The view does not combine targets into top-level KPI cards or infer internal/external faults from private IP addresses. Compare observations for each target; an address alone does not establish its network role or the cause of a failure.
 
-#### Combined Latency Chart
+#### Latency Chart
 
-A PingPlotter-style chart showing latency for all targets on a single timeline with color-coded zones:
+One thin line per target on a logarithmic latency axis, so a gateway at 2 ms and a remote target at 200 ms stay readable in the same chart. The axis bounds follow the measured values. Outages appear as faint red bands, packet loss as a short red mark along the bottom edge. Line colors come from the active theme.
 
-| Zone | Latency | Meaning |
-|---|---|---|
-| Green | < 20 ms | Excellent |
-| Yellow | 20-50 ms | Good |
-| Orange | 50-100 ms | Degraded |
-| Red | > 100 ms | Poor |
+The chart uses a time axis. A pause in the monitoring shows as a hatched **No data** band instead of a line across it. On phones, press and hold the chart to read values.
 
-Timeout markers (red dots) highlight failed probes.
+**Drag across the chart to zoom in.** The numbers above the chart then describe the part in view. **Show whole range**, a double-click or Escape return to the full period. The zoom, opened outages and keyboard focus stay in place when the view refreshes.
 
-The chart uses a time axis. A pause in the monitoring shows as a hatched **No data** band instead of a line across it, and packet loss and spike markers sit at their sample times. While zoomed, the axis labels the range in view. On phones, press and hold the chart to read values.
+Clicking an outage band opens the matching entry in the outage list.
 
-The latency axis follows typical latency, the 99th percentile of the plotted lines, so a few spikes no longer flatten normal latencies to the bottom of the chart. Values above the axis are marked at the top edge. **Show spikes** scales the axis to the highest value instead; the choice is remembered per browser. The helper series for the min/max band no longer appear in the legend.
+#### Outages
 
-Each target is a chip above the chart with its line color, average latency, and packet loss. Press a chip to show or hide the target in the chart; the chips replace the legend. The raw ping log and outage CSV downloads moved from their panels into the **⋯** menu next to the range picker.
+A list of detected outages with start time, duration and affected targets. Overlapping outages across targets are grouped into one entry. Open an entry to see the traceroute recorded for that outage, per target.
 
-#### Outage Log
+#### Expert Mode
 
-A table of detected outages with start time, end time, duration, and affected targets. Overlapping outages across targets are automatically grouped (likely same root cause).
+The **Expert mode** switch next to the time range shows the traceroute section: target choice, **Run Traceroute** and the trace history. The switch is remembered per browser and is off by default.
+
+The raw ping log and outage CSV downloads are in the **⋯** menu next to the range picker.
 
 ### Time Ranges
 
@@ -89,7 +86,7 @@ To keep long-term storage efficient, DOCSight automatically aggregates older sam
 
 Aggregation runs automatically every 15 minutes alongside the regular cleanup cycle. Each bucket stores average, minimum, maximum, and P95 latency plus packet loss percentage, so charts still show meaningful detail at any zoom level.
 
-For aggregated time ranges, the latency chart renders a shaded min/max band behind each target's average line to visualize the range of values within each bucket.
+For aggregated time ranges, the latency chart plots each bucket's average latency.
 
 ## Configuration
 
@@ -161,6 +158,8 @@ When problems are detected, DOCSight can capture the full network path (hop-by-h
 
 Traceroute runs automatically when the Connection Monitor detects an outage or significant packet loss. It sends ICMP packets with incrementing TTL values to map every router between you and the target. Each hop reports its IP, hostname (via reverse DNS), latency, and how many of 3 probes responded.
 
+The requests go out hop by hop with a short gap, and the replies are collected in between, so a trace usually finishes in well under a second. A hop that does not answer costs one timeout for the whole trace instead of one per probe. No requests are sent to hops beyond the target.
+
 A dedicated setuid helper binary (`docsight-traceroute-helper`) handles the raw socket operations with immediate privilege dropping after socket creation.
 
 ### Automatic Triggers
@@ -175,7 +174,7 @@ A 5-minute cooldown per target prevents excessive traces during flapping connect
 
 ### Manual Traceroute
 
-Click the **Run Traceroute** button in the Connection Monitor detail view to trigger an immediate trace to the selected target. The result appears inline with the full hop list.
+Switch on **Expert mode** in the Connection Monitor detail view, pick a target and click **Run Traceroute** for an immediate trace. The result appears inline with the full hop list.
 
 ### Trace History
 
