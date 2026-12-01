@@ -24,6 +24,14 @@ Bearer tokens are meant for integrations and only work on `/api/` routes. Pages 
 
 Every other write needs a session and answers `403` with `{"error": "Session authentication required"}` to a token. Routes marked **Session only** below refuse tokens even for reading.
 
+### Without an admin password
+
+An instance without a password (`AUTH_DISABLED=true`, demo mode, the Windows desktop app) needs no sign-in. A write (`POST`, `PUT`, `DELETE`) that does not come from a browser page on HTTPS or this computer must then carry `X-DOCSight-Request: 1` or `Authorization: Bearer dsk_...`; otherwise DOCSight answers `403`. This keeps other websites from changing DOCSight through your browser. Reading needs neither.
+
+```bash
+curl -X POST -H "X-DOCSight-Request: 1" http://docsight.local:8765/api/poll
+```
+
 ### Exceptions
 
 - `GET /health` does not require auth
