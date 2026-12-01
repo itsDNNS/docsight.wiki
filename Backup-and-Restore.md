@@ -96,12 +96,14 @@ A restore keeps the API tokens of the running installation instead of the ones i
 
 ### On an Existing Instance
 
-Restoring on an existing instance overwrites all data. To do this:
+Open **Settings** → **Backup** → **Restore Backup**:
 
-1. Stop DOCSight
-2. Remove the data volume contents
-3. Start DOCSight, set an admin password and open the setup wizard
-4. Choose **Restore from Backup** and upload your file
+1. Select your backup `.tar.gz` file
+2. DOCSight validates the archive and shows its version, creation date and table row counts
+3. Click **Restore** and confirm. The backup replaces the current data and settings, including the admin password, so sign in with the backup's password afterwards
+4. DOCSight opens the dashboard; if the backup has no configuration, it continues with the setup wizard
+
+Download a backup of the current state first if you might want it back. As during setup, the API tokens of the running installation are kept.
 
 ## Backup Settings
 

@@ -10,6 +10,9 @@ Changes merged into `main` after `v2026-11-29.1` are listed here until the next 
 - The password-free desktop app only answers requests addressed to this computer, and other websites can no longer change DOCSight through your browser ([#1256](https://github.com/itsDNNS/docsight/pull/1256)) -- see [Windows Desktop Preview](Windows-Desktop-Preview)
 - Each Connection Monitor target has its own TCP port in Settings; the global TCP port setting, which had no effect, is gone ([#1259](https://github.com/itsDNNS/docsight/pull/1259)) -- see [Connection Monitor](Features-Connection-Monitor#targets)
 - BNetzA measurements without a verdict in the protocol, such as CSV imports, show *Not assessed* instead of *No deviation*, and the PDF link only appears when a protocol PDF is stored ([#1260](https://github.com/itsDNNS/docsight/pull/1260)) -- see [BNetzA](Features-BNetzA)
+- Settings can restore a backup on a running installation, after a confirmation; before, only the first-run setup offered restore ([#1263](https://github.com/itsDNNS/docsight/pull/1263)) -- see [Backup & Restore](Backup-and-Restore#on-an-existing-instance)
+- Gaming Quality names the values missing from the latest Speedtest result instead of asking to set up Speedtest Tracker ([#1261](https://github.com/itsDNNS/docsight/pull/1261)) -- see [Gaming Quality](Features-Gaming-Quality)
+- The complaint dialog lists only what the letter and PDF actually contain ([#1262](https://github.com/itsDNNS/docsight/pull/1262)) -- see [Filing a Complaint](Filing-a-Complaint)
 - On phones the offline notice is one short line, and the top bar and toasts no longer cover it ([#1257](https://github.com/itsDNNS/docsight/pull/1257))
 - Under the hood, the test suite is about 1,450 cases smaller without losing coverage, and logout is listed as an intentionally public route ([#1257](https://github.com/itsDNNS/docsight/pull/1257), [#1258](https://github.com/itsDNNS/docsight/pull/1258))
 
