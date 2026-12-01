@@ -13,7 +13,7 @@ Use DOCSight's **File Complaint** feature:
 1. Open **Cases** → **File Complaint** in the navigation, or start from the [Evidence Journey](Features-Evidence-Journey)
 2. Choose the evidence period you want to cover. If you start from **Evidence Journey**, DOCSight keeps that exact incident or custom time window fixed for the complaint letter and PDF package.
 3. Review the visible problem window and evidence readiness before generating anything. Use **Change problem window** to return to Evidence Journey instead of silently switching to a rolling period.
-4. Check the evidence readiness checklist: it shows which evidence DOCSight has for the window. The letter contains the signal summary and, if included, the BNetzA measurement and the before/after comparison; the PDF contains the signal summary and the comparison. A case's journal notes are in its own PDF (**Download PDF Report** in the Incident Journal)
+4. Check the evidence readiness checklist: it shows which evidence DOCSight has for the window. The letter contains the signal summary and, if included, the BNetzA measurement and the before/after comparison. The PDF also contains the speedtests, a Connection Monitor summary per target (samples, packet loss, average latency) and the journal entries of the period, each only when there is data and its module is on. Image attachments stay in a case's own PDF (**Download PDF Report** in the Incident Journal), which also has the Connection Monitor summary of the incident window
 5. If you already ran a **Before/After Comparison**, enable it in the complaint dialog to attach the active comparison period, deltas, and health distribution
 6. Click **Build evidence package**
 7. Copy the generated letter text for your ISP ticket or download the PDF package
