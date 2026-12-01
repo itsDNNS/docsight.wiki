@@ -4,6 +4,10 @@ DOCSight includes a local doctor command for self-hosted setup and support check
 
 Use it before collecting manual environment details when DOCSight does not start, does not collect data, or a support thread asks for a safe diagnostic summary.
 
+## In the web interface
+
+Open **Settings** → **About** → **Diagnostics report** and click **Download diagnostics report**. You get the same redacted JSON report as `python -m app.doctor --json`, without needing a shell. Only a signed-in admin can download it; API tokens cannot.
+
 ## Docker
 
 Run the doctor inside the DOCSight container so it sees the same `/data` volume, environment variables, user permissions, and SQLite files as the application:
@@ -74,5 +78,6 @@ It avoids printing raw secrets and masks or removes common private values such a
 - passwords, API tokens, cookies, private keys, admin password hashes, and session/config key material
 - full webhook and Apprise URLs
 - host-like values, IP addresses, MAC addresses, serial numbers, customer/account markers, and credential-bearing URLs
+- the modem user name, the weather location, the push contact address and key, and your home directory in paths and error messages
 
 If in doubt, share the JSON output privately with maintainers first or paste only the relevant check block.

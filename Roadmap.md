@@ -13,6 +13,7 @@ Changes merged into `main` after `v2026-11-29.1` are listed here until the next 
 - Settings can restore a backup on a running installation, after a confirmation; before, only the first-run setup offered restore ([#1263](https://github.com/itsDNNS/docsight/pull/1263)) -- see [Backup & Restore](Backup-and-Restore#on-an-existing-instance)
 - Gaming Quality names the values missing from the latest Speedtest result instead of asking to set up Speedtest Tracker ([#1261](https://github.com/itsDNNS/docsight/pull/1261)) -- see [Gaming Quality](Features-Gaming-Quality)
 - The complaint dialog lists only what the letter and PDF actually contain ([#1262](https://github.com/itsDNNS/docsight/pull/1262)) -- see [Filing a Complaint](Filing-a-Complaint)
+- Settings > About offers the redacted diagnostics report as a download, and the report now also hides the modem user name, the weather location, the push contact and your home directory in error messages ([#1265](https://github.com/itsDNNS/docsight/pull/1265), [#1266](https://github.com/itsDNNS/docsight/pull/1266)) -- see [Doctor Diagnostics](Doctor-Diagnostics)
 - On phones the offline notice is one short line, and the top bar and toasts no longer cover it ([#1257](https://github.com/itsDNNS/docsight/pull/1257))
 - Under the hood, the test suite is about 1,450 cases smaller without losing coverage, and logout is listed as an intentionally public route ([#1257](https://github.com/itsDNNS/docsight/pull/1257), [#1258](https://github.com/itsDNNS/docsight/pull/1258))
 
