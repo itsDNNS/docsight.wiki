@@ -6,7 +6,12 @@ Use it before collecting manual environment details when DOCSight does not start
 
 ## In the web interface
 
-Open **Settings** → **About** → **Diagnostics report** and click **Download diagnostics report**. You get the same redacted JSON report as `python -m app.doctor --json`, without needing a shell. Only a signed-in admin can download it; API tokens cannot.
+Open **Settings** → **About** → **Diagnostics report**:
+
+- **Run check** shows how many checks passed, warned, failed or were skipped, and lists every error and warning with its details, such as the affected modules or the missing fields. Errors come first. The messages are in English, the same text as in the JSON report.
+- **Download diagnostics report** gives you the same redacted JSON report as `python -m app.doctor --json`, without needing a shell.
+
+Only a signed-in admin can do either; API tokens cannot.
 
 ## Docker
 
@@ -49,6 +54,7 @@ The default command is passive and local. It checks:
 - setup/demo state and known environment overrides
 - whether an admin password protects the installation (`auth.admin_password`). It warns when none is set yet or when `AUTH_DISABLED=true` keeps DOCSight open.
 - local secret-file presence and non-empty state
+- the backup folder, while automatic backups are on
 - SQLite database readability, `PRAGMA quick_check`, journal mode, and table counts
 - optional integration configuration state for Speedtest Tracker, BQM, Smokeping, MQTT/Home Assistant, Apprise, and PWA Web Push
 - enabled community modules whose templates still contain inline JavaScript (`modules.inline_scripts`). While one is installed and enabled, DOCSight keeps allowing inline scripts in its Content-Security-Policy. Updating the module removes the warning and the exception.
