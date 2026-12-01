@@ -86,6 +86,12 @@ Installed modules are disabled by default. After restart, enable them via the to
 
 Available modules are fetched from the [docsight-modules registry](https://github.com/itsDNNS/docsight-modules).
 
+### Updating Community Modules
+
+When the registry lists a newer version of an installed module, its card in **Settings > Extensions** shows both versions, for example `v3.3.0 → v3.3.4`, and an **Update** button next to **Uninstall**. Click it twice to confirm, then restart DOCSight.
+
+The update keeps the module's folder, its settings and whether it is on or off. DOCSight downloads the new version from the address in the registry, checks it like a new install and only then replaces the old files; if anything fails, the installed version stays as it was. Only plain dotted versions count (`1.1` and `1.1.0` are the same). A module folder that is a link, for example to your own checkout, is not replaced.
+
 ### Manual Installation
 
 If you prefer to install modules manually or want to use modules not in the registry:
@@ -348,6 +354,7 @@ The module management API (used by the Settings UI):
 | `POST` | `/api/modules/<id>/disable` | Disable an enabled module |
 | `GET` | `/api/modules/registry` | List installable community modules |
 | `POST` | `/api/modules/install` | Install a module from the registry |
+| `POST` | `/api/modules/update` | Update an installed module to the registry version (signed-in session only) |
 | `POST` | `/api/modules/uninstall` | Uninstall an installed module |
 
 Both enable/disable return `{"success": true, "restart_required": <bool>}`. Non-theme module changes only take effect after a container restart; theme changes apply immediately (`restart_required: false`).
