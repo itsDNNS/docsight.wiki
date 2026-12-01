@@ -173,7 +173,7 @@ Settings uses the same top bar as the rest of DOCSight and groups its cards by t
 | **Measurement sources** | [Connection Monitor](Features-Connection-Monitor), [Speedtest Tracker](Features-Speedtest), [BQM](Features-BQM), [Smokeping](Features-Smokeping), [Weather](Features-Weather) |
 | **Notifications** | Webhook, Discord, Apprise sidecar, PWA Web Push, severity filter, per-event toggles and cooldowns, test notification |
 | **Evidence and reports** | [Smart Capture](Features-Smart-Capture), customer details for reports, [BNetzA](Features-BNetzA) file watcher |
-| **Data and storage** | History retention, snapshot time, Connection Monitor sample retention, [Backup & Restore](Backup-and-Restore) |
+| **Data and storage** | History retention, [deleting history before a day](#deleting-older-history), snapshot time, Connection Monitor sample retention, [Backup & Restore](Backup-and-Restore) |
 | **Appearance and language** | Theme gallery, dark mode, system font ([details](Themes)); language, time zone, temperature unit |
 | **Access and integrations** | Admin password, API tokens, MQTT for [Home Assistant](Home-Assistant) |
 | **Extensions** | Feature toggles (Gaming Quality Index, BNetzA, Segment Utilization), module switches, community modules ([details](Modules)) |
@@ -191,6 +191,12 @@ A built-in module that is turned off keeps its card in its section with a link t
 An instant change saves only itself, so pending edits elsewhere stay in the bar. Leaving the page or choosing a theme with unsaved changes asks first.
 
 Guided setup dialogs for Speedtest, BQM, and Smokeping link to the matching settings cards and use the Settings validation path instead of claiming success inside the setup dialog.
+
+## Deleting older history
+
+After a router restart the error counters can fall from millions to almost nothing, and the old values keep long chart ranges hard to read. **Settings** → **Data and storage** → **History and snapshots** deletes the modem history before a day you pick, in the configured timezone, after a confirmation.
+
+It removes the same data as the **History (days)** setting: signal snapshots, events, BQM graphs, weather data and Smart Capture runs. Speedtests, BNetzA measurements, the journal, and snapshots and events inside incident periods are kept. The Connection Monitor has its own retention setting. The deletion cannot be undone, so download a [backup](Backup-and-Restore) first if you might need the data.
 
 ## Security
 

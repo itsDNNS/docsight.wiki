@@ -553,7 +553,7 @@ CREATE TABLE de_tkg_claim_drafts (
 
 Further tables hold journal attachments, BQM data and graphs, BNetzA measurements, weather data, API tokens, Smart Capture executions, and PWA push subscriptions. Schema changes run as ordered, idempotent migrations in `app/storage/migrations.py` and module-owned migration files.
 
-**Retention:** Snapshot retention is configurable through `history_days`; the default `0` keeps history without a time limit. Journal entries, incidents, and claim drafts are user data and are not removed by history cleanup.
+**Retention:** Snapshot retention is configurable through `history_days`; the default `0` keeps history without a time limit. Snapshots and events inside incident windows are kept. Journal entries, incidents, and claim drafts are user data and are not removed by history cleanup. Settings can also delete the same history before a chosen day (`POST /api/history/delete-before`, signed-in session only); both paths share one cleanup function.
 
 ---
 
