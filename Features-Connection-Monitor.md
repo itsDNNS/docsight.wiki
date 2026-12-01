@@ -54,7 +54,17 @@ A list of detected outages with start time, duration and affected targets. Overl
 
 #### Expert Mode
 
-The **Expert mode** switch next to the time range shows the traceroute section: target choice, **Run Traceroute** and the trace history. The switch is remembered per browser and is off by default.
+The **Expert mode** switch next to the time range shows the hop view and the traceroute section: target choice, **Run Traceroute** and the trace history. The switch is remembered per browser and is off by default.
+
+#### Live Hops
+
+While expert mode is on and the view is visible, DOCSight traces the selected target every five seconds and shows every hop on the way: host and address, how many requests were sent, packet loss, average and jitter in ms, and the range from the fastest to the slowest answer on a logarithmic bar. A hop that answers from several addresses lists all of them.
+
+The table shows measurements only. A hop that never answers reads **No answer**: many routers do not reply to diagnostic packets while still forwarding traffic, so compare a hop with the hops after it and with the target before drawing conclusions.
+
+Only one live measurement runs at a time; choosing another target replaces it. It pauses while the browser tab is hidden, stops when you leave the view or switch expert mode off, and ends after 15 minutes with **Measure again**.
+
+Live hops need the ICMP traceroute helper, so the container needs `NET_RAW` (see [ICMP](#icmp-preferred)). Without it, and in the Windows desktop app, the section says so instead of showing a table. Rootless container networking (for example rootless Podman with pasta) can hide the hops between your router and the target; the table then shows only the target.
 
 The raw ping log and outage CSV downloads are in the **⋯** menu next to the range picker.
 
