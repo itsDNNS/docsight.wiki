@@ -36,26 +36,27 @@ pip install -r requirements.txt
 
 ---
 
-## Step 2b: Compile Native Helpers (optional)
+## Step 2b: Build Native Helpers (optional)
 
-DOCSight ships two small C programs for ICMP-based features (traceroute, connection monitoring). In Docker these are compiled and installed automatically. For bare-metal installs you need to build them yourself.
+DOCSight ships two small Rust programs for ICMP-based features (traceroute, connection monitoring). In Docker these are built and installed automatically. For bare-metal Linux installs you need to build them yourself.
 
-**Prerequisites:** `gcc` (usually already installed on most Linux systems). On Debian/Ubuntu, the image libraries below are also needed when `pip` has to build Python dependencies from source.
+**Prerequisites:** Rust 1.85 or newer (`cargo --version`, for example from [rustup.rs](https://rustup.rs) or your distribution's `cargo` package) and `gcc` as the linker. On Debian/Ubuntu, the image libraries below are also needed when `pip` has to build Python dependencies from source.
 
 ```bash
 # Install build dependencies if needed (Debian/Ubuntu)
 sudo apt install gcc libffi-dev libjpeg62-turbo-dev zlib1g-dev
 
-# Compile the helpers
-sudo gcc -O2 -Wall -o /usr/local/bin/docsight-icmp-helper tools/icmp_probe_helper.c
-sudo gcc -O2 -Wall -o /usr/local/bin/docsight-traceroute-helper tools/traceroute_helper.c
+# Build the helpers
+cargo build --release --locked --manifest-path tools/network-helpers/Cargo.toml
 
-# Set ownership and setuid bit (required for raw socket access)
-sudo chown root:root /usr/local/bin/docsight-icmp-helper /usr/local/bin/docsight-traceroute-helper
-sudo chmod 4755 /usr/local/bin/docsight-icmp-helper /usr/local/bin/docsight-traceroute-helper
+# Install them owned by root with the setuid bit (required for raw socket access)
+sudo install -o root -g root -m 4755 \
+  tools/network-helpers/target/release/docsight-icmp-helper \
+  tools/network-helpers/target/release/docsight-traceroute-helper \
+  /usr/local/bin/
 ```
 
-> **Why setuid?** ICMP raw sockets require elevated privileges. The setuid bit allows DOCSight to run these specific binaries with the necessary permissions while the main process runs as a normal user.
+> **Why setuid?** ICMP raw sockets require elevated privileges. The setuid bit allows DOCSight to run these specific binaries with the necessary permissions while the main process runs as a normal user. Each helper opens its sockets and then drops root for good before it resolves a host name or reads a reply.
 
 > **Skip this step?** DOCSight works fine without these binaries. Traceroute and ICMP probe features will be unavailable, but everything else (modem polling, speedtest, dashboard, etc.) works normally.
 
