@@ -22,7 +22,12 @@ The same logic applies to upload. If no booked speed is configured, the values d
 
 ### Speedtest History
 
-A sortable table showing all results with download/upload speed, ping, jitter, packet loss, and the test server. Poor results are automatically highlighted. Expand a row with **Show signal at this time** to see the modem values recorded around that test.
+A sortable table showing all results with download/upload speed, ping, jitter, packet loss, and the test server. Poor results are automatically highlighted. Expand a row with **Show signal at this time** to see what the test measured beyond the row:
+
+- **Latency under load:** how much the latency rose during download and upload over the idle ping, for example `↓ +70 ms · ↑ +0 ms`. Like Waveform's bufferbloat test, a rise above 60 ms is shown in orange and above 200 ms in red.
+- **Ping range** with the jitter under load, and the **server**.
+- **Line at test time:** the health of the modem snapshot closest to the test, the reasons for it, and DS power, SNR, US power and uncorrectable errors, coloured only where DOCSight's analysis found a problem.
+- **Details** (folded): ISP, external and server IP, latency figures, the data the test transferred, channels and upstream modulation, plus a link to the result on Speedtest.net.
 
 The server column shows the server name, with the Ookla server ID as a tooltip, and is sortable by name; the row toggles have accessible names. On small screens, each result is stacked into a compact card instead of a wide table row.
 
