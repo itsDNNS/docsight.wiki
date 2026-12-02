@@ -64,7 +64,15 @@ The table shows measurements only. A hop that never answers reads **No answer**:
 
 Only one live measurement runs at a time; choosing another target replaces it. It pauses while the browser tab is hidden, stops when you leave the view or switch expert mode off, and ends after 15 minutes with **Measure again**.
 
-Live hops need the ICMP traceroute helper, so the container needs `NET_RAW` (see [ICMP](#icmp-preferred)). Without it, and in the Windows desktop app, the section says so instead of showing a table. Rootless container networking (for example rootless Podman with pasta) can hide the hops between your router and the target; the table then shows only the target.
+#### Hop Recording
+
+To look at hops for past periods, choose one target under **Settings > Measurement sources > Record hops**. DOCSight then traces that target once a minute in the background, with one request per hop. While the live view is open for the same target, its rounds are stored instead of measuring twice.
+
+In expert mode, switch the hop table from **Live** to **Shown period**: it then follows the chart's time range and zoom. A zoom inside a 5-minute or 1-hour bucket shows those averages and says so. Without a recording, the section links to the setting.
+
+Recorded rounds are kept for 24 hours, then combined into 5-minute buckets for 30 days and into hourly buckets after that; jitter stays exact across bucket boundaries. **Keep samples** and pinned days apply as for the other Connection Monitor data. One recorded target with about 12 hops adds roughly 17,000 rows per day, kept for one day, and about 3,500 bucket rows per day.
+
+Live hops and hop recording need the ICMP traceroute helper, so the container needs `NET_RAW` (see [ICMP](#icmp-preferred)). Without it, and in the Windows desktop app, the section says so instead of showing a table. Rootless container networking (for example rootless Podman with pasta) can hide the hops between your router and the target; the table then shows only the target.
 
 The raw ping log and outage CSV downloads are in the **⋯** menu next to the range picker.
 
