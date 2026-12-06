@@ -6,6 +6,8 @@ DOCSight listens on port **8765** by default. A reverse proxy adds TLS encryptio
 
 DOCSight does not use WebSockets, so no special upgrade configuration is needed.
 
+Pass the original `Host` header to DOCSight, as the examples below do. When a browser sends no `Sec-Fetch-Site` header, as over plain HTTP, DOCSight accepts a change only if its `Origin` matches DOCSight's own scheme and host; a proxy that rewrites `Host` (nginx does without `proxy_set_header Host $host`) makes such changes fail with 403.
+
 DOCSight compresses its pages, scripts and API responses with gzip when the browser asks for it. Proxy compression is optional; a proxy that compresses on its own leaves already-encoded responses as they are.
 
 ---
@@ -268,7 +270,7 @@ DOCSight can also run below a path on an existing site, such as `https://example
 
 Two settings exist for two different jobs:
 
-- `REVERSE_PROXY=N` trusts exactly `N` proxy hops for the forwarded client address and protocol, and enables secure session cookies.
+- `REVERSE_PROXY=N` trusts exactly `N` proxy hops for the forwarded client address and protocol, and enables secure session cookies. `true`, `yes` and `on` mean one hop; `false`, `no`, `off` and `0` turn it off, and other values are ignored.
 - `BASE_PATH` or `REVERSE_PROXY_PREFIX=N` tells DOCSight its external path prefix.
 
 Neither setting turns on the other. Behind a TLS proxy you usually want `REVERSE_PROXY=1` in addition to one of the prefix settings.

@@ -81,7 +81,7 @@ Integer settings must be whole numbers. Saving a value such as `1500.5` for an i
 
 | Variable | Default | Description |
 |---|---|---|
-| `REVERSE_PROXY` | | Exact number of trusted proxy hops for the forwarded client address and protocol. Enables secure, HTTPS-only session cookies. |
+| `REVERSE_PROXY` | | Exact number of trusted proxy hops for the forwarded client address and protocol (`true`/`yes`/`on` = 1; `false`/`no`/`off`/`0` = off; other values are ignored). Enables secure, HTTPS-only session cookies. |
 | `BASE_PATH` | | External path prefix that the proxy strips before forwarding, for example `/docsight`. Leave empty when DOCSight runs at the root of its address. |
 | `REVERSE_PROXY_PREFIX` | `0` | Exact number of trusted proxy hops that set `X-Forwarded-Prefix`. Separate from `REVERSE_PROXY`; neither enables the other. |
 

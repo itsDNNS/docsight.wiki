@@ -39,7 +39,7 @@ The view highlights the differences between both periods with:
 
 This makes it easier to show that a problem is persistent, time-bound, or clearly worse than before.
 
-The uncorrectable-error chart shows new errors per interval for both periods, counted from each period's start so the bars line up, instead of the cumulative counter. The delta table still compares the totals.
+The uncorrectable-error chart shows new errors per interval for both periods, counted from each period's start so the bars line up, instead of the cumulative counter. The delta table compares how much the counter grew within each period; a period with a single reading shows `-`, because growth needs two readings.
 
 ## Use It as Evidence
 

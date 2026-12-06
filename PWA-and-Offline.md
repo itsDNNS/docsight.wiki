@@ -52,6 +52,8 @@ The dashboard shell is handled with a network-first strategy:
 
 When a cached shell is used, DOCSight adds an offline marker internally and shows the offline status banner in the UI.
 
+The cached dashboard belongs to the signed-in session. The service worker deletes it when you log out, when a page is redirected to the login page (for example after the session expired) and before the login page loads, so the login page never shows it, not even offline.
+
 ### Static assets
 
 Static assets use a cache-first strategy:

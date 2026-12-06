@@ -88,8 +88,8 @@ Always inspect the endpoint-specific response shape below.
 |---|---|---|---|
 | POST | `/api/poll` | Yes | Trigger an immediate modem poll |
 | GET | `/api/snapshots` | Yes | List available snapshot timestamps |
-| GET | `/api/snapshots/<timestamp>` | Yes | Full stored snapshot payload |
-| GET | `/api/snapshots/at?time=<local time>&step=-1\|0\|1` | Yes | Snapshot nearest to a wall-clock time in the configured zone, or the one before/after it, with the previous snapshot's uncorrectable counter |
+| GET | `/api/snapshots/<timestamp>` | Yes | Stored snapshot, without the raw modem payload |
+| GET | `/api/snapshots/at?time=<YYYY-MM-DDTHH:MM[:SS]>&step=-1\|0\|1` | Yes | Snapshot nearest to a wall-clock time in the configured zone, or the one before/after it, with the previous snapshot's uncorrectable counter |
 | GET | `/api/trends?range=1h\|6h\|1d\|2d\|3d\|7d\|30d\|90d` | Yes | Rolling trend data (default `1d`). Legacy `range=day\|week\|month&date=YYYY-MM-DD` remains supported for anchored views. Optional `end=YYYY-MM-DDTHH:MM[:SS]` (wall-clock time in the configured zone) ends the window in the past; an end that is not in the past means now |
 | GET | `/api/trends/signal?range=1d` | Yes | Compact rolling signal series (`timestamp`, `ds_power_avg`, `us_power_avg`, `ds_snr_avg`) for the Home trend chart |
 | GET | `/api/channels` | Yes | Current downstream/upstream channels plus aggregated summary |
@@ -137,7 +137,7 @@ Each period includes:
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/events?limit=200&offset=0` | Yes | Event list, newest first. Filters: `severity`, `event_type`, `event_prefix` (for example `device_`), `acknowledged=0\|1`, `exclude_operational=true`. Returns `events` and `unacknowledged_count` |
+| GET | `/api/events?limit=200&offset=0` | Yes | Event list, newest first; `limit` 1 to 1000. Filters: `severity`, `event_type`, `event_prefix` (for example `device_`, matched literally), `acknowledged=0\|1`, `exclude_operational=true`. Returns `events` and `unacknowledged_count`, which follows the `event_type` filter |
 | GET | `/api/events/export.csv` | Yes | CSV export of all events matching the same filters, up to 10,000 rows |
 | GET | `/api/events/count` | Yes | Count of unacknowledged events. `scope=attention` counts only unacknowledged warning and critical events of the last 24 hours |
 | POST | `/api/events/<id>/acknowledge` | Yes | Acknowledge a single event |
@@ -327,10 +327,11 @@ These endpoints are only meaningful for FRITZ!Box cable devices.
 | POST | `/api/modules/batch` | Yes | Apply pending module toggles from the Settings form |
 | GET | `/api/themes` | Yes | List installed theme modules including theme data |
 | GET | `/api/themes/registry` | Yes | List available remote themes not yet installed |
-| POST | `/api/themes/install` | Yes | Install a theme from the registry |
+| POST | `/api/themes/install` | Session only | Install a theme by `id`; the download address comes from the registry entry |
 | GET | `/api/modules/registry` | Yes | List installable community modules |
-| POST | `/api/modules/install` | Yes | Install a module from the registry |
-| POST | `/api/modules/uninstall` | Yes | Uninstall an installed module |
+| POST | `/api/modules/install` | Session only | Install a module by `id`; the download address comes from the registry entry |
+| POST | `/api/modules/update` | Session only | Replace an installed module with the newer version the registry lists |
+| POST | `/api/modules/uninstall` | Session only | Uninstall an installed module |
 
 ## Backup and Restore
 
@@ -422,7 +423,7 @@ CSV columns depend on the resolution:
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/api/smart-capture/executions?limit=50` | Yes | List recent execution records, newest first |
+| GET | `/api/smart-capture/executions?limit=50` | Yes | List recent execution records, newest first; `limit` 1 to 500 |
 
 ### Execution Record
 

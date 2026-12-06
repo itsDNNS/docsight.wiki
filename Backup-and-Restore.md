@@ -138,8 +138,8 @@ Each backup includes a `format_version` in its metadata. When restoring a backup
 
 ### Security
 
-- In Docker and server installs, the directory browser (used for selecting the backup path) only allows navigation within `/backup`, `/data` and the data directory
-- In the [Windows Desktop Preview](Windows-Desktop-Preview), the backup path can be typed, and the directory browser opens any folder on a local drive of this computer. Network paths such as `\\server\share` can be typed but not browsed
+- In Docker and server installs, the backup directory must lie within `/backup`, `/data` or the data directory, and the directory browser only navigates there. A backup path set elsewhere, for example by editing the config by hand, is refused with *Path not allowed or not a directory*
+- In the [Windows Desktop Preview](Windows-Desktop-Preview), the backup path can be typed, and the directory browser opens any folder on a local drive of this computer. Network paths such as `\\server\share` are refused, because opening them would make this computer connect and sign in to another host
 - Path traversal attacks are blocked via `os.path.realpath()` checks
 - Backup filenames are sanitized with `secure_filename()` before deletion, and only files listed as backups can be deleted
 - Archive members are validated against a whitelist of expected filenames

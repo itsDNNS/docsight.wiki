@@ -22,7 +22,7 @@ Use a **CSV Yesterday** share URL for daily collection. This gives DOCSight pars
 6. Set the daily collection time.
 7. Save.
 
-After saving a new BQM URL, DOCSight immediately tries one initial fetch. After that it collects once per day at the configured time. PNG links remain supported only for legacy image mode.
+After saving a new BQM URL, DOCSight immediately tries one initial fetch. After that it collects once per day at the configured time. PNG links remain supported only for legacy image mode, and only as ThinkBroadband share links; DOCSight does not follow redirects and refuses images larger than 5 MB.
 
 **Do not use CSV Live for daily collection.** CSV Live is useful for spot checks, but daily history should use CSV Yesterday so DOCSight stores a stable completed day.
 

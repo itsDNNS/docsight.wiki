@@ -42,7 +42,7 @@ Two charts show utilization over time:
 
 ### Saturation Events
 
-Below the charts, **Segment Saturation Events** lists periods where downstream or upstream load stayed at or above the threshold (80% for at least 3 minutes by default). Each event shows its direction, duration, peak total load, your own peak share, the peak load caused by neighbors, and a confidence rating. Events are stored before samples are downsampled, so peaks remain visible after aggregation.
+Below the charts, **Segment Saturation Events** lists periods where downstream or upstream load stayed at or above the threshold (80% for at least 3 minutes by default). Each event shows its direction, duration, peak total load, your own peak share, the peak load caused by neighbors, and a confidence rating. Events are stored before samples are downsampled, so peaks remain visible after aggregation. An event that is still running when samples are downsampled keeps its raw samples until it has ended, so it is stored once with its full start and end.
 
 **Open in correlation** switches to [Correlation Analysis](Features-Correlation-Analysis) with the smallest range that still contains the whole event: **1d**, **2d**, **3d**, or **7d**. The action is offered for events from the last seven days.
 
@@ -64,7 +64,7 @@ Segment utilization data is included in the [Correlation Analysis](Features-Corr
 | 0-7 days | Raw samples (usually one per minute) |
 | 7-30 days | 5-minute averages |
 | 30-365 days | 15-minute averages |
-| >365 days | Automatically deleted |
+| >365 days | Automatically deleted, including saturation events that ended before then |
 
 ## Accuracy Note
 
