@@ -40,7 +40,7 @@ The view does not combine targets into top-level KPI cards or infer internal/ext
 
 #### Latency Chart
 
-One thin line per target on a linear latency axis that starts at 0 ms. A gateway at about 1 ms stays a calm line near the bottom, and changes of a few ms on remote targets are easy to see. The top of the axis follows the highest value in view, also after a zoom or when you hide a target. Outages appear as faint red bands, packet loss as a short red mark along the bottom edge. Line colors come from the active theme.
+One thin line per target on a linear latency axis that starts at 0 ms. A gateway at about 1 ms stays a calm line near the bottom, and changes of a few ms on remote targets are easy to see. The top of the axis follows the highest value in view, also after a zoom or when you hide a target. From one day on the chart shows averages per time slice. A faint band behind each line spans the lowest to the highest value of each slice, so short spikes stay visible; hovering a point shows that range next to the average. Outages appear as faint red bands, packet loss as a short red mark along the bottom edge. Line colors come from the active theme.
 
 The chart uses a time axis. A pause in the monitoring shows as a hatched **No data** band instead of a line across it. On phones, press and hold the chart to read values.
 
