@@ -53,6 +53,8 @@ Without a saved choice, DOCSight follows the system theme. The setup page, login
 
 **Settings > Appearance** can also browse and install themes from the [DOCSight theme registry](https://github.com/itsDNNS/docsight-themes). Installed community themes appear in the same gallery with a live preview. Activating a theme does not require a restart.
 
+If the theme registry cannot be loaded, the gallery shows *Failed to load registry.* instead of the available themes; **Refresh** tries again. *All available themes are installed* only appears after a successful fetch.
+
 ### Theme package format
 
 A theme is a [module](Modules) of type `theme` with a `manifest.json` and a `theme.json`:

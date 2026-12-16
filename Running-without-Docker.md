@@ -159,7 +159,7 @@ Create a [backup](Backup-and-Restore) before switching from `main` back to an ol
 | Port 8765 already in use | Change the web port in the setup wizard, or set a different port before first start by editing `~/docsight-data/config.json` |
 | Cannot reach modem | Ensure DOCSight runs on the same network as the modem; check firewall rules |
 | `PermissionError` on data dir | Make sure the user running DOCSight has read/write access to `DATA_DIR` |
-| `Traceroute helper not found` | Compile and install the native helpers, see [Step 2b](#step-2b-compile-native-helpers-optional) |
+| `Traceroute helper not found` | Compile and install the native helpers, see [Step 2b](#step-2b-build-native-helpers-optional) |
 
 ---
 

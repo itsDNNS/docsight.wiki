@@ -31,6 +31,8 @@ Two charts show utilization over time:
 - **Downstream Utilization** -- Total segment load (solid purple) vs. your own share (dashed indigo)
 - **Upstream Utilization** -- Total segment load (solid purple) vs. your own share (dashed indigo)
 
+Points sit on a time axis, so the horizontal spacing follows the time between readings. Hovering a chart marks the total and own-share values with dots, and the tooltip shows date and time in every range. A longer pause in the readings breaks the line and shows as a hatched **No data** band, as in [Signal Trends](Features-Signal-Trends#charts). The 5- and 15-minute averages of older data (see [Data Retention](#data-retention)) do not count as pauses.
+
 ### Time Ranges
 
 | Range | Description |
@@ -69,6 +71,10 @@ Segment utilization data is included in the [Correlation Analysis](Features-Corr
 ## Accuracy Note
 
 Values are estimates provided by the FRITZ!Box. They reflect the modem's view of segment load, which may differ from actual CMTS-level measurements.
+
+### Comparing with the FRITZ!Box interface
+
+The stored values match the per-minute values of the FRITZ!Box API. The FRITZ!Box interface (**Kabel-Informationen > Netzauslastung** in the German interface) shows up to one day as 15-minute bars, each the average of its quarter hour. DOCSight charts every per-minute reading, so short peaks look higher in DOCSight. For example, eight minutes between 89 and 95% can appear on the FRITZ!Box as a bar of about 80%, close to the 81% average of that quarter hour.
 
 ## API Endpoints
 

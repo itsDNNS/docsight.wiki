@@ -138,7 +138,7 @@ Each period includes:
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | GET | `/api/events?limit=200&offset=0` | Yes | Event list, newest first; `limit` 1 to 1000. Filters: `severity`, `event_type`, `event_prefix` (for example `device_`, matched literally), `acknowledged=0\|1`, `exclude_operational=true`. Returns `events` and `unacknowledged_count`, which follows the `event_type` filter |
-| GET | `/api/events/export.csv` | Yes | CSV export of all events matching the same filters, up to 10,000 rows |
+| GET | `/api/events/export.csv` | Yes | Streamed CSV of every event matching the same filters, newest first. `limit` and `offset` do not apply |
 | GET | `/api/events/count` | Yes | Count of unacknowledged events. `scope=attention` counts only unacknowledged warning and critical events of the last 24 hours |
 | POST | `/api/events/<id>/acknowledge` | Yes | Acknowledge a single event |
 | POST | `/api/events/acknowledge` | Yes | Acknowledge a list of events, body `{"ids": [1, 2, 3]}` with 1 to 1,000 ids |

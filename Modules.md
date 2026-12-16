@@ -84,7 +84,7 @@ Community modules extend DOCSight with features built by other users. They are *
 
 Installed modules are disabled by default. After restart, enable them via the toggle in Settings > Extensions.
 
-Available modules are fetched from the [docsight-modules registry](https://github.com/itsDNNS/docsight-modules).
+Available modules are fetched from the [docsight-modules registry](https://github.com/itsDNNS/docsight-modules). If the registry cannot be loaded, **Settings > Extensions** shows *Failed to load registry.* instead of an empty list; **Refresh** tries again.
 
 ### Updating Community Modules
 

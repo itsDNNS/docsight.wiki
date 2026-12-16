@@ -49,6 +49,8 @@ What this does:
 | `-v docsight_data:/data` | Keeps configuration and history in a persistent Docker volume |
 | `ghcr.io/itsdnns/docsight:stable` | The newest tagged release. Use `:latest` only if you want unreleased changes from `main`; see [Image tags](Installation#image-tags-stable-or-latest). |
 
+For [automatic backups](Backup-and-Restore#scheduled-automatic-backups), you can also mount `-v docsight_backup:/backup` before the image name; keep it in the command when you recreate the container.
+
 ## 3. Open DOCSight
 
 Open this URL in your browser:

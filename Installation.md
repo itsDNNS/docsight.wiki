@@ -163,12 +163,13 @@ docker run -d \
   --cap-add NET_RAW \
   -p 8765:8765 \
   -v docsight_data:/data \
+  -v docsight_backup:/backup \
   ghcr.io/itsdnns/docsight:stable
 ```
 
 > **Windows PowerShell?** Replace the backslashes `\` with backticks `` ` `` or put everything on one line:
 > ```
-> docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
+> docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 8765:8765 -v docsight_data:/data -v docsight_backup:/backup ghcr.io/itsdnns/docsight:stable
 > ```
 
 What these flags mean:
@@ -180,6 +181,7 @@ What these flags mean:
 | `--restart unless-stopped` | Auto-starts after reboot |
 | `-p 8765:8765` | Makes the web UI available on port 8765 |
 | `-v docsight_data:/data` | Stores your config and history permanently |
+| `-v docsight_backup:/backup` | Keeps [automatic backups](Backup-and-Restore#scheduled-automatic-backups) in a separate volume |
 
 **Open DOCSight:** Go to **http://localhost:8765** in your browser.
 
@@ -200,6 +202,7 @@ services:
       - "8765:8765"
     volumes:
       - docsight_data:/data
+      - docsight_backup:/backup
     cap_add:
       - NET_RAW
     environment:
@@ -207,6 +210,7 @@ services:
 
 volumes:
   docsight_data:
+  docsight_backup:
 ```
 
 Start it:
@@ -420,6 +424,7 @@ A failed test names the likely cause instead of echoing modem responses or excep
 - **Not reachable:** nothing answers at the address (or the connection timed out). Check the address and that DOCSight runs on the same network as the modem; see [Modem Not Reachable](Bridge-Mode-Compatibility#modem-not-reachable).
 - **Login rejected:** the modem answers but refused the login. Check the username and password; see [Supported Modems](Supported-Modems) for the expected credentials.
 - **Unexpected response:** the modem answers, but DOCSight cannot read its pages. Check that the selected model matches the device; its firmware may not be supported yet ([Requesting Modem Support](Requesting-Modem-Support)).
+- **No DOCSIS channels:** the modem answers, but no downstream or upstream channel can be read. A successful test needs at least one readable channel. Check that the modem is synchronized and shows its channel data; see [No DOCSIS Channels](Supported-Modems#no-docsis-channels). The test stores no snapshot and creates no events. Generic Router mode skips this check.
 
 The cause is derived from a TCP reachability check of the modem address (3-second timeout) when login fails, HTTP 401/403 responses, connection errors, and whether login or reading failed.
 
@@ -481,7 +486,7 @@ Your configuration and history are stored in the named volume or bind mount atta
 docker pull ghcr.io/itsdnns/docsight:stable
 docker stop docsight
 docker rm docsight
-docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 8765:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
+docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 8765:8765 -v docsight_data:/data -v docsight_backup:/backup ghcr.io/itsdnns/docsight:stable
 ```
 
 ### Docker Compose
@@ -666,7 +671,7 @@ Change the host port to any free port (e.g. 9876):
 
 **Docker CLI:**
 ```bash
-docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 9876:8765 -v docsight_data:/data ghcr.io/itsdnns/docsight:stable
+docker run -d --name docsight --restart unless-stopped --cap-add NET_RAW -p 9876:8765 -v docsight_data:/data -v docsight_backup:/backup ghcr.io/itsdnns/docsight:stable
 ```
 
 **Docker Compose / Portainer:**

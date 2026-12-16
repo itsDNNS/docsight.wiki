@@ -31,7 +31,7 @@ A sortable table showing all results with download/upload speed, ping, jitter, p
 
 The server column shows the server name, with the Ookla server ID as a tooltip, and is sortable by name; the row toggles have accessible names. On small screens, each result is stacked into a compact card instead of a wide table row.
 
-Missing measurements are stored and shown as empty instead of zero. Use the date range filter above the table to narrow down to a specific period.
+Missing measurements are stored and shown as empty instead of zero. A test without a download or upload rate shows a dash or counts as failed: it gets no share of the booked speed, no color rating, and does not complete a [Smart Capture](Features-Smart-Capture#execution-history) execution. A measured 0 stays a valid result. Zeros cached before this behavior cannot be told apart from real zeros and are not rewritten. Use the date range filter above the table to narrow down to a specific period.
 
 A result is highlighted when it is below 80% of your booked speed; without a booked speed, below 80% of the median of the shown results. The range is kept in the address, for example `#speedtest?range=30`.
 
@@ -46,7 +46,7 @@ A dashed line marks your booked download speed, labeled *Booked DL (… Mbps)*. 
 DOCSight syncs results from your Speedtest Tracker instance and caches them locally in SQLite:
 
 1. **First sync**: Pulls up to 2,000 historical results
-2. **Subsequent syncs**: Only fetches results newer than the last cached ID (delta sync)
+2. **Subsequent syncs**: Only fetches results newer than the last cached ID (delta sync). After a long pause, DOCSight pages through all new finished results, 500 at a time. If a page fails, nothing from that sync is imported and the next sync starts again from the same point
 3. **Poll interval**: Checks for new results every 5 minutes (300 seconds)
 4. **Dashboard**: The latest result is always fetched fresh, independent of the cache
 

@@ -63,6 +63,8 @@ The default view shows each protocol group with:
 
 Click any day bar in the distribution chart to drill down into that day's channel detail.
 
+With the keyboard, pick an available date in the **Day** list above the groups with the arrow keys, then press `Tab` and `Enter` on **Channel Detail**. Focus moves to **Back to Overview**; pressing `Enter` there returns to the overview with focus on the **Day** list.
+
 ### Intraday Channel Detail (Today / click on day)
 
 Shows every channel in the selected protocol group with:

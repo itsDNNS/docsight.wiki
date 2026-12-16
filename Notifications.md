@@ -27,7 +27,25 @@ DOCSight remains responsible for deciding *when* to notify:
 
 Apprise is responsible for deciding *where* the alert goes once DOCSight sends it to the sidecar. Web Push delivery goes to the push service of each subscribed browser.
 
-The **test notification** action sends to all configured channels, including subscribed browsers when Web Push is configured.
+The **test notification** action sends to all configured channels, including subscribed browsers when Web Push is configured. Save your changes before selecting **Send Test**. If you see **Unsaved changes**, no test notification was sent. Save or discard the changes, then select **Send Test** again.
+
+### Severity filter and cooldowns
+
+- **Minimum severity** sends only events at or above the selected level. The default is `warning`.
+- **Default Cooldown** is the minimum number of seconds between two notifications of the same event type and severity. An empty field uses the default of 3600 seconds. `0` sends no notifications for event types without their own cooldown.
+- **Per-event cooldowns** override the default for one event type and severity. An empty field uses the default cooldown, and a disabled event is never sent.
+
+### Connection Monitor alerts
+
+[Connection Monitor](Features-Connection-Monitor#events) events go through the same channels:
+
+| Event | Severity |
+|---|---|
+| Packet loss warning | Warning |
+| Target unreachable | Critical |
+| Target recovered | Info |
+
+To be notified when a target is reachable again, set the minimum severity to `info`; the default `warning` filters this message out. The cooldown applies per event type across all targets and is separate from the Connection Monitor's 5-minute limit for repeated packet loss warnings per target. Packet loss has its own row in the per-event cooldowns.
 
 ---
 

@@ -24,7 +24,7 @@ Demo-seeded rows are filtered out for the main demo-populated monitoring tables 
 2. Click **Download Backup**
 3. Save the `.tar.gz` file
 
-The backup is created in-memory and streamed to your browser. The database is copied atomically using SQLite `VACUUM INTO`, so the backup is always consistent even while DOCSight is actively collecting data.
+The backup is created in-memory and streamed to your browser. The database is copied atomically using SQLite `VACUUM INTO`, so the backup is always consistent even while DOCSight is actively collecting data. Backups larger than the [size limits](#size-limits) are not offered for download.
 
 ## Scheduled Automatic Backups
 
@@ -73,6 +73,10 @@ Click **Backup Now** in the Settings backup section to immediately create a back
 ### Backup Files
 
 Backups are named `docsight_backup_YYYY-MM-DD_HHMMSS.tar.gz` and appear in the backup list in Settings. You can delete individual backups from there.
+
+When two backups are saved in the same second, the later one gets the first free suffix, such as `docsight_backup_YYYY-MM-DD_HHMMSS_0001.tar.gz`. Saving does not need hard-link support on the backup storage.
+
+After each successful save, the retention setting keeps the newest files by modification time and deletes the rest; files with the same time are ordered by name, descending. A deleted filename can be used again.
 
 ## Restore from Backup
 
@@ -128,6 +132,23 @@ DOCSight uses SQLite's `VACUUM INTO` command to create the database copy. This p
 
 DOCSight removes demo-seeded rows from the current set of known demo-populated monitoring tables before the database copy is archived. This keeps demo backups smaller and avoids shipping large amounts of generated example data. User-created entries are preserved.
 
+### Restore Validation
+
+Before the preview and before anything is replaced, DOCSight checks the whole archive:
+
+- Besides `backup_meta.json`, it must contain at least one supported regular file from [What Gets Backed Up](#what-gets-backed-up). Metadata, links, and unrelated entries alone do not count.
+- Each supported file must contain data. A database whose tables are empty is still valid.
+- `config.json` must be a UTF-8 JSON object, and `.config_key` must be a valid Fernet key; whitespace around the key is ignored.
+- A configuration or a key can be restored on its own.
+
+If validation fails, the existing files stay unchanged. If copying fails during the restore, files restored before the error stay restored.
+
+### Size Limits
+
+A backup may be at most 500 MiB compressed and 2 GiB uncompressed, counting the full tar stream including headers and padding. These limits apply to downloads, **Backup Now**, scheduled backups, and restores.
+
+When a new backup exceeds either limit, the download or **Backup Now** reports *Backup exceeds maximum allowed size* and nothing is saved. Existing backups are kept. The DOCSight log says which limit was exceeded; check it for failed scheduled backups as well.
+
 ### Forward Compatibility
 
 Each backup includes a `format_version` in its metadata. When restoring a backup from a newer DOCSight version:
@@ -163,9 +184,13 @@ If the backup is only a few KB, the database may be empty or contain only demo d
 ### "Invalid backup file" or "Invalid or damaged backup file" during restore
 
 - Make sure you're uploading the `.tar.gz` file directly, not a renamed or re-compressed version
-- The file must contain `backup_meta.json` with the correct magic value
+- The file must contain `backup_meta.json` with the correct magic value and at least one supported file with data (see [Restore Validation](#restore-validation))
 - Corrupt downloads can cause this -- try downloading the backup again
 - The DOCSight log shows the exact reason (for example `docker logs docsight`)
+
+### "Modem driver '…' is not installed or unavailable" after a move
+
+After a restore on another instance, the configuration can point to a [community driver](Modules#driver-modules) that is missing there, disabled, or could not be loaded. The polling message names the configured driver ID. Check the matching module under **Settings > Extensions**, install or enable it manually if needed, and restart DOCSight. DOCSight does not install drivers automatically.
 
 ### "Restore failed. See the DOCSight log for details."
 

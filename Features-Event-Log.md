@@ -56,7 +56,7 @@ Open the Event Log from **Events** in the navigation.
 - **Details:** expand an event to see its recorded details, such as old and new values. Values are formatted in the page language.
 - **Filters:** severity tabs (**All**, **Info**, **Warning**, **Critical**), a **Device** filter for device events, and **Hide Operational**, which is on by default and hides monitoring start/stop entries.
 - **Acknowledge:** select individual events or runs and use **Acknowledge selected (N)**, or **Acknowledge visible** for everything currently shown. Up to 1,000 events can be acknowledged in one request. Acknowledging keeps scroll position, open details, and loaded pages.
-- **Export CSV** downloads all events matching the current filters (up to 10,000 rows). Cells that start with formula characters are escaped.
+- **Export CSV** downloads every event matching the current filters, newest first. Cells that start with formula characters are escaped.
 - **Show more** loads the next page; a failed load keeps the already loaded events.
 
 - **Undo:** acknowledging shows a toast with **Undo** for 6 seconds (hovering or focusing it pauses the time). Undo marks the events as unacknowledged again.

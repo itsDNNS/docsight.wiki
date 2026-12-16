@@ -38,9 +38,9 @@ DOCSight does not send this export to an AI provider. It generates the text in y
 
 The modal can redact:
 
-- IP addresses, including common IPv4 and IPv6 forms
+- IP addresses, including common IPv4 and IPv6 forms, shortened IPv6 addresses, and prefixes such as `2001:db8::/48`
 - local hostnames
-- customer, account, subscriber, and email-like values
+- customer, account, subscriber, and email-like values; a detected email address is replaced as a whole
 
 Redaction is designed for sharing troubleshooting context, not for legal anonymization. Review the preview before pasting it into any external tool.
 

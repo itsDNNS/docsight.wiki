@@ -234,6 +234,8 @@ The Connection Monitor generates events that appear in the Event Log:
 | **Target recovered** | Info | First successful probe after an outage |
 | **Packet loss warning** | Warning | Windowed packet loss exceeds the configured percentage (5-minute cooldown) |
 
+These events are also sent through the configured notification channels. Recovery messages need the minimum severity `info`; see [Connection Monitor alerts](Notifications#connection-monitor-alerts).
+
 ## Pin This Day
 
 The Connection Monitor automatically aggregates older samples to save storage (see Sample Aggregation below). When you need to preserve the full raw-resolution data for a specific day, for example to document an ISP outage, you can pin that day. Pinned days are excluded from all cleanup and aggregation, so their raw samples are kept indefinitely.

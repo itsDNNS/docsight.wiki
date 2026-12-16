@@ -77,11 +77,19 @@ Modems do not always report both correctable (FEC) and uncorrectable (CRC) count
 
 A missing counter is treated as unknown, not as zero. If no channel reports both counter types, the share is unavailable while any reported raw totals remain visible.
 
+### 24 h signal trend
+
+The chart places each reading at its time, so the horizontal spacing shows the time between measurements, and the tooltip shows the time of the reading. When a pause is longer than three times the usual poll interval, the lines break and a hatched band marks the pause, as in [Signal Trends](Features-Signal-Trends#charts). On a touchscreen, press and hold the chart to see the readings at that time, then slide left or right to explore other readings. Swiping up or down without holding scrolls the page.
+
 ### Findings, recent events, and sources
 
 - **Findings & recommendation** leads with the most important active issue and a recommended action. **Finding details** expands every active issue with an explanation and next step. Tolerated deviations and healthy lines get a short reassurance instead.
 - **Recent events** lists the three newest non-operational events. **All events** opens the [Event Log](Features-Event-Log).
 - **Source row** links to other measurement sources that are set up: the latest Speedtest result, a [Connection Monitor](Features-Connection-Monitor) summary such as *2/3 OK · 9.3 ms* (or *Off · Turn on in Settings* / *Starting · Collecting first measurements…*), and the latest BNetzA campaign with its share of the booked download speed and verdict.
+
+### Refresh and sign-in
+
+Home updates itself in the background, and the refresh button polls the modem right away. If your session expires or a password change signs you out, the next refresh takes you to the sign-in page. A network interruption leaves the last readings on screen.
 
 ### Speed colors
 

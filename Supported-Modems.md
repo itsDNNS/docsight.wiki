@@ -60,6 +60,12 @@ The exact parser profile behind each driver is listed in the [driver-to-profile 
 
 No OFDMA upstream: SB8200 (CBN firmware) - the observed firmware reports no active OFDMA rows, so the lane is left unsupported rather than guessed.
 
+## No DOCSIS Channels
+
+If a poll of a cable modem returns no downstream and no upstream channels, DOCSight treats it as a read error: *Modem reading failed: no DOCSIS channels found*. No snapshot is stored for that poll, so the reading is missing from the history instead of showing an empty line. Typical causes are a lost sync or channel data the modem no longer exposes, for example after a firmware update. Channels in one direction are enough for a snapshot. Generic Router mode is not affected.
+
+**Test Connection** in the setup wizard applies the same check (see [First-Time Setup](Installation#step-1-of-the-wizard-modem-connection)).
+
 ## Don't See Your Modem?
 
 - [Requesting Modem Support](Requesting-Modem-Support) - submit a request for a new driver
