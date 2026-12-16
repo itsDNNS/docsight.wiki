@@ -33,6 +33,8 @@ Two charts show utilization over time:
 
 Points sit on a time axis, so the horizontal spacing follows the time between readings. Hovering a chart marks the total and own-share values with dots, and the tooltip shows date and time in every range. A longer pause in the readings breaks the line and shows as a hatched **No data** band, as in [Signal Trends](Features-Signal-Trends#charts). The 5- and 15-minute averages of older data (see [Data Retention](#data-retention)) do not count as pauses.
 
+In longer ranges, several minutes can share one pixel. To read a short peak, drag across a chart to zoom in; the time axis then shows the times of the visible interval. Double-click the chart or select **Reset Zoom** to return to the full range. Changing the time range resets the zoom of both charts.
+
 ### Time Ranges
 
 | Range | Description |
